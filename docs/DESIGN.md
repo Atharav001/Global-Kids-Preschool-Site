@@ -208,3 +208,7 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 - [ ] Sticky bar never hides content or form fields
 - [ ] Reduced-motion mode verified
 - [ ] No stock photos, no placeholders, no dead links
+
+## 11. Preschool refresh overrides
+
+The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Style the hero with a rounded photo, a smiling sun and a rainbow sticker. Reuse the rainbow on wide inner banners. Keep the yellow visit button, outlined programme link and the four pastel quick links on the static home page. The WordPress version pairs its photo with the booking form.

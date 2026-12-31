@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" style="--peach:#ff846c;--sun:#ffc93c;--sea:#4ac8b4;--cloud:white">
+  <g fill="none" stroke-width="14">
+    <path d="M18 78a62 62 0 0 1 124 0" stroke="var(--peach)"/>
+    <path d="M32 78a48 48 0 0 1 96 0" stroke="var(--sun)"/>
+    <path d="M46 78a34 34 0 0 1 68 0" stroke="var(--sea)"/>
+  </g>
+  <path id="cloud" d="M15 95a13 13 0 0 1-1-26 17 17 0 0 1 33 3 12 12 0 0 1 2 23Z" fill="var(--cloud)"/>
+  <use href="#cloud" x="97"/>
+</svg>

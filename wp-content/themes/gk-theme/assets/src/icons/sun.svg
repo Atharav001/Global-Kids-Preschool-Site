@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="--sun:#ffc93c;--ink:#283353;--cheek:#ff8a69">
+  <g stroke="var(--sun)" stroke-width="7" stroke-linecap="round">
+    <path id="rays" d="M60 6v10M60 104v10M6 60h10M104 60h10"/>
+    <use href="#rays" transform="rotate(30 60 60)"/>
+    <use href="#rays" transform="rotate(60 60 60)"/>
+  </g>
+  <circle cx="60" cy="60" r="37" fill="var(--sun)"/>
+  <g fill="var(--cheek)">
+    <ellipse cx="38" cy="65" rx="7" ry="5"/>
+    <ellipse cx="82" cy="65" rx="7" ry="5"/>
+  </g>
+  <path d="M45 53v5m30-5v5M52 66q8 12 16 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+</svg>

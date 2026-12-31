@@ -48,3 +48,9 @@ This is an append-only log of architectural and technical decisions, tradeoffs, 
   5. Refined institutional top utility bar and sticky header for mobile view: single-line helpline + admission badge on mobile screens, responsive logo title clamp, and collision-free menu toggle.
   6. Verified momentum touch scrolling on data tables (`.table-scroll`) and flex-wrapping on footer legal links.
 - **Verification**: All launch-check tests, WCAG contrast checks, and build packaging passed (CSS bundle 11.59 KB gz, budget <= 25 KB).
+
+## Playful preschool refresh
+
+- Replaced the formal type with self-hosted Fredoka and Nunito variable Latin subsets from Fontsource (70,904 bytes together, within the 80 KB limit). Their OFL licences travel with the theme. This removes the front-end Google Fonts request.
+- Paired the existing classroom image with original sun and rainbow stickers. Only the sun floats, and only when visitors allow motion. The preview keeps its quick links and the WordPress homepage keeps the tour form.
+- Used blueberry for navigation, berry for large headline accents and lighter pastels for the cards. Kept the school crest. The homepage shows its school statistics in the existing recognition section.

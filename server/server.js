@@ -200,7 +200,6 @@ function renderUtilityBar() {
         <span>Mon–Sat, 8:30 AM – 4:30 PM</span>
       </div>
       <div class="utility-right">
-        <a href="/admissions/" class="utility-badge">Admissions 2026–27 Open</a>
         <a href="/parent-corner/" class="utility-link">${icons.lock} Parent Corner</a>
         <a href="${wa()}" target="_blank" rel="noopener noreferrer" class="utility-link utility-wa">${icons.whatsapp} WhatsApp</a>
       </div>
@@ -474,9 +473,7 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${pageTitle}</title>
   <meta name="description" content="${esc(metaDesc)}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/src/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/src/css/main.css">
   <script type="application/ld+json">${schema}</script>
 </head>
@@ -484,7 +481,7 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   ${settings.announce_enabled ? `<aside class="announcement-bar" role="complementary" aria-label="School announcement">
-    <div><strong>Notice:</strong> <span>${esc(settings.announce_text)}</span> <a href="${esc(settings.announce_url)}">Details →</a></div>
+    <div><span>${esc(settings.announce_text)}</span> <a href="${esc(settings.announce_url)}">Details →</a></div>
     <button class="announcement-dismiss" type="button" aria-label="Dismiss announcement">${icons.close}</button>
   </aside>` : ''}
 
@@ -515,9 +512,9 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
   <a href="${wa()}" class="floating-whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">${icons.whatsapp}</a>
 
   <aside class="consent-banner hidden" role="dialog" aria-label="Cookie and analytics consent">
-    <p>We use privacy-friendly analytics to understand how families find our school and improve our campus visit information. We never track children or share personal data. <a href="/privacy-policy/">Read our Privacy Policy</a>.</p>
+    <p>May we use analytics to see how families find our school? <a href="/privacy-policy/">Read our Privacy Policy</a>.</p>
     <div class="consent-banner-actions">
-      <button type="button" class="btn btn-primary btn-sm" data-consent-action="accept">Accept Analytics</button>
+      <button type="button" class="btn btn-primary btn-sm" data-consent-action="accept">Accept</button>
       <button type="button" class="btn btn-secondary btn-sm" data-consent-action="decline">Decline</button>
     </div>
   </aside>
@@ -533,13 +530,13 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
 
 function getHomeHtml() {
   const quicklinks = [
-    ['Admissions 2026–27', '/admissions/', 'Process, eligibility, documents & fees', icons.file],
+    ['Admissions', '/admissions/', 'Process, eligibility, documents & fees', icons.file],
     ['Our Programmes', '/programmes/', 'Toddler, nursery, kindergarten & daycare', icons.graduation],
     ['Facilities & Safety', '/facilities-safety/', 'Campus infrastructure and child safety', icons.shield],
     ['Book a Campus Visit', '/admissions/#visit', 'Meet our educators in person', icons.calendar],
   ].map(([title, href, text, icon]) => `<a class="quicklink-card" href="${href}">
       <span class="ql-icon">${icon}</span>
-      <span><h3>${title}</h3><p>${text}</p></span>
+      <div><h3>${title}</h3><p>${text}</p></div>
     </a>`).join('');
 
   const programmes = content.programmes.slice(0, 4).map((p) => `
@@ -602,22 +599,18 @@ function getHomeHtml() {
 
   return `
   <section class="home-hero">
-    <div class="home-hero-media"><img src="/assets/images/hero-classroom.jpg" alt="Children learning together at ${esc(settings.school_name)}" fetchpriority="high"></div>
-    <div class="container">
-      <div class="home-hero-inner reveal-item">
-        <span class="eyebrow">Admissions Open · Academic Year 2026–27</span>
-        <h1>Where joyful curiosity becomes a lifelong love of learning</h1>
-        <p class="lead">${esc(settings.school_name)} is a child-centred preschool in ${esc(settings.area)}, ${esc(settings.city)}, nurturing confident, kind and curious children aged 1.5 to 6 through play-based and Montessori-inspired learning.</p>
+    <div class="container home-hero-grid">
+      <div class="home-hero-inner">
+        <span class="eyebrow">Preschool in ${esc(settings.area)}, ${esc(settings.city)}</span>
+        <h1>Little learners,<br><span>big discoveries.</span></h1>
+        <p class="lead">At ${esc(settings.school_name)}, children explore, make friends and learn through play and Montessori activities.</p>
         <div class="hero-actions">
-          <a href="/admissions/#visit" class="btn btn-gold">Book a Campus Visit</a>
-          <a href="/programmes/" class="btn btn-secondary">Explore Programmes</a>
+          <a href="/admissions/#visit" class="btn btn-gold">${icons.calendar} Book a Visit</a>
+          <a href="/programmes/" class="btn btn-secondary">Explore Programmes ${icons.arrowRight}</a>
         </div>
-        <div class="hero-trust-row">
-          <div class="ht"><strong>${esc(settings.years_running)}</strong><span>Years of early learning</span></div>
-          <div class="ht"><strong>${esc(settings.children_taught)}</strong><span>Happy little alumni</span></div>
-          <div class="ht"><strong>1:8</strong><span>Educator-to-child ratio</span></div>
-          <div class="ht"><strong>${esc(settings.google_rating)} ★</strong><span>Google rating (${esc(settings.google_review_count)} reviews)</span></div>
-        </div>
+      </div>
+      <div class="home-hero-media">
+        <img src="/assets/images/hero-classroom.jpg" alt="Children learning together at ${esc(settings.school_name)}" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -641,7 +634,7 @@ function getHomeHtml() {
         <div style="margin-top:1.5rem;"><a href="/about/" class="btn btn-secondary">Read Our Story ${icons.arrowRight}</a></div>
       </div>
       <div class="split-media reveal-item">
-        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80" alt="An educator guiding preschool children during an activity">
+        <img src="/assets/images/library-story.jpg" alt="Story time at school">
       </div>
     </div>
   </section>

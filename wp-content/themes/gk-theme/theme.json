@@ -9,37 +9,37 @@
       "defaultGradients": false,
       "defaultPalette": false,
       "palette": [
-        { "slug": "bg", "color": "#F3F5F9", "name": "Background Mist" },
+        { "slug": "bg", "color": "#FFF9EF", "name": "Warm Cream" },
         { "slug": "surface", "color": "#FFFFFF", "name": "Surface White" },
-        { "slug": "ink", "color": "#17233D", "name": "Ink Navy" },
-        { "slug": "ink-soft", "color": "#56617A", "name": "Ink Soft Slate" },
-        { "slug": "line", "color": "#DCE2EC", "name": "Border Line" },
-        { "slug": "navy", "color": "#142A5C", "name": "Institutional Navy (Primary)" },
-        { "slug": "navy-600", "color": "#1D3A78", "name": "Navy Hover" },
-        { "slug": "sun", "color": "#E7A100", "name": "Accent Gold" },
-        { "slug": "sun-hover", "color": "#C78B00", "name": "Gold Hover" },
-        { "slug": "blue", "color": "#1E4FA3", "name": "Action Blue" },
+        { "slug": "ink", "color": "#283353", "name": "Ink Navy" },
+        { "slug": "ink-soft", "color": "#505675", "name": "Ink Soft Slate" },
+        { "slug": "line", "color": "#E9DFD8", "name": "Border Line" },
+        { "slug": "navy", "color": "#394580", "name": "Blueberry" },
+        { "slug": "navy-600", "color": "#493C98", "name": "Navy Hover" },
+        { "slug": "sun", "color": "#FFC93C", "name": "Accent Gold" },
+        { "slug": "sun-hover", "color": "#F7B500", "name": "Gold Hover" },
+        { "slug": "blue", "color": "#354CB0", "name": "Action Blue" },
         { "slug": "coral", "color": "#B23A2E", "name": "Brick Coral" },
         { "slug": "mint", "color": "#1E7A55", "name": "Deep Mint" },
         { "slug": "lilac", "color": "#4B3FA6", "name": "Indigo" },
-        { "slug": "tint-sky", "color": "#EAF1FB", "name": "Sky Tint" },
-        { "slug": "tint-mint", "color": "#E8F4EE", "name": "Mint Tint" },
-        { "slug": "tint-blush", "color": "#FBEDEA", "name": "Blush Tint" },
-        { "slug": "tint-lilac", "color": "#EFEDFA", "name": "Lilac Tint" },
-        { "slug": "tint-sun", "color": "#FBF2D9", "name": "Gold Tint" }
+        { "slug": "tint-sky", "color": "#E2F3FF", "name": "Sky Tint" },
+        { "slug": "tint-mint", "color": "#DDF6EB", "name": "Mint Tint" },
+        { "slug": "tint-blush", "color": "#FFE5DE", "name": "Blush Tint" },
+        { "slug": "tint-lilac", "color": "#EDE6FF", "name": "Lilac Tint" },
+        { "slug": "tint-sun", "color": "#FFF0BF", "name": "Gold Tint" }
       ]
     },
     "typography": {
       "customFontSize": false,
       "fontFamilies": [
         {
-          "fontFamily": "\"Plus Jakarta Sans\", system-ui, -apple-system, sans-serif",
-          "name": "Plus Jakarta Sans (Headings)",
+          "fontFamily": "\"Fredoka\", system-ui, -apple-system, sans-serif",
+          "name": "Fredoka (Headings)",
           "slug": "head"
         },
         {
-          "fontFamily": "\"Inter\", system-ui, -apple-system, sans-serif",
-          "name": "Inter (Body & UI)",
+          "fontFamily": "\"Nunito\", system-ui, -apple-system, sans-serif",
+          "name": "Nunito (Body & UI)",
           "slug": "body"
         }
       ],

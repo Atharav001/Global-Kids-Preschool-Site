@@ -17,38 +17,18 @@ $assets_uri  = get_template_directory_uri() . '/assets';
 <!-- School Hero Section with Quick Tour Booking Form -->
 <section class="section" style="padding-top: 2rem; padding-bottom: 2.5rem;">
     <div class="container school-hero-container">
-        <div class="reveal-item">
-            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
-                <span class="eyebrow" style="margin-bottom: 0;"><?php printf(esc_html__('Preschool in %s, %s • Estd. 2014', 'gk-theme'), esc_html($area), esc_html($city)); ?></span>
-                <span class="sticker-badge" style="transform:none; font-size: 0.75rem; background: var(--tint-sun); border-color: var(--sun);">
-                    🏆 <?php esc_html_e('Ranked Top 50 in Chennai', 'gk-theme'); ?>
-                </span>
-                <span class="sticker-badge" style="transform:none; font-size: 0.75rem; background: var(--tint-sky); border-color: var(--blue);">
-                    📜 <?php esc_html_e('ECA India Accredited', 'gk-theme'); ?>
-                </span>
-            </div>
-            <h1 style="font-size: 2.5rem; line-height: 1.15; margin-bottom: 1rem;">
-                <?php esc_html_e('Where Joyful Curiosity Meets', 'gk-theme'); ?> 
-                <span class="highlight-squiggle"><?php esc_html_e('Lifelong Learning', 'gk-theme'); ?><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0,8 Q50,0 100,8 T200,8" fill="none" stroke="var(--sun)" stroke-width="4" stroke-linecap="round"/></svg></span>
-            </h1>
-            <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--ink);">
-                <?php printf(esc_html__('A nurturing Montessori and play-based preschool in %s. With small 1:8 educator ratios, wholesome nutrition, certified early years mentors, and 100%% child-safe CCTV premises, we build confident, joyful foundations.', 'gk-theme'), esc_html($area)); ?>
-            </p>
-
-            <!-- Visual Hero Showcase Card -->
-            <div class="hero-visual-card">
-                <img class="hero-visual-img" src="<?php echo esc_url($assets_uri . '/images/hero-classroom.jpg'); ?>" alt="<?php esc_attr_e('Children engaged in Montessori learning activities in bright classroom at Global Kids', 'gk-theme'); ?>" fetchpriority="high">
-                <div class="hero-visual-overlay">
-                    <h3><?php esc_html_e('Montessori Sensorial Discovery', 'gk-theme'); ?></h3>
-                    <p><?php esc_html_e('Natural daylight classrooms equipped with child-accessible wooden sensorial materials and gentle mentor guidance.', 'gk-theme'); ?></p>
-                </div>
+        <div class="home-hero-inner">
+            <span class="eyebrow"><?php printf(esc_html__('Preschool in %s, %s', 'gk-theme'), esc_html($area), esc_html($city)); ?></span>
+            <h1><?php esc_html_e('Little learners,', 'gk-theme'); ?><br><span><?php esc_html_e('big discoveries.', 'gk-theme'); ?></span></h1>
+            <p class="lead"><?php printf(esc_html__('At %s, children explore, make friends and learn through play and Montessori activities.', 'gk-theme'), esc_html($school_name)); ?></p>
+            <div class="home-hero-media">
+                <img src="<?php echo esc_url($assets_uri . '/images/hero-classroom.jpg'); ?>" alt="<?php esc_attr_e('Children learning together in the classroom', 'gk-theme'); ?>" fetchpriority="high">
             </div>
         </div>
 
         <!-- Quick School Tour Booking Card (Hero Side Form) -->
         <div class="reveal-item">
             <div class="hero-tour-card">
-                <span class="hero-tour-badge"><?php esc_html_e('Admissions 2025–26', 'gk-theme'); ?></span>
                 <h3><?php esc_html_e('Schedule a Campus Tour', 'gk-theme'); ?></h3>
                 <p><?php esc_html_e('Experience our classrooms, observe active sessions, and discuss your child\'s milestones with our educators.', 'gk-theme'); ?></p>
 

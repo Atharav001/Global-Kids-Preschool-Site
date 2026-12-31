@@ -32,22 +32,25 @@ function contrast(hex1, hex2) {
 }
 
 const colors = {
-  bg: '#F3F5F9',
+  berry: '#BA3E60',
+  bg: '#FFF9EF',
   surface: '#FFFFFF',
-  ink: '#17233D',
-  inkSoft: '#56617A',
-  sun: '#E7A100',
-  onSun: '#17233D',
-  blue: '#1E4FA3',
-  navy900: '#0E1E42',
-  tintSky: '#EAF1FB',
-  tintMint: '#E8F4EE',
-  tintBlush: '#FBEDEA',
-  tintLilac: '#EFEDFA',
-  tintSun: '#FBF2D9'
+  ink: '#283353',
+  inkSoft: '#505675',
+  sun: '#FFC93C',
+  onSun: '#283353',
+  blue: '#354CB0',
+  navy900: '#292F59',
+  tintSky: '#E2F3FF',
+  tintMint: '#DDF6EB',
+  tintBlush: '#FFE5DE',
+  tintLilac: '#EDE6FF',
+  tintSun: '#FFF0BF'
 };
 
 const checks = [
+  { name: 'Berry heading on Sky', fg: colors.berry, bg: colors.tintSky, min: 4.5 },
+  { name: 'Berry heading on Cream', fg: colors.berry, bg: colors.bg, min: 4.5 },
   { name: 'Ink on App BG (body)', fg: colors.ink, bg: colors.bg, min: 4.5 },
   { name: 'Ink on White Surface (body)', fg: colors.ink, bg: colors.surface, min: 4.5 },
   { name: 'Ink Soft on App BG (secondary)', fg: colors.inkSoft, bg: colors.bg, min: 4.5 },
