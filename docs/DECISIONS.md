@@ -69,3 +69,7 @@ This is an append-only log of architectural and technical decisions, tradeoffs, 
 ## School identity and navigation
 
 The supplied reference sites separate the logo, main links and visit action. Use one full navigation row from 72em and one drawer below that breakpoint. The previous secondary link row duplicated the menu. Reserve Fredoka for the school identity and display text, with Nunito for navigation and reading. The teal and gold system is shared across the static export and WordPress theme.
+
+## Classroom tour
+
+The previous game displaced the school introduction. The three manually selected views now pair activity descriptions with existing images, with a muted-by-default sound cue and a reduced-motion alternative. Each photo is encoded once as WebP and the browser reuses it for the thumbnail. The classroom image is 116,490 bytes. WordPress uses published posts for the notice board, replacing the hardcoded preview dates.

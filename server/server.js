@@ -84,7 +84,7 @@ const svg = (paths, size = 20) =>
 
 const icons = {
   phone: svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
-  whatsapp: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm4.52 11.53c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>`,
+  whatsapp: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm4.52 11.53c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>`,
   mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>'),
   mapPin: svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'),
   clock: svg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),
@@ -327,7 +327,7 @@ function renderFooter() {
 
 function sectionHeader(eyebrow, title, text = '', center = false) {
   return `<header class="section-header${center ? ' text-center' : ''} reveal-item">
-    <span class="eyebrow">${eyebrow}</span>
+    ${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}
     <h2>${title}</h2>
     ${text ? `<p>${text}</p>` : ''}
   </header>`;
@@ -357,11 +357,12 @@ function ctaBand() {
   return `<section class="section-cta">
     <div class="container">
       <div>
-        <h2>Ready to see our campus in person?</h2>
-        <p>Admissions for the 2026–27 academic year are open. Book a guided visit and meet our educators.</p>
+        <h2>Come and see our school</h2>
+        <p>Visit a classroom, meet our teachers and ask about your child’s first day.</p>
       </div>
       <div class="cta-actions">
-        <a href="/admissions/#visit" class="btn btn-gold">Book a Campus Visit</a>
+        <a href="/admissions/#visit" class="btn btn-gold">Book a visit</a>
+        <a href="tel:${esc(settings.phone_e164)}" class="btn tour-chat">${icons.phone} Call us</a>
         <a href="${wa()}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
       </div>
     </div>
@@ -497,6 +498,66 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
  * Home page
  * ------------------------------------------------------------------ */
 
+const classroomScenes = [
+  {
+    photo: 'hero-classroom',
+    title: 'Classroom',
+    detail: 'Shapes, colours and counting',
+    alt: 'Children sorting colourful wooden pieces at a classroom table',
+    story: `At ${settings.school_name}, children explore shapes, colours and numbers with their hands. A tray of wooden pieces becomes a lesson in sorting and counting.`,
+  },
+  {
+    photo: 'library-story',
+    title: 'Story time',
+    detail: 'Listening and language',
+    alt: 'A teacher reading a picture book with children in the story corner',
+    story: 'In our story corner, children listen, spot details in the pictures and take turns guessing what happens next. Each new word has a story behind it.',
+  },
+  {
+    photo: 'outdoor-play',
+    title: 'Outdoor play',
+    detail: 'Movement and friendship',
+    alt: 'Children playing together in the outdoor play area',
+    story: 'Outside, children practise balancing, climbing and moving together. Waiting for a turn on the playground is part of learning to share.',
+  },
+];
+
+function classroomTour() {
+  const scenes = classroomScenes.map(({ photo, title, detail, alt, story }, index) => `
+    <button class="tour-choice" type="button" aria-pressed="${index === 0}"
+      data-alt="${esc(alt)}" data-story="${esc(story)}">
+      <img src="/assets/images/${photo}.webp" alt="" width="84" height="68">
+      <span>${esc(title)}<small>${esc(detail)}</small></span>
+    </button>`).join('');
+  const first = classroomScenes[0];
+  return `
+  <section class="home-hero" aria-labelledby="welcome">
+    <div class="hero-stage">
+      <div class="container home-hero-grid">
+        <div class="home-hero-inner">
+          <p class="hero-location">${icons.mapPin} ${esc(settings.area)}, ${esc(settings.city)}</p>
+          <h1 id="welcome">Where learning<br><span>feels like play</span></h1>
+          <p class="lead" aria-live="polite" aria-atomic="true">${esc(first.story)}</p>
+          <div class="hero-actions">
+            <a href="/admissions/#visit" class="btn btn-gold">Book a school visit ${icons.arrowRight}</a>
+            <a href="${wa()}" class="btn tour-chat" target="_blank" rel="noopener noreferrer">${icons.whatsapp} WhatsApp</a>
+          </div>
+        </div>
+        <div class="home-hero-media">
+          <div class="tour-frame">
+            <img class="tour-photo" src="/assets/images/${first.photo}.webp" alt="${esc(first.alt)}" width="1376" height="768" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container tour-controls" hidden>
+      <h2>A peek inside</h2>
+      <div class="tour-choices" role="group" aria-label="Explore the school day">${scenes}</div>
+      <button class="tour-sound" type="button" aria-pressed="false" aria-label="Tour sound effects" title="Tour sound effects" data-audio="/assets/src/flower-pop.wav"></button>
+    </div>
+  </section>`;
+}
+
 function getHomeHtml() {
   const usps = [
     [icons.heart, 'Joy-Led Learning', 'Children learn best through play. We build curiosity, confidence and a genuine love for school.'],
@@ -540,46 +601,25 @@ function getHomeHtml() {
     </div>`).join('');
 
   return `
-  <section class="home-hero">
-    <div class="container home-hero-grid">
-      <div class="home-hero-inner">
-        <span class="eyebrow">Welcome to ${esc(settings.school_name)}</span>
-        <h1>Little hands,<br><span>big discoveries</span></h1>
-        <p class="lead">In ${esc(settings.area)}, ${esc(settings.city)}, children sort shapes, turn storybook pages and make new friends through Montessori play.</p>
-        <div class="hero-actions">
-          <a href="tel:${esc(settings.phone_e164)}" class="btn btn-gold">${icons.phone} Call us</a>
-          <a href="${wa()}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">${icons.whatsapp} WhatsApp</a>
-        </div>
-      </div>
-      <div class="home-hero-media">
-        <img src="/assets/images/hero-classroom.jpg" alt="Children learning together at ${esc(settings.school_name)}" fetchpriority="high">
-      </div>
-    </div>
-    <div class="garden" data-pop="/assets/src/flower-pop.wav"></div>
-  </section>
+  ${classroomTour()}
 
-  <section class="section">
+  <section class="section school-intro">
     <div class="container split-grid">
       <div class="reveal-item">
         <span class="eyebrow">About ${esc(settings.school_name)}</span>
-        <h2>Learning at your child’s pace</h2>
-        <p style="margin-bottom:1rem;">Founded in ${esc(settings.est_year)}, ${esc(settings.school_name)} was created on a simple belief: early childhood should be joyful, unhurried and rooted in care. We blend Montessori self-discovery, structured play and early literacy so children build confidence at their own pace.</p>
-        <p>Today our classrooms welcome children from across ${esc(settings.city)}, supported by experienced educators and a campus designed entirely around little learners.</p>
-        <ul class="value-list">
-          <li>${icons.check}<span>Age-appropriate curriculum aligned to developmental milestones</span></li>
-          <li>${icons.check}<span>Continuous parent communication and progress sharing</span></li>
-          <li>${icons.check}<span>Nutritious snack routines and hygienic child-height facilities</span></li>
-        </ul>
-        <div style="margin-top:1.5rem;"><a href="/about/" class="btn btn-secondary">Read Our Story ${icons.arrowRight}</a></div>
+        <h2>A familiar face at the classroom door</h2>
+        <p>Starting preschool is a big change for a family. Our teachers help children settle in with familiar routines, from a morning circle to a story before goodbye.</p>
+        <p>When you visit, bring your questions about your child’s first days. Meet the team and see how we combine Montessori activities with play.</p>
+        <a href="/principals-message/" class="btn btn-secondary">Meet the principal ${icons.arrowRight}</a>
       </div>
       <div class="split-media reveal-item">
-        <img src="/assets/images/library-story.jpg" alt="Story time at school">
+        <img src="/assets/images/principal-welcome.webp" width="1200" height="896" loading="lazy" alt="Head of school in the classroom">
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
+    <div class="container school-values">
       ${sectionHeader('Why families choose us', 'What your child can expect', '', true)}
       <div class="cards-grid">${usps}</div>
     </div>
@@ -603,7 +643,7 @@ function getHomeHtml() {
 
   <section class="section">
     <div class="container">
-      ${sectionHeader('Recognition', 'Affiliations &amp; recognition', '', true)}
+      ${sectionHeader('', 'Our school in numbers', '', true)}
       <div class="stat-strip reveal-item">
         <div class="stat"><strong>${esc(settings.years_running)}</strong><span>Years of service</span></div>
         <div class="stat"><strong>${esc(settings.children_taught)}</strong><span>Children taught</span></div>
@@ -616,7 +656,7 @@ function getHomeHtml() {
 
   <section class="section tint-blush">
     <div class="container">
-      ${sectionHeader('Parent Voices', 'Trusted by families across Chennai', '', true)}
+      ${sectionHeader('Parent Voices', 'What parents say', '', true)}
       <div class="testimonials-grid">${testimonials}</div>
       <div style="text-align:center; margin-top:2rem;"><a href="/reviews/" class="btn btn-secondary">Read All Reviews ${icons.arrowRight}</a></div>
     </div>

@@ -128,7 +128,7 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 ## 5. Motion
 - Reveal-on-scroll: fade + translateY(12px → 0), 420ms `--ease`, once, via IntersectionObserver, **disabled under `prefers-reduced-motion`**.
 - Hover: cards lift 4px; buttons lift 2px; links underline grow.
-- The sun rocks and a bee flies in once. Flowers bloom on activation. Respect reduced motion.
+- A short, user-triggered photo transition follows each scene selection. Respect reduced motion.
 - Page transitions: none. No parallax. No autoplay video. No scroll-jacking.
 - Never animate layout properties; use `transform/opacity` only.
 
@@ -143,7 +143,7 @@ Navigation: **Primary** — About · Programmes · Facilities & Safety · Admiss
 ### Home (top → bottom)
 1. **Header** with the school name, Home, Admissions, Programmes, Facilities and School visits. Use a compact second row on small screens.
 2. **Hero** with welcome, school location, classroom photo, Call and WhatsApp.
-3. **Interactive garden** with a bee and five flowers, live count, optional tap sound and reduced-motion support.
+3. **A peek inside** with classroom, reading and outdoor scenes. Controls change the photo and description together. Sound starts off.
 4. **Trust strip** when data is available.
 5. **About the school** with a link to the story.
 6. **Why Global Kids** (`--bg`): 4–6 USP cards, each with a specific fact
@@ -211,7 +211,7 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 
 ## 11. Preschool refresh overrides
 
-The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use a sky background, a crayon underline, a smiling sun and a flower garden. Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The WordPress version pairs its photo with the booking form.
+The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use a deep teal classroom scene with gold accents, school sketches and a cream curved divider. Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The booking form lives on Admissions.
 
 ## 12. School identity revision
 

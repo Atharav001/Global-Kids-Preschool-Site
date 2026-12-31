@@ -12,24 +12,63 @@ $city        = gk_setting('city', 'Chennai');
 $phone       = gk_setting('phone_e164');
 $wa_link     = gk_whatsapp_link();
 $assets_uri  = get_template_directory_uri() . '/assets';
-?>
 
-<section class="home-hero">
-    <div class="container home-hero-grid">
-        <div class="home-hero-inner">
-            <span class="eyebrow"><?php printf(esc_html__('Welcome to %s', 'gk-theme'), esc_html($school_name)); ?></span>
-            <h1><?php esc_html_e('Little hands,', 'gk-theme'); ?><br><span><?php esc_html_e('big discoveries', 'gk-theme'); ?></span></h1>
-            <p class="lead"><?php printf(esc_html__('In %1$s, %2$s, children sort shapes, turn storybook pages and make new friends through Montessori play.', 'gk-theme'), esc_html($area), esc_html($city)); ?></p>
-            <div class="hero-actions">
-                <a href="<?php echo esc_url(gk_phone_link()); ?>" class="btn btn-gold"><?php esc_html_e('Call us', 'gk-theme'); ?></a>
-                <a href="<?php echo esc_url($wa_link); ?>" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer"><?php esc_html_e('WhatsApp', 'gk-theme'); ?></a>
+$scenes = [
+    [
+        'photo' => 'hero-classroom',
+        'title' => __('Classroom', 'gk-theme'),
+        'detail' => __('Shapes, colours and counting', 'gk-theme'),
+        'alt' => __('Children sorting colourful wooden pieces at a classroom table', 'gk-theme'),
+        'story' => sprintf(__('At %s, children explore shapes, colours and numbers with their hands. A tray of wooden pieces becomes a lesson in sorting and counting.', 'gk-theme'), $school_name),
+    ],
+    [
+        'photo' => 'library-story',
+        'title' => __('Story time', 'gk-theme'),
+        'detail' => __('Listening and language', 'gk-theme'),
+        'alt' => __('A teacher reading a picture book with children in the story corner', 'gk-theme'),
+        'story' => __('In our story corner, children listen, spot details in the pictures and take turns guessing what happens next. Each new word has a story behind it.', 'gk-theme'),
+    ],
+    [
+        'photo' => 'outdoor-play',
+        'title' => __('Outdoor play', 'gk-theme'),
+        'detail' => __('Movement and friendship', 'gk-theme'),
+        'alt' => __('Children playing together in the outdoor play area', 'gk-theme'),
+        'story' => __('Outside, children practise balancing, climbing and moving together. Waiting for a turn on the playground is part of learning to share.', 'gk-theme'),
+    ],
+];
+?>
+<section class="home-hero" aria-labelledby="welcome">
+    <div class="hero-stage">
+        <div class="container home-hero-grid">
+            <div class="home-hero-inner">
+                <p class="hero-location"><?php echo esc_html($area . ', ' . $city); ?></p>
+                <h1 id="welcome"><?php esc_html_e('Where learning', 'gk-theme'); ?><br><span><?php esc_html_e('feels like play', 'gk-theme'); ?></span></h1>
+                <p class="lead" aria-live="polite" aria-atomic="true"><?php echo esc_html($scenes[0]['story']); ?></p>
+                <div class="hero-actions">
+                    <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-gold"><?php esc_html_e('Book a school visit', 'gk-theme'); ?> →</a>
+                    <a href="<?php echo esc_url($wa_link); ?>" class="btn tour-chat" target="_blank" rel="noopener noreferrer"><?php esc_html_e('WhatsApp', 'gk-theme'); ?></a>
+                </div>
+            </div>
+            <div class="home-hero-media">
+                <div class="tour-frame">
+                    <img class="tour-photo" src="<?php echo esc_url($assets_uri . '/images/hero-classroom.webp'); ?>" alt="<?php echo esc_attr($scenes[0]['alt']); ?>" width="1376" height="768" fetchpriority="high">
+                </div>
             </div>
         </div>
-        <div class="home-hero-media">
-            <img src="<?php echo esc_url($assets_uri . '/images/hero-classroom.jpg'); ?>" alt="<?php esc_attr_e('Children learning together in the classroom', 'gk-theme'); ?>" fetchpriority="high">
-        </div>
     </div>
-    <div class="garden" data-pop="<?php echo esc_url($assets_uri . '/src/flower-pop.wav'); ?>"></div>
+    <div class="container tour-controls" hidden>
+        <h2><?php esc_html_e('A peek inside', 'gk-theme'); ?></h2>
+        <div class="tour-choices" role="group" aria-label="<?php esc_attr_e('Explore the school day', 'gk-theme'); ?>">
+            <?php foreach ($scenes as $index => $scene) : ?>
+                <button class="tour-choice" type="button" aria-pressed="<?php echo $index === 0 ? 'true' : 'false'; ?>"
+                    data-alt="<?php echo esc_attr($scene['alt']); ?>" data-story="<?php echo esc_attr($scene['story']); ?>">
+                    <img src="<?php echo esc_url($assets_uri . '/images/' . $scene['photo'] . '.webp'); ?>" alt="" width="84" height="68">
+                    <span><?php echo esc_html($scene['title']); ?><small><?php echo esc_html($scene['detail']); ?></small></span>
+                </button>
+            <?php endforeach; ?>
+        </div>
+        <button class="tour-sound" type="button" aria-pressed="false" aria-label="<?php esc_attr_e('Tour sound effects', 'gk-theme'); ?>" data-audio="<?php echo esc_url($assets_uri . '/src/flower-pop.wav'); ?>"></button>
+    </div>
 </section>
 
 <!-- Trust Strip Overlap -->
@@ -56,108 +95,40 @@ $assets_uri  = get_template_directory_uri() . '/assets';
     </div>
 </div>
 
-<!-- From the Principal's Desk Section -->
-<section class="principals-desk-section">
-    <div class="container">
-        <div class="principals-grid reveal-item">
-            <div class="principals-photo-frame">
-                <img src="<?php echo esc_url($assets_uri . '/images/principal-welcome.jpg'); ?>" alt="<?php esc_attr_e('Dr. Priya Sundaram, Academic Director of Global Kids Preschool', 'gk-theme'); ?>">
-                <span class="principals-badge"><?php esc_html_e('Academic Director & Founder', 'gk-theme'); ?></span>
-            </div>
-            <div class="principals-content">
-                <div class="principals-quote-symbol">“</div>
-                <span class="eyebrow" style="color: var(--blue);"><?php esc_html_e('From the Principal\'s Desk', 'gk-theme'); ?></span>
-                <h2><?php esc_html_e('A Warm Welcome to Global Kids', 'gk-theme'); ?></h2>
-                <div class="principals-subtitle"><?php esc_html_e('Nurturing Character, Kindness & Joyful Confidence Since 2014', 'gk-theme'); ?></div>
-                <p>
-                    <?php esc_html_e('At Global Kids, we believe early childhood is not a race to memorize facts or drill benchmarks. It is the sacred, magical window where a young child forms their fundamental relationship with the world—learning to trust their voice, express curiosity freely, and care for their friends.', 'gk-theme'); ?>
-                </p>
-                <p>
-                    <?php esc_html_e('Every space on our campus is intentionally sculpted for little explorers: from child-height wooden Montessori shelves and gentle garden herb planters to our warm, patient educators who understand that learning blossoms through playful discovery.', 'gk-theme'); ?>
-                </p>
-                <p>
-                    <?php esc_html_e('We welcome you to visit our campus, observe our classrooms in action, and partner with us in shaping your child\'s most formative early years.', 'gk-theme'); ?>
-                </p>
-                <div class="principals-signature-block">
-                    <div class="principals-name-title">
-                        <strong>Dr. Priya Sundaram, M.Ed.</strong>
-                        <span><?php esc_html_e('Academic Director & Head of School · Global Kids Preschool', 'gk-theme'); ?></span><br>
-                        <span style="font-size: 0.8rem; color: var(--blue); font-weight: 600;"><?php esc_html_e('Member, Early Childhood Association (ECA India & APER)', 'gk-theme'); ?></span>
-                    </div>
-                    <a href="<?php echo esc_url(home_url('/about/')); ?>" class="btn btn-secondary btn-sm"><?php esc_html_e('Read School Philosophy →', 'gk-theme'); ?></a>
-                </div>
-            </div>
+<section class="section school-intro">
+    <div class="container split-grid">
+        <div>
+            <span class="eyebrow"><?php printf(esc_html__('About %s', 'gk-theme'), esc_html($school_name)); ?></span>
+            <h2><?php esc_html_e('A familiar face at the classroom door', 'gk-theme'); ?></h2>
+            <p><?php esc_html_e('Starting preschool is a big change for a family. Our teachers help children settle in with familiar routines, from a morning circle to a story before goodbye.', 'gk-theme'); ?></p>
+            <p><?php esc_html_e('When you visit, bring your questions about your child’s first days. Meet the team and see how we combine Montessori activities with play.', 'gk-theme'); ?></p>
+            <a href="<?php echo esc_url(home_url('/about/')); ?>" class="btn btn-secondary"><?php esc_html_e('About our school', 'gk-theme'); ?></a>
+        </div>
+        <div class="split-media">
+            <img src="<?php echo esc_url($assets_uri . '/images/principal-welcome.webp'); ?>" alt="<?php esc_attr_e('Head of school in the classroom', 'gk-theme'); ?>" width="1200" height="896" loading="lazy">
         </div>
     </div>
 </section>
 
-<!-- School Notice Board & Events Calendar -->
-<section class="school-notice-section">
-    <div class="container">
-        <header class="section-header text-center reveal-item">
-            <span class="eyebrow"><?php esc_html_e('School Communications', 'gk-theme'); ?></span>
-            <h2><?php esc_html_e('Notice Board & School Happenings', 'gk-theme'); ?></h2>
-            <p><?php esc_html_e('Keep up with official announcements, academic circulars, and upcoming campus celebrations.', 'gk-theme'); ?></p>
-        </header>
-
-        <div class="notice-columns-grid reveal-item">
-            <div class="notice-col-card">
-                <div class="notice-col-header">
-                    <h3>📢 <?php esc_html_e('Circulars & Announcements', 'gk-theme'); ?></h3>
-                    <a href="<?php echo esc_url(home_url('/news/')); ?>" style="font-size: 0.8125rem; font-weight: 700; color: var(--blue); text-decoration: none;"><?php esc_html_e('View Archive →', 'gk-theme'); ?></a>
-                </div>
-
-                <div class="notice-item">
-                    <div class="notice-date-badge">12 OCT<br><span style="font-size: 0.65rem;">2026</span></div>
+<?php
+$notices = get_posts(['numberposts' => 3, 'post_status' => 'publish', 'has_password' => false]);
+if ($notices) :
+    ?>
+    <section class="section school-notice-section">
+        <div class="container">
+            <h2><?php esc_html_e('School notices and events', 'gk-theme'); ?></h2>
+            <?php foreach ($notices as $notice) : ?>
+                <article class="notice-item">
+                    <time class="notice-date-badge" datetime="<?php echo esc_attr(get_the_date('c', $notice)); ?>"><?php echo esc_html(get_the_date('', $notice)); ?></time>
                     <div class="notice-info">
-                        <h4>
-                            <a href="<?php echo esc_url(home_url('/admissions/')); ?>"><?php esc_html_e('Admissions 2025–26: Guidelines & Document Checklist', 'gk-theme'); ?></a>
-                            <span class="notice-pill-new">NEW</span>
-                        </h4>
-                        <p><?php esc_html_e('Applications open for Toddlers, Nursery & KG batches. Limited seats per batch to preserve 1:8 ratio.', 'gk-theme'); ?></p>
+                        <h3><a href="<?php echo esc_url(get_permalink($notice)); ?>"><?php echo esc_html(get_the_title($notice)); ?></a></h3>
+                        <p><?php echo esc_html(get_the_excerpt($notice)); ?></p>
                     </div>
-                </div>
-
-                <div class="notice-item">
-                    <div class="notice-date-badge">05 OCT<br><span style="font-size: 0.65rem;">2026</span></div>
-                    <div class="notice-info">
-                        <h4><a href="<?php echo esc_url(home_url('/news/')); ?>"><?php esc_html_e('Parent Orientation & Phased Settling Schedule', 'gk-theme'); ?></a></h4>
-                        <p><?php esc_html_e('Staggered 4-day orientation timetable for incoming parents to ensure tear-free settling transitions.', 'gk-theme'); ?></p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="notice-col-card">
-                <div class="notice-col-header">
-                    <h3>📅 <?php esc_html_e('Upcoming School Events', 'gk-theme'); ?></h3>
-                    <a href="<?php echo esc_url(home_url('/news/')); ?>" style="font-size: 0.8125rem; font-weight: 700; color: var(--blue); text-decoration: none;"><?php esc_html_e('Full Calendar →', 'gk-theme'); ?></a>
-                </div>
-
-                <div class="notice-item">
-                    <div class="event-date-block">
-                        <span class="event-day">25</span>
-                        <span class="event-month">OCT</span>
-                    </div>
-                    <div class="notice-info">
-                        <h4><?php esc_html_e('Grandparents\' Day & Story Circle', 'gk-theme'); ?></h4>
-                        <p><?php esc_html_e('Time: 9:30 AM – 11:30 AM • An affectionate morning celebrating grandparents with puppet theater and clay art.', 'gk-theme'); ?></p>
-                    </div>
-                </div>
-
-                <div class="notice-item">
-                    <div class="event-date-block">
-                        <span class="event-day">08</span>
-                        <span class="event-month">NOV</span>
-                    </div>
-                    <div class="notice-info">
-                        <h4><?php esc_html_e('Montessori Sensory Open Day & Workshop', 'gk-theme'); ?></h4>
-                        <p><?php esc_html_e('Time: 10:00 AM – 1:00 PM • Prospective parents experience hands-on tactile materials alongside educators.', 'gk-theme'); ?></p>
-                    </div>
-                </div>
-            </div>
+                </article>
+            <?php endforeach; ?>
         </div>
-    </div>
-</section>
+    </section>
+<?php endif; ?>
 
 <!-- Direct School Tour Action Banner -->
 <section class="section" style="padding-top: 0; padding-bottom: 2rem;">
