@@ -73,3 +73,7 @@ The supplied reference sites separate the logo, main links and visit action. Use
 ## Classroom tour
 
 The previous game displaced the school introduction. The three manually selected views now pair activity descriptions with existing images, with a muted-by-default sound cue and a reduced-motion alternative. Each photo is encoded once as WebP and the browser reuses it for the thumbnail. The classroom image is 116,490 bytes. WordPress uses published posts for the notice board, replacing the hardcoded preview dates.
+
+## Interior pages and gallery
+
+The shared page banner repeats the homepage typography and chalk drawings. Admissions has the only announcement bar, keeping the school name and navigation together on other pages. The preview gallery and About page now use local WebP images. The gallery no longer claims a named event or verified consent for these preview images. Keyboard controls and swipe gestures use the browser’s native dialog. On mobile, comparison tables pair each value with its column heading. No new runtime dependency is needed.

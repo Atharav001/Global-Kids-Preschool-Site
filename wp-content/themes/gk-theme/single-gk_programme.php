@@ -4,10 +4,10 @@
  */
 
 get_header();
+get_template_part('template-parts/page-banner');
 ?>
-<section class="section" style="padding-top: 2rem;">
+<section class="section">
     <div class="container container-narrow">
-        <?php gk_breadcrumbs(); ?>
         <?php while (have_posts()) : the_post();
             $age_from = get_post_meta(get_the_ID(), '_gk_age_from', true);
             $age_to = get_post_meta(get_the_ID(), '_gk_age_to', true);
@@ -15,8 +15,6 @@ get_header();
             $ratio = get_post_meta(get_the_ID(), '_gk_ratio', true);
             ?>
             <article class="reveal-item">
-                <span class="eyebrow"><?php esc_html_e('Curriculum & Schedule', 'gk-theme'); ?></span>
-                <h1><?php the_title(); ?></h1>
                 
                 <div style="display: flex; gap: 1rem; margin-top: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
                     <span class="sticker-badge"><?php printf(esc_html__('Age: %s to %s', 'gk-theme'), esc_html($age_from), esc_html($age_to)); ?></span>

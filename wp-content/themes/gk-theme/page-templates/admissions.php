@@ -4,17 +4,15 @@
  */
 
 get_header();
+get_template_part('template-parts/page-banner', null, [
+    'title' => __('Admissions', 'gk-theme'),
+    'intro' => __('Plan a school visit, meet the teachers and find out how to enrol.', 'gk-theme'),
+]);
 ?>
-<section class="section" style="padding-top: 2rem;">
+<section class="section">
     <div class="container">
-        <?php gk_breadcrumbs(); ?>
-        <header class="section-header reveal-item">
-            <span class="eyebrow"><?php esc_html_e('Enrollment Guide', 'gk-theme'); ?></span>
-            <h1><?php esc_html_e('Admissions Open for Academic Year 2026–2027', 'gk-theme'); ?></h1>
-            <p><?php esc_html_e('We welcome you to visit our campus, observe active classrooms, and discuss your child\'s milestones with our educators.', 'gk-theme'); ?></p>
-        </header>
 
-        <div class="hero-grid" style="align-items: flex-start; margin-top: 3rem;">
+        <div class="sidebar-layout">
             <!-- Left Column: Details -->
             <div class="reveal-item" style="display: flex; flex-direction: column; gap: 2rem;">
                 <div class="gk-form-card">

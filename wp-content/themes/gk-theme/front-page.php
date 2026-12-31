@@ -6,9 +6,10 @@
 
 get_header();
 
-$school_name = gk_setting('school_name', 'Global Kids Preschool');
-$area        = gk_setting('area', 'Annanagar West');
-$city        = gk_setting('city', 'Chennai');
+$school_name = gk_setting('school_name', get_bloginfo('name'));
+$area        = gk_setting('area');
+$city        = gk_setting('city');
+$location    = implode(', ', array_filter([$area, $city]));
 $phone       = gk_setting('phone_e164');
 $wa_link     = gk_whatsapp_link();
 $assets_uri  = get_template_directory_uri() . '/assets';
@@ -41,7 +42,9 @@ $scenes = [
     <div class="hero-stage">
         <div class="container home-hero-grid">
             <div class="home-hero-inner">
-                <p class="hero-location"><?php echo esc_html($area . ', ' . $city); ?></p>
+                <?php if ($location) : ?>
+                    <p class="hero-location"><?php echo esc_html($location); ?></p>
+                <?php endif; ?>
                 <h1 id="welcome"><?php esc_html_e('Where learning', 'gk-theme'); ?><br><span><?php esc_html_e('feels like play', 'gk-theme'); ?></span></h1>
                 <p class="lead" aria-live="polite" aria-atomic="true"><?php echo esc_html($scenes[0]['story']); ?></p>
                 <div class="hero-actions">
@@ -71,29 +74,36 @@ $scenes = [
     </div>
 </section>
 
-<!-- Trust Strip Overlap -->
-<div class="container trust-strip-wrapper" style="margin-top: 0; margin-bottom: 2rem;">
-    <div class="trust-strip-card reveal-item">
-        <div class="trust-item">
-            <span class="trust-number"><?php echo esc_html(gk_setting('years_running', '12+')); ?></span>
-            <span class="trust-label"><?php esc_html_e('Years of Early Learning Legacy', 'gk-theme'); ?></span>
-        </div>
-        <div class="trust-item">
-            <span class="trust-number"><?php echo esc_html(gk_setting('children_taught', '1200+')); ?></span>
-            <span class="trust-label"><?php esc_html_e('Happy Little Alumni', 'gk-theme'); ?></span>
-        </div>
-        <div class="trust-item">
-            <span class="trust-number"><?php echo esc_html(gk_setting('ratio_text', '1:8')); ?></span>
-            <span class="trust-label"><?php esc_html_e('Attentive Educator Ratio', 'gk-theme'); ?></span>
-        </div>
-        <?php if (gk_has_rating()): ?>
-            <a class="trust-item" href="<?php echo esc_url(gk_setting('google_review_url')); ?>">
-                <span class="trust-number"><?php echo esc_html(gk_setting('google_rating')); ?> ★</span>
-                <span class="trust-label"><?php printf(esc_html__('%s Google reviews', 'gk-theme'), esc_html(gk_setting('google_review_count'))); ?></span>
+<?php
+$figures = array_filter([
+    'years_running' => gk_setting('years_running'),
+    'children_taught' => gk_setting('children_taught'),
+    'ratio_text' => gk_setting('ratio_text'),
+]);
+$labels = [
+    'years_running' => __('Years of service', 'gk-theme'),
+    'children_taught' => __('Children taught', 'gk-theme'),
+    'ratio_text' => __('Class sizes', 'gk-theme'),
+];
+if ($figures || gk_has_rating()) :
+?>
+<div class="container">
+    <div class="stat-strip reveal-item">
+        <?php foreach ($figures as $key => $value) : ?>
+            <div class="stat">
+                <strong><?php echo esc_html($value); ?></strong>
+                <span><?php echo esc_html($labels[$key]); ?></span>
+            </div>
+        <?php endforeach; ?>
+        <?php if (gk_has_rating()) : ?>
+            <a class="stat" href="<?php echo esc_url(gk_setting('google_review_url')); ?>">
+                <strong><?php echo esc_html(gk_setting('google_rating')); ?> ★</strong>
+                <span><?php printf(esc_html__('%s Google reviews', 'gk-theme'), esc_html(gk_setting('google_review_count'))); ?></span>
             </a>
         <?php endif; ?>
     </div>
 </div>
+<?php endif; ?>
 
 <section class="section school-intro">
     <div class="container split-grid">
@@ -134,8 +144,8 @@ if ($notices) :
 <section class="section" style="padding-top: 0; padding-bottom: 2rem;">
     <div class="container">
         <div class="school-action-banner reveal-item">
-            <h2><?php esc_html_e('Experience the Warmth of Our Campus in Person', 'gk-theme'); ?></h2>
-            <p><?php esc_html_e('Walk through our naturally lit classrooms, open sensory gardens, and meet our passionate educators.', 'gk-theme'); ?></p>
+            <h2><?php esc_html_e('Come and see our school', 'gk-theme'); ?></h2>
+            <p><?php esc_html_e('Visit a classroom, meet our teachers and ask about your child’s first day.', 'gk-theme'); ?></p>
             <div class="school-action-buttons">
                 <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-primary" style="background: var(--sun); color: var(--on-sun);"><?php esc_html_e('Book a Campus Tour', 'gk-theme'); ?></a>
                 <a href="<?php echo esc_url($wa_link); ?>" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Chat on WhatsApp', 'gk-theme'); ?></a>

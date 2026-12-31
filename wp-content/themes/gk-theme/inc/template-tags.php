@@ -55,6 +55,8 @@ function gk_breadcrumbs() {
         echo '<a href="' . esc_url(home_url('/gallery/')) . '">' . esc_html__('Gallery', 'gk-theme') . '</a>';
         echo '<span aria-hidden="true">›</span>';
         echo '<span class="current" aria-current="page">' . esc_html(get_the_title()) . '</span>';
+    } elseif (is_post_type_archive()) {
+        echo '<span class="current" aria-current="page">' . esc_html(post_type_archive_title('', false)) . '</span>';
     } elseif (is_page()) {
         echo '<span class="current" aria-current="page">' . esc_html(get_the_title()) . '</span>';
     } elseif (is_404()) {

@@ -1450,9 +1450,18 @@ textarea.form-control {
 
 .lightbox-img {
   max-width: 100%;
-  max-height: 75vh;
+  max-height: 60svh;
+  touch-action: pan-y pinch-zoom;
   object-fit: contain;
   border-radius: var(--r-sm);
+}
+
+.lightbox-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
 }
 
 .lightbox-caption {
@@ -1464,10 +1473,10 @@ textarea.form-control {
 
 .lightbox-close-btn {
   position: absolute;
-  top: -16px;
-  right: -16px;
-  width: 40px;
-  height: 40px;
+  top: calc(-1 * var(--s-4));
+  right: calc(-1 * var(--s-4));
+  width: var(--tap);
+  height: var(--tap);
   border-radius: var(--r-pill);
   background: var(--surface);
   border: 2px solid var(--ink);
@@ -1500,14 +1509,26 @@ textarea.form-control {
   }
 }
 
-@media (min-width: 84em) {
-  .gallery-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.gallery-shot {
+  background: transparent;
+  color: var(--ink-soft);
+  text-align: left;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: zoom-in;
+  border-radius: var(--r-md);
+}
+
+.gallery-shot strong {
+  display: block;
+  color: var(--ink);
+  font: 600 var(--fs-xl)/var(--lh-head) var(--font-head);
+  margin-top: var(--s-4);
 }
 
 .gallery-thumbnail {
-  aspect-ratio: 1/1;
+  aspect-ratio: 4/3;
   width: 100%;
   object-fit: cover;
   border-radius: var(--r-md);
@@ -1571,6 +1592,8 @@ textarea.form-control {
 .site-footer a:hover {
   color: var(--sun);
 }
+
+.site-footer a.btn-gold { color: var(--on-sun); }
 
 .footer-wave {
   display: none;
@@ -2317,23 +2340,40 @@ textarea.form-control {
 
 /* Inner-page banner */
 .page-banner {
-  background: var(--tint-lilac) url("../icons/rainbow.svg") no-repeat 92% 55% / 14%;
-  padding-block: var(--section-y);
+  background: var(--navy) url("../icons/chalk.svg") center / cover;
+  padding-block: clamp(var(--s-8), 4vw, var(--s-16));
+  border-bottom: var(--rule) solid var(--sun);
 }
 
 .page-banner h1 {
-  font-size: var(--fs-2xl);
-  margin-bottom: var(--s-2);
+  color: var(--surface);
+  font-size: var(--fs-3xl);
+  text-wrap: balance;
 }
 
-.page-banner .breadcrumbs { margin-bottom: var(--s-4); }
+.page-banner p {
+  color: var(--light-copy);
+  font-size: var(--fs-lead);
+  max-width: var(--measure);
+  margin-top: var(--s-3);
+}
+
+.page-banner .breadcrumbs {
+  flex-wrap: wrap;
+  color: var(--light-copy);
+  margin-bottom: var(--s-4);
+}
+
+.page-banner .breadcrumbs :is(a, span) { color: inherit; }
+.page-banner .breadcrumbs a { text-decoration: underline; }
+.page-banner .breadcrumbs a:hover { color: var(--sun); }
+.page-banner a:focus-visible, .site-footer a:focus-visible { outline-color: var(--sun); }
 
 @media (min-width: 48em) {
-  .page-banner .container { padding-right: 25%; }
-}
-
-@media (max-width: 48em) {
-  .page-banner { background-image: none; }
+  .page-banner .container {
+    padding-right: min(25%, 22rem);
+    background: url("../icons/flight.svg") no-repeat 96% center / 16% auto;
+  }
 }
 
 /* Classroom tour */
@@ -2618,7 +2658,7 @@ textarea.form-control {
 
 .quicklinks-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-2);
   border-block: 1px solid var(--line);
   padding-block: var(--s-4);
@@ -2661,7 +2701,7 @@ textarea.form-control {
   stroke-width: var(--stroke);
 }
 
-.quicklink-card h2 {
+.quicklink-card :is(h2, h3) {
   margin-bottom: var(--s-1);
   font-size: var(--fs-lg);
 }
@@ -2669,10 +2709,6 @@ textarea.form-control {
 .quicklink-card p {
   font-size: var(--fs-sm);
   line-height: 1.4;
-}
-
-@media (max-width: 64em) {
-  .quicklinks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 36em) {
@@ -2786,15 +2822,15 @@ textarea.form-control {
 
 .data-table thead th {
   background: var(--navy);
-  color: #FFFFFF;
-  padding: 0.9rem 1.15rem;
+  color: var(--surface);
+  padding: var(--s-4) var(--s-6);
   font-family: var(--font-head);
-  font-size: 0.78rem;
+  font-size: var(--fs-base);
   font-weight: 600;
 }
 
 .data-table tbody td {
-  padding: 0.9rem 1.15rem;
+  padding: var(--s-4) var(--s-6);
   border-bottom: 1px solid var(--line);
   color: var(--ink-soft);
 }
@@ -2808,8 +2844,35 @@ textarea.form-control {
   font-weight: 600;
 }
 
+/* Keep the original headers for assistive technology and the scrolling fallback. */
+@media (max-width: 40em) {
+  .data-table.stacked { min-width: 0; }
+  .stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stacked tbody, .stacked tbody tr { display: block; }
+  .stacked tbody td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    overflow-wrap: anywhere;
+  }
+  .stacked tbody td::before {
+    content: attr(data-label) / "";
+    font-weight: 800;
+  }
+  .stacked tbody td:first-child { background: var(--tint-mint); }
+}
+
 /* Process steps (ordered) */
 .process-steps {
+  overflow: hidden;
+  border-radius: var(--r-md);
   display: grid;
   gap: 0;
   border: 1px solid var(--line);
@@ -2818,7 +2881,7 @@ textarea.form-control {
 
 .process-step {
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
+  grid-template-columns: var(--tap) minmax(0, 1fr);
   gap: clamp(0.75rem, 2.5vw, 1.25rem);
   padding: clamp(1rem, 3.5vw, 1.5rem);
   border-bottom: 1px solid var(--line);
@@ -2830,21 +2893,22 @@ textarea.form-control {
 }
 
 .process-step .ps-num {
-  width: 46px;
-  height: 46px;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
   background: var(--navy);
-  color: #FFFFFF;
+  color: var(--surface);
   font-family: var(--font-head);
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   flex-shrink: 0;
 }
 
 .process-step h3 {
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   margin-bottom: 0.25rem;
 }
 
@@ -2893,7 +2957,7 @@ textarea.form-control {
 }
 
 .stat-strip .stat span {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   margin-top: 0.5rem;
   display: block;
@@ -2902,7 +2966,7 @@ textarea.form-control {
 /* Section CTA band (institutional) */
 .section-cta {
   background: var(--navy);
-  color: #FFFFFF;
+  color: var(--surface);
   padding: clamp(2.25rem, 5vw, 3.5rem) 0;
 }
 
@@ -2915,7 +2979,7 @@ textarea.form-control {
 }
 
 .section-cta h2 {
-  color: #FFFFFF;
+  color: var(--surface);
   font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
   margin-bottom: 0.35rem;
 }
@@ -2942,9 +3006,13 @@ textarea.form-control {
 
 @media (min-width: 960px) {
   .sidebar-layout {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   }
 }
+
+.side-card, .faculty-card, .gk-form-card { border-radius: var(--r-md); }
+#visit { border-top: var(--s-2) solid var(--sun); }
+#visit h2 { font-size: var(--fs-xl); margin-bottom: var(--s-2); }
 
 .side-card {
   background: var(--surface);
@@ -2955,7 +3023,7 @@ textarea.form-control {
 }
 
 .side-card h3 {
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   margin-bottom: 0.85rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--line);
@@ -2987,7 +3055,7 @@ textarea.form-control {
 /* Faculty grid */
 .faculty-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: clamp(1rem, 3vw, 1.5rem);
 }
 
@@ -3000,11 +3068,12 @@ textarea.form-control {
 }
 
 .faculty-avatar {
+  border-radius: 50%;
   width: 84px;
   height: 84px;
   margin: 0 auto 1rem;
   background: var(--navy);
-  color: #FFFFFF;
+  color: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3014,12 +3083,12 @@ textarea.form-control {
 }
 
 .faculty-card h3 {
-  font-size: 1rem;
+  font-size: var(--fs-lg);
   margin-bottom: 0.2rem;
 }
 
 .faculty-card .role {
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--blue);
   margin-bottom: 0.5rem;
@@ -3027,7 +3096,7 @@ textarea.form-control {
 }
 
 .faculty-card p {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   margin: 0;
 }
@@ -3053,12 +3122,13 @@ textarea.form-control {
 
 /* Programme stage cards */
 .stage-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: clamp(1rem, 3vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
 }
 
 .stage-card {
+  flex: 1 1 14rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -3090,7 +3160,7 @@ textarea.form-control {
   padding: var(--s-1) var(--s-3);
   border-radius: var(--r-pill);
   font-family: var(--font-head);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--blue);
   margin-bottom: 0.5rem;
@@ -3108,18 +3178,21 @@ textarea.form-control {
 }
 
 .stage-card .stage-foot {
+  flex-wrap: wrap;
+  gap: var(--s-2);
   margin-top: 1rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   font-weight: 600;
 }
 
 /* Contact detail blocks */
 .contact-details {
+  margin-top: var(--s-6);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -3142,8 +3215,8 @@ textarea.form-control {
   justify-content: center;
 }
 
-.contact-detail h4 {
-  font-size: 0.95rem;
+.contact-detail :is(h3, h4) {
+  font-size: var(--fs-lg);
   margin-bottom: 0.15rem;
 }
 
@@ -3156,7 +3229,7 @@ textarea.form-control {
 
 /* Notice board (refined, no emoji) */
 .notice-col-header h3 {
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
 }
 
 /* Reduce heavy borders on legacy cards */

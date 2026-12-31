@@ -10,15 +10,13 @@ if (!headers_sent()) {
 }
 
 get_header();
+get_template_part('template-parts/page-banner', null, [
+    'title' => __('Parent Corner', 'gk-theme'),
+    'intro' => __('Information and school updates for enrolled families.', 'gk-theme'),
+]);
 ?>
-<section class="section" style="padding-top: 2rem;">
+<section class="section">
     <div class="container container-narrow">
-        <?php gk_breadcrumbs(); ?>
-        <header class="section-header text-center reveal-item">
-            <span class="eyebrow"><?php esc_html_e('Enrolled Families Only', 'gk-theme'); ?></span>
-            <h1><?php esc_html_e('Parent Corner 🔒', 'gk-theme'); ?></h1>
-            <p><?php esc_html_e('A secure portal for enrolled parents to access term calendars, meal menus, and school announcements.', 'gk-theme'); ?></p>
-        </header>
 
         <div class="gk-form-card reveal-item" style="margin-top: 2rem;">
             <div style="background: var(--tint-sky); padding: 1.25rem; border-radius: var(--r-sm); margin-bottom: 2rem; font-size: var(--fs-sm);">

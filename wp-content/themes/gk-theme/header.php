@@ -12,7 +12,7 @@
 <a class="skip-link" href="#main-content"><?php esc_html_e('Skip to main content', 'gk-theme'); ?></a>
 
 <?php
-if (!is_front_page() && gk_setting('announce_enabled')) {
+if (is_page('admissions') && gk_setting('announce_enabled')) {
     get_template_part('template-parts/header/announcement-bar');
 }
 get_template_part('template-parts/header/site-header');

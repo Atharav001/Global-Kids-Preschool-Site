@@ -32,6 +32,8 @@ function contrast(hex1, hex2) {
 }
 
 const colors = {
+  navy: '#096061',
+  lightCopy: '#DEF1E9',
   berry: '#A33F35',
   bg: '#FFFCF5',
   surface: '#FFFFFF',
@@ -49,6 +51,9 @@ const colors = {
 };
 
 const checks = [
+  { name: 'White banner title on teal', fg: colors.surface, bg: colors.navy, min: 4.5 },
+  { name: 'Banner copy on teal', fg: colors.lightCopy, bg: colors.navy, min: 4.5 },
+  { name: 'Gold highlight on teal', fg: colors.sun, bg: colors.navy, min: 4.5 },
   { name: 'Berry heading on Sky', fg: colors.berry, bg: colors.tintSky, min: 4.5 },
   { name: 'Berry heading on Cream', fg: colors.berry, bg: colors.bg, min: 4.5 },
   { name: 'Ink on App BG (body)', fg: colors.ink, bg: colors.bg, min: 4.5 },

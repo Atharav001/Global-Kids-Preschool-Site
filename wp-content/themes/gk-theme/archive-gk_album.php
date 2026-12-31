@@ -4,17 +4,15 @@
  */
 
 get_header();
+get_template_part('template-parts/page-banner', null, [
+    'title' => __('Photo Gallery', 'gk-theme'),
+    'intro' => __('Explore everyday activities and celebrations at school.', 'gk-theme'),
+]);
 ?>
-<section class="section" style="padding-top: 2rem;">
+<section class="section">
     <div class="container">
-        <?php gk_breadcrumbs(); ?>
-        <header class="section-header reveal-item">
-            <span class="eyebrow"><?php esc_html_e('Photo Albums', 'gk-theme'); ?></span>
-            <h1><?php esc_html_e('Campus Life & Celebrations Gallery', 'gk-theme'); ?></h1>
-            <p><?php esc_html_e('A visual collection of everyday joy, festival activities, and discovery moments at Global Kids.', 'gk-theme'); ?></p>
-        </header>
 
-        <div class="cards-grid" style="margin-top: 3rem;">
+        <div class="cards-grid">
             <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
                 <a href="<?php the_permalink(); ?>" class="programme-card reveal-item">
                     <?php if (has_post_thumbnail()) : ?>

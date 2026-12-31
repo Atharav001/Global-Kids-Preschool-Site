@@ -2,9 +2,7 @@
  * Global Kids Preschool — Localhost Preview Server
  * Native Node.js (zero external dependencies).
  *
- * Design language: institutional Indian school portal — sharp geometry,
- * navy + gold accents, a systematic single-line navigation bar with
- * dropdown sub-pages, and connected, fully linked content.
+ * Responsive preview of the preschool theme using the local seed settings.
  */
 
 const http = require('http');
@@ -258,6 +256,12 @@ function renderMobileNav(activeSlug) {
   </aside>`;
 }
 
+const campusAddress = [
+  settings.address_line1, settings.address_line2,
+  settings.address_line1?.includes(settings.area) ? '' : settings.area,
+  [settings.city, settings.pincode].filter(Boolean).join(' – '),
+].filter(Boolean).join(', ');
+
 function renderFooter() {
   return `
   <footer class="site-footer" role="contentinfo">
@@ -271,7 +275,7 @@ function renderFooter() {
           <p style="color: rgba(255,255,255,0.78); font-size:0.92rem; margin-bottom:1.25rem;">
             ${esc(settings.tagline)}. A child-centred preschool in ${esc(settings.area)}, ${esc(settings.city)}, committed to joyful learning, safety and family partnership.
           </p>
-          <div class="footer-contact-item">${icons.mapPin}<span>${esc(settings.address_line1)}, ${esc(settings.area)}, ${esc(settings.city)} – ${esc(settings.pincode)}</span></div>
+          <div class="footer-contact-item">${icons.mapPin}<span>${esc(campusAddress)}</span></div>
           <div style="font-size:0.78rem; color:var(--sun); margin-top:0.4rem;">Affiliated to the Early Childhood Association (ECA India)</div>
         </div>
 
@@ -290,7 +294,7 @@ function renderFooter() {
           <h4>Quick Links</h4>
           <ul class="footer-links-list">
             <li><a href="/about/">About Our School</a></li>
-            <li><a href="/admissions/">Admissions 2026–27</a></li>
+            <li><a href="/admissions/">Admissions</a></li>
             <li><a href="/facilities-safety/">Facilities &amp; Safety</a></li>
             <li><a href="/gallery/">Photo Gallery</a></li>
             <li><a href="/circulars/">Circulars &amp; Notices</a></li>
@@ -376,18 +380,18 @@ function enquiryForm(formTitle, formIntro, opts = {}) {
     <input type="hidden" name="form_timestamp" value="${Date.now()}">
     <div class="form-group">
       <label class="form-label" for="${opts.idPrefix || 'e'}_name">Parent / Guardian Name <span class="required">*</span></label>
-      <input type="text" id="${opts.idPrefix || 'e'}_name" name="parent_name" class="form-control" required placeholder="e.g. Anand Sharma">
+      <input type="text" id="${opts.idPrefix || 'e'}_name" name="parent_name" class="form-control" required autocomplete="name">
       <span class="form-error-msg">Please enter your name.</span>
     </div>
     <div class="form-grid-2">
       <div class="form-group">
         <label class="form-label" for="${opts.idPrefix || 'e'}_phone">Mobile Number <span class="required">*</span></label>
-        <input type="tel" id="${opts.idPrefix || 'e'}_phone" name="phone" class="form-control" required placeholder="10-digit mobile" pattern="[0-9]{10}">
+        <input type="tel" id="${opts.idPrefix || 'e'}_phone" name="phone" class="form-control" required autocomplete="tel-national" placeholder="10-digit mobile" pattern="[0-9]{10}">
         <span class="form-error-msg">Please enter a valid 10-digit mobile number.</span>
       </div>
       <div class="form-group">
         <label class="form-label" for="${opts.idPrefix || 'e'}_email">Email (optional)</label>
-        <input type="email" id="${opts.idPrefix || 'e'}_email" name="email" class="form-control" placeholder="you@email.com">
+        <input type="email" id="${opts.idPrefix || 'e'}_email" name="email" class="form-control" autocomplete="email">
       </div>
     </div>
     <div class="form-grid-2">
@@ -459,7 +463,7 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  ${settings.announce_enabled && active !== 'home' ? `<aside class="announcement-bar" role="complementary" aria-label="School announcement">
+  ${settings.announce_enabled && active === 'admissions' ? `<aside class="announcement-bar" role="complementary" aria-label="School announcement">
     <div><span>${esc(settings.announce_text)}</span> <a href="${esc(settings.announce_url)}">Details →</a></div>
     <button class="announcement-dismiss" type="button" aria-label="Dismiss announcement">${icons.close}</button>
   </aside>` : ''}
@@ -484,8 +488,12 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
   <dialog class="gk-lightbox" aria-label="Image preview">
     <div class="lightbox-content">
       <button class="lightbox-close-btn" type="button" aria-label="Close preview">&times;</button>
-      <img class="lightbox-img" src="" alt="">
-      <p class="lightbox-caption"></p>
+      <img class="lightbox-img" draggable="false" alt="">
+      <p class="lightbox-caption" aria-live="polite"></p>
+      <div class="lightbox-controls" hidden>
+          <button type="button" class="btn btn-secondary btn-sm" data-step="-1">← Previous</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-step="1">Next →</button>
+      </div>
     </div>
   </dialog>
 
@@ -572,7 +580,7 @@ function getHomeHtml() {
     </div>`).join('');
 
   const notices = [
-    ['12 OCT 2026', 'Admissions 2026–27 now open', 'Applications for Toddler, Nursery and KG batches are open. Limited seats per batch.', '/admissions/', true],
+    ['12 OCT 2026', 'Admissions now open', 'Applications for Toddler, Nursery and KG batches are open. Limited seats per batch.', '/admissions/', true],
     ['05 OCT 2026', 'Parent orientation schedule', 'A staggered settling timetable to help new children transition comfortably.', '/circulars/', false],
     ['28 SEP 2026', 'Monsoon health advisory', 'Daily temperature checks and campus sanitisation are in effect.', '/circulars/', false],
   ].map(([date, title, text, href, isNew]) => `<div class="notice-item">
@@ -682,7 +690,7 @@ function getAboutHtml() {
         <p>Over ${esc(settings.children_taught)} children have begun their learning journey with us and moved on to leading primary schools with confidence.</p>
       </div>
       <div class="split-media reveal-item">
-        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80" alt="Children reading together in a bright classroom">
+        <img src="/assets/images/library-story.webp" alt="Children reading together in a bright classroom">
       </div>
     </div>
   </section>
@@ -718,7 +726,7 @@ function getPrincipalsMessageHtml() {
   <section class="section">
     <div class="container split-grid">
       <div class="split-media reveal-item">
-        <img src="/assets/images/principal-welcome.jpg" alt="Head of School at Global Kids Preschool">
+        <img src="/assets/images/principal-welcome.webp" alt="Head of School at Global Kids Preschool">
       </div>
       <div class="reveal-item">
         <span class="eyebrow">From the Head of School</span>
@@ -788,7 +796,7 @@ function getFacultyHtml() {
   ${pageBanner('Faculty &amp; Staff', 'Experienced, trained and genuinely caring early years educators.', [['Home', '/'], ['About', '/about/'], ['Faculty', '/faculty/']])}
   <section class="section">
     <div class="container">
-      ${sectionHeader('Our Team', 'The people your child will learn with', 'All our educators hold relevant early childhood qualifications and undergo background verification before joining.', true)}
+      ${sectionHeader('', 'Meet the team', '', true)}
       <div class="faculty-grid">${faculty}</div>
     </div>
   </section>
@@ -820,7 +828,7 @@ function getAwardsHtml() {
   ${pageBanner('Awards &amp; Recognition', 'Memberships, affiliations and the trust of our families.', [['Home', '/'], ['About', '/about/'], ['Recognition', '/awards/']])}
   <section class="section">
     <div class="container">
-      ${sectionHeader('Recognition', 'Recognition &amp; affiliations', 'We participate in recognised early childhood standards and are transparent about what we publish.', true)}
+      ${sectionHeader('', 'Awards and affiliations', '', true)}
       <div class="accreditation-grid">${items}</div>
       <div class="prose" style="margin:3rem auto 0; max-width:74ch;">
         <p style="font-size:var(--fs-sm);">Recognition listed here reflects the school’s memberships and verified parent feedback. Specific award certificates and affiliations can be inspected during a campus visit.</p>
@@ -851,17 +859,17 @@ function getProgrammesHtml() {
     </tr>`).join('');
 
   return `
-  ${pageBanner('Programmes', 'Developmentally designed programmes for ages 1.5 to 6 years.', [['Home', '/'], ['Programmes', '/programmes/']])}
+  ${pageBanner('Programmes', 'Explore each group’s daily activities, timings and age range.', [['Home', '/'], ['Programmes', '/programmes/']])}
   <section class="section">
     <div class="container">
-      ${sectionHeader('Academic Framework', 'A programme for every stage', 'Each stage is calibrated to the sensory, emotional, linguistic and cognitive milestones of that age.', true)}
+      ${sectionHeader('', 'Find your child’s group', '', true)}
       <div class="stage-grid">${stages}</div>
     </div>
   </section>
 
   <section class="section tint-sky">
     <div class="container">
-      ${sectionHeader('Programmes at a Glance', 'Compare our programmes')}
+      ${sectionHeader('', 'Compare programmes')}
       <div class="table-scroll reveal-item">
         <table class="data-table">
           <thead><tr><th>Programme</th><th>Age Band</th><th>Timings</th><th>Educator Ratio</th><th>Fees</th></tr></thead>
@@ -958,7 +966,7 @@ function getCurriculumHtml() {
         <p style="margin-bottom:1rem;">Our approach draws on Montessori self-discovery, structured play and early literacy practice. Children learn by handling real materials, asking questions and working alongside caring adults.</p>
         <p>We plan around themes and children’s interests, then observe and record progress across language, numeracy, motor skills and social-emotional growth.</p>
       </div>
-      <div class="split-media reveal-item"><img src="/assets/images/library-story.jpg" alt="Children engaged in a guided reading activity"></div>
+      <div class="split-media reveal-item"><img src="/assets/images/library-story.webp" alt="Children engaged in a guided reading activity"></div>
     </div>
     <div class="container" style="margin-top:3rem;">
       <div class="cards-grid">${pillars}</div>
@@ -974,12 +982,11 @@ function getCurriculumHtml() {
 function getAdmissionsHtml(queryParams = {}) {
   const selected = queryParams.programme || '';
   return `
-  ${pageBanner('Admissions 2026–27', 'We welcome you to visit our campus, meet our educators and begin your child’s admission.', [['Home', '/'], ['Admissions', '/admissions/']])}
+  ${pageBanner('Admissions', 'Plan a school visit, meet the teachers and find out how to enrol.', [['Home', '/'], ['Admissions', '/admissions/']])}
   <section class="section">
     <div class="container sidebar-layout">
       <div class="reveal-item">
-        <span class="eyebrow">How to apply</span>
-        <h2>A simple, parent-friendly admission process</h2>
+        <h2>How to apply</h2>
         <div class="process-steps" style="margin-top:1.5rem;">
           <div class="process-step"><div class="ps-num">1</div><div><h3>Enquire or book a visit</h3><p>Submit the enquiry form or call us to schedule a guided campus tour.</p></div></div>
           <div class="process-step"><div class="ps-num">2</div><div><h3>Tour the campus</h3><p>Observe a classroom in session and discuss your child’s needs with our team.</p></div></div>
@@ -994,10 +1001,9 @@ function getAdmissionsHtml(queryParams = {}) {
         </div>
       </div>
       <div class="side-card reveal-item" id="visit">
-        <span class="eyebrow">Book a visit</span>
-        <h2 style="font-size:var(--fs-xl); margin-bottom:0.5rem;">Schedule a campus tour</h2>
-        <p style="font-size:var(--fs-sm); margin-bottom:1.25rem;">Fill in your details and our admissions team will call within one working day to confirm your slot.</p>
-        ${enquiryForm('Confirm &amp; Book Visit', '', { selected, idPrefix: 'adm' })}
+        <h2>Schedule a campus tour</h2>
+        <p style="font-size:var(--fs-sm); margin-bottom:1.25rem;">Leave your contact details so we can call to arrange a visit.</p>
+        ${enquiryForm('Request a visit', '', { selected, idPrefix: 'adm' })}
       </div>
     </div>
   </section>
@@ -1110,9 +1116,9 @@ function getAdmissionsFaqsHtml() {
 
 function getFacilitiesSafetyHtml() {
   const facilities = [
-    ['/assets/images/hero-classroom.jpg', 'Bright Learning Classrooms', 'Naturally lit rooms with child-height shelving and hands-on Montessori materials.'],
-    ['/assets/images/outdoor-play.jpg', 'Outdoor Play Arena', 'Soft-safety lawn, sandpit, climbing frames and shaded seating.'],
-    ['/assets/images/library-story.jpg', 'Reading & Story Corner', 'A cosy nook for daily reading circles, puppets and picture books.'],
+    ['/assets/images/hero-classroom.webp', 'Bright Learning Classrooms', 'Naturally lit rooms with child-height shelving and hands-on Montessori materials.'],
+    ['/assets/images/outdoor-play.webp', 'Outdoor Play Arena', 'Soft-safety lawn, sandpit, climbing frames and shaded seating.'],
+    ['/assets/images/library-story.webp', 'Reading & Story Corner', 'A cosy nook for daily reading circles, puppets and picture books.'],
   ].map(([img, title, text]) => `<div class="campus-gallery-card reveal-item"><img src="${img}" alt="${esc(title)}"><div class="campus-gallery-body"><h4>${title}</h4><p>${text}</p></div></div>`).join('');
 
   const safety = [
@@ -1165,31 +1171,17 @@ function getSafetyHtml() {
 }
 
 function getGalleryHtml() {
-  const album = content.albums[0];
-  const images = [
-    ['https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=80', 'Water and sensory play'],
-    ['https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80', 'Hands-on shape and sorting centre'],
-    ['https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80', 'Storytelling circle'],
-    ['/assets/images/outdoor-play.jpg', 'Outdoor play and movement'],
-    ['/assets/images/hero-classroom.jpg', 'Guided classroom activity'],
-    ['/assets/images/library-story.jpg', 'Reading and picture books'],
-  ];
-  const thumbs = images.map(([src, caption]) => `<div>
-      <img class="gallery-thumbnail" src="${src}" alt="${esc(caption)}" data-lightbox-src="${src}" data-lightbox-alt="${esc(caption)}">
-      <p style="font-size:var(--fs-xs); margin-top:0.5rem; color:var(--ink-soft);">${esc(caption)}</p>
-    </div>`).join('');
+  const thumbs = classroomScenes.map(({ photo, title, alt, detail }) => `<button type="button"
+      class="gallery-shot" data-lightbox-src="/assets/images/${photo}.webp" data-lightbox-alt="${esc(alt)}">
+      <img class="gallery-thumbnail" src="/assets/images/${photo}.webp" alt="${esc(alt)}">
+      <strong>${esc(title)}</strong>
+      <span>${esc(detail)}</span>
+    </button>`).join('');
 
   return `
-  ${pageBanner('Photo Gallery', 'Moments of learning, play and celebration on campus.', [['Home', '/'], ['Campus', '/facilities-safety/'], ['Gallery', '/gallery/']])}
+  ${pageBanner('Photo Gallery', 'Explore the classroom, story corner and playground. Select a photo to see it up close.', [['Home', '/'], ['Campus', '/facilities-safety/'], ['Gallery', '/gallery/']])}
   <section class="section">
-    <div class="container">
-      <div class="side-card reveal-item" style="margin-bottom:2rem;">
-        <h3>${esc(album.title)}</h3>
-        <p style="font-size:var(--fs-sm);">${esc(album.description)}</p>
-        <span style="font-size:var(--fs-xs); color:var(--ok); font-weight:600;">Verified parental photo consent on record</span>
-      </div>
-      <div class="gallery-grid">${thumbs}</div>
-    </div>
+    <div class="container gallery-grid">${thumbs}</div>
   </section>
   ${ctaBand()}`;
 }
@@ -1214,7 +1206,7 @@ function getEventsHtml() {
 
 function getNewsHtml() {
   const items = [
-    ['12 OCT 2026', 'Admissions 2026–27 now open', 'Applications for Toddler, Nursery and KG batches are open. Limited seats per batch.', '/admissions/'],
+    ['12 OCT 2026', 'Admissions now open', 'Applications for Toddler, Nursery and KG batches are open. Limited seats per batch.', '/admissions/'],
     ['05 OCT 2026', 'Parent orientation & settling schedule', 'A staggered settling timetable to help new children transition comfortably.', '/circulars/'],
     ['28 SEP 2026', 'Monsoon health advisory', 'Daily temperature checks and enhanced campus sanitisation are in effect.', '/circulars/'],
     ['20 SEP 2026', 'New reading corner opens', 'Our expanded story nook is now open for daily reading circles.', '/gallery/'],
@@ -1264,7 +1256,7 @@ function getParentCornerHtml() {
 
 function getCircularsHtml() {
   const items = [
-    ['12 OCT 2026', 'Admissions 2026–27 — guidelines & document checklist', '/admissions/documents/'],
+    ['12 OCT 2026', 'Admissions — guidelines & document checklist', '/admissions/documents/'],
     ['05 OCT 2026', 'Parent orientation & phased settling schedule', '/admissions/process/'],
     ['28 SEP 2026', 'Health advisory: monsoon sanitation routine', '/safety/'],
     ['14 SEP 2026', 'Annual Day — costume and schedule circular', '/events/'],
@@ -1355,25 +1347,20 @@ function getContactHtml() {
   <section class="section">
     <div class="container sidebar-layout">
       <div class="reveal-item">
+        <h2>Get in touch</h2>
         <div class="contact-details">
-          <div class="contact-detail"><div class="cd-icon">${icons.mapPin}</div><div><h4>Campus Address</h4><p>${esc(settings.address_line1)}, ${esc(settings.address_line2)}, ${esc(settings.area)}, ${esc(settings.city)} – ${esc(settings.pincode)}</p></div></div>
-          <div class="contact-detail"><div class="cd-icon">${icons.phone}</div><div><h4>Admissions Line</h4><a href="tel:${esc(settings.phone_e164)}">${esc(settings.phone_display)}</a></div></div>
-          <div class="contact-detail"><div class="cd-icon">${icons.whatsapp}</div><div><h4>WhatsApp Helpdesk</h4><a href="${wa()}" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></div></div>
-          <div class="contact-detail"><div class="cd-icon">${icons.mail}</div><div><h4>Email</h4><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a></div></div>
-          <div class="contact-detail"><div class="cd-icon">${icons.clock}</div><div><h4>Office &amp; Visiting Hours</h4><p>${esc(settings.hours_text)}</p></div></div>
+          <div class="contact-detail"><div class="cd-icon">${icons.mapPin}</div><div><h3>Campus Address</h3><p>${esc(campusAddress)}</p></div></div>
+          <div class="contact-detail"><div class="cd-icon">${icons.phone}</div><div><h3>Admissions Line</h3><a href="tel:${esc(settings.phone_e164)}">${esc(settings.phone_display)}</a></div></div>
+          <div class="contact-detail"><div class="cd-icon">${icons.whatsapp}</div><div><h3>WhatsApp Helpdesk</h3><a href="${wa()}" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></div></div>
+          <div class="contact-detail"><div class="cd-icon">${icons.mail}</div><div><h3>Email</h3><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a></div></div>
+          <div class="contact-detail"><div class="cd-icon">${icons.clock}</div><div><h3>Office &amp; Visiting Hours</h3><p>${esc(settings.hours_text)}</p></div></div>
         </div>
         <div style="margin-top:1.5rem;">
           <a href="${esc(settings.maps_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get Directions ${icons.arrowRight}</a>
         </div>
-        <div class="map-facade" data-map-url="${esc(settings.maps_url)}" style="margin-top:1.5rem; border:1px solid var(--line); background:var(--tint-sky); padding:2.5rem 1.5rem; text-align:center; cursor:pointer;">
-          <div style="color:var(--navy); margin-bottom:0.5rem;">${icons.mapPin}</div>
-          <strong style="display:block;">View us on Google Maps</strong>
-          <span style="font-size:var(--fs-xs); color:var(--ink-soft);">Click to open directions</span>
-        </div>
       </div>
       <div class="side-card reveal-item" id="visit">
-        <span class="eyebrow">Enquiry</span>
-        <h2 style="font-size:var(--fs-xl); margin-bottom:0.5rem;">Send an enquiry</h2>
+        <h2>Send an enquiry</h2>
         <p style="font-size:var(--fs-sm); margin-bottom:1.25rem;">Have a question about admissions, timings or transport? Reach out and we will respond promptly.</p>
         ${enquiryForm('Send Enquiry', '', { idPrefix: 'contact' })}
       </div>
@@ -1498,7 +1485,7 @@ const ROUTES = {
   '/programmes/daycare': () => ({ title: 'Daycare & Extended Care', active: '', html: getProgrammeSingleHtml('daycare') }),
   '/our-approach': () => ({ title: 'Curriculum & Approach', active: 'our-approach', html: getCurriculumHtml() }),
 
-  '/admissions': () => ({ title: 'Admissions 2026–27', active: 'admissions', html: getAdmissionsHtml(currentQuery) }),
+  '/admissions': () => ({ title: 'Admissions', active: 'admissions', html: getAdmissionsHtml(currentQuery) }),
   '/admissions/process': () => ({ title: 'Admission Process', active: '', html: getAdmissionsProcessHtml() }),
   '/admissions/eligibility': () => ({ title: 'Age Criteria & Eligibility', active: '', html: getAdmissionsEligibilityHtml() }),
   '/admissions/documents': () => ({ title: 'Documents Checklist', active: '', html: getAdmissionsDocumentsHtml() }),

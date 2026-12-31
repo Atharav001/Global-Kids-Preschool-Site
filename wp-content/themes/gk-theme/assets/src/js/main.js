@@ -165,6 +165,17 @@
     });
   }
 
+  // Pair each value with its column heading when a comparison stacks on mobile.
+  document.querySelectorAll('table.data-table').forEach((table) => {
+    const labels = Array.from(table.querySelectorAll('thead th'), (th) => th.textContent.trim());
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    if (!labels.length || !rows.every((row) => row.cells.length === labels.length)) return;
+    rows.forEach((row) => Array.from(row.cells).forEach((cell, index) => {
+      cell.dataset.label = labels[index];
+    }));
+    table.classList.add('stacked');
+  });
+
   // 5. Native <dialog> Lightbox
   const lightbox = document.querySelector('.gk-lightbox');
   if (lightbox) {
@@ -172,20 +183,48 @@
     const lightboxCaption = lightbox.querySelector('.lightbox-caption');
     const lightboxClose = lightbox.querySelector('.lightbox-close-btn');
 
-    document.querySelectorAll('[data-lightbox-src]').forEach((thumb) => {
+    const thumbnails = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+    const controls = lightbox.querySelector('.lightbox-controls');
+    let index = 0;
+
+    function showPhoto(next) {
+      index = (next + thumbnails.length) % thumbnails.length;
+      const { lightboxSrc, lightboxAlt = '' } = thumbnails[index].dataset;
+      lightboxImg.src = lightboxSrc;
+      lightboxImg.alt = lightboxAlt;
+      lightboxCaption.textContent = lightboxAlt;
+    }
+
+    thumbnails.forEach((thumb, position) => {
       thumb.addEventListener('click', () => {
-        const src = thumb.getAttribute('data-lightbox-src');
-        const alt = thumb.getAttribute('data-lightbox-alt') || '';
-        if (lightboxImg) {
-          lightboxImg.src = src;
-          lightboxImg.alt = alt;
-        }
-        if (lightboxCaption) {
-          lightboxCaption.textContent = alt;
-        }
+        showPhoto(position);
         lightbox.showModal();
       });
     });
+
+    if (controls && thumbnails.length > 1) {
+      controls.hidden = false;
+      controls.querySelectorAll('[data-step]').forEach((button) => {
+        button.addEventListener('click', () => showPhoto(index + Number(button.dataset.step)));
+      });
+      lightbox.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        showPhoto(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      });
+      let startPoint;
+      lightboxImg.addEventListener('pointerdown', (event) => {
+        startPoint = event.isPrimary ? event : null;
+      });
+      lightboxImg.addEventListener('pointerup', (event) => {
+        if (event.pointerId !== startPoint?.pointerId) return;
+        const delta = event.clientX - startPoint.clientX;
+        if (Math.abs(delta) > 48 && Math.abs(delta) > Math.abs(event.clientY - startPoint.clientY)) {
+          showPhoto(index + (delta < 0 ? 1 : -1));
+        }
+        startPoint = null;
+      });
+    }
 
     if (lightboxClose) {
       lightboxClose.addEventListener('click', () => {

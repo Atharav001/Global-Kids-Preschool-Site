@@ -10,3 +10,10 @@ The first screen should help a parent recognise the school, see a real activity 
 4. **Verification** — Review all 34 preview routes plus the error page at 360, 390, 768, 1024, 1184 and 1440 CSS pixels. Exercise keyboard navigation, the tour and reduced motion. Run lint, build, contrast and project checks.
 
 The school settings, descriptions and existing images are preview material. The school still needs to confirm facts and photo permissions before launch.
+
+## Review results
+
+- The local preview returned the expected responses across 34 routes and the 404 page at all six planned widths. Browser checks found one primary heading per page, no failed eagerly loaded images, no JavaScript errors and no clipped headings or visible navigation links.
+- The internal link check resolved 68 distinct page and fragment destinations. Chrome checks covered menu focus, Escape, the tour, optional sound controls, reduced motion, gallery navigation and focus return, all four mobile comparison tables and both visit anchors.
+- Lint, build, contrast checks and the project tests passed. Compressed CSS measured 12.51 KB and JavaScript 4.96 KB. The build exported 34 pages and packaged the WordPress theme and plugin.
+- All 27 theme PHP files passed a syntax parser. Browser checks used the Node preview. WordPress runtime testing, delivery of actual enquiries and final approval of content and photographs remain separate launch checks.

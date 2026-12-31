@@ -4,17 +4,15 @@
  */
 
 get_header();
+get_template_part('template-parts/page-banner', null, [
+    'title' => __('Programmes', 'gk-theme'),
+    'intro' => __('Explore each group’s daily activities, timings and age range.', 'gk-theme'),
+]);
 ?>
-<section class="section" style="padding-top: 2rem;">
+<section class="section">
     <div class="container">
-        <?php gk_breadcrumbs(); ?>
-        <header class="section-header reveal-item">
-            <span class="eyebrow"><?php esc_html_e('Academic & Play Framework', 'gk-theme'); ?></span>
-            <h1><?php esc_html_e('Early Childhood Programmes for Ages 1.5 to 6', 'gk-theme'); ?></h1>
-            <p><?php esc_html_e('Curriculums specifically calibrated for sensory, emotional, linguistic, and cognitive milestones.', 'gk-theme'); ?></p>
-        </header>
 
-        <div class="cards-grid" style="margin-top: 3rem;">
+        <div class="cards-grid">
             <?php if (have_posts()) : while (have_posts()) : the_post();
                 $age_from = get_post_meta(get_the_ID(), '_gk_age_from', true);
                 $age_to = get_post_meta(get_the_ID(), '_gk_age_to', true);

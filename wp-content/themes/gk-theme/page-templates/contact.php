@@ -4,17 +4,15 @@
  */
 
 get_header();
+get_template_part('template-parts/page-banner', null, [
+    'title' => __('Contact Us', 'gk-theme'),
+    'intro' => __('Call the school, send an enquiry or get directions for your visit.', 'gk-theme'),
+]);
 ?>
-<section class="section" style="padding-top: 2rem;">
+<section class="section">
     <div class="container">
-        <?php gk_breadcrumbs(); ?>
-        <header class="section-header reveal-item">
-            <span class="eyebrow"><?php esc_html_e('Connect With Us', 'gk-theme'); ?></span>
-            <h1><?php esc_html_e('We Would Love to Welcome You to Campus', 'gk-theme'); ?></h1>
-            <p><?php esc_html_e('Drop by for a visit, message us directly on WhatsApp, or call our admissions desk.', 'gk-theme'); ?></p>
-        </header>
 
-        <div class="hero-grid" style="align-items: flex-start; margin-top: 3rem;">
+        <div class="sidebar-layout">
             <div class="reveal-item" style="display: flex; flex-direction: column; gap: 2rem;">
                 <div class="gk-form-card">
                     <h3><?php esc_html_e('Campus Location & Direct Lines', 'gk-theme'); ?></h3>

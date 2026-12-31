@@ -99,10 +99,11 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 | Component | Spec |
 |---|---|
 | **Button** | Pill, min-height 48px, padding 0 1.5rem, Fredoka 600. *Primary:* `--sun` bg, `--on-sun` text, hover `--sun-hover` + lift 2px. *Secondary:* 2px `--ink` outline, transparent, hover fills `--ink` w/ white text. *Text:* underline offset 4px, `--blue`. Press: scale .98. |
-| **Header** | Sticky, `--bg` at 92% + subtle blur only if perf OK; logo left, nav centre, "Book a Visit" button right; shadow appears after 8px scroll. Mobile: logo + menu button. |
-| **Mobile menu** | Full-screen sheet, 56px links, close button first in focus order, traps focus, Esc closes, includes Call/WhatsApp buttons. |
-| **Contact actions** | Inline Call and WhatsApp buttons in the hero. No fixed contact controls. |
-| **Announcement bar** | `--tint-sun`, centred 1-line, dismissible (remembers via localStorage), toggled in Settings. |
+| **Header** | Sticky dark teal masthead, crest and school name at left, divider, current page highlighted with gold, visit action at right. |
+| **Mobile menu** | Below 72em a single menu button opens the navigation drawer with a visit link. Escape closes it and returns focus. |
+| **Contact actions** | Inline visit and WhatsApp actions in the hero. Call, WhatsApp and visit links near the footer. No fixed contact controls. |
+| **Announcement bar** | Admissions only, dismissible and controlled in Settings. |
+| **Interior title** | Teal banner with breadcrumb links, white display heading, brief lead text and a paper plane on wide screens. |
 | **Section header** | Eyebrow + H2 + optional 1–2 line sub (max 55ch), left-aligned on mobile, centred on desktop. |
 | **Hero** | See §6 Home. |
 | **Trust strip** | 2×2 grid mobile / 4 across desktop; big Fredoka number + label; renders only items with data. |
@@ -112,7 +113,7 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 | **Safety checklist** | Grid of icon + label + short note; check icon in `--ok`. |
 | **Teacher card** | Square photo `--r-md`, name, role, qualification line. |
 | **Testimonial card** | Quote in Fredoka 500 `--fs-lg`, parent name + programme; tint background; 3 max visible, others stacked (no carousel). |
-| **Gallery** | CSS grid (2 cols mobile / 3–4 desktop), uniform crops in grid; native `<dialog>` lightbox with arrows, swipe, Esc, focus return, alt text announced. |
+| **Gallery** | CSS grid (1 column mobile, 2 tablet, 3 desktop), uniform crops in grid; native `<dialog>` lightbox with arrows, swipe, Esc, focus return, alt text announced. |
 | **FAQ** | `<details>/<summary>`, 56px summary row, plus/minus icon rotates, one open allowed at a time optional. |
 | **Steps** | Numbered circles (Fredoka) joined by dashed line; 4 steps. |
 | **Fee card** (if shown) | Programme name, ₹ amount + period, inclusions list; no "most popular" gimmicks. |
@@ -138,28 +139,17 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 
 Fixed slugs (do not rename): `/` · `/about/` · `/programmes/` (+ `/programmes/{slug}/`) · `/our-approach/` · `/facilities-safety/` · `/admissions/` · `/gallery/` (+ `/gallery/{album}/`) · `/news/` · `/reviews/` · `/parent-corner/` · `/contact/` · `/thank-you/` · `/privacy-policy/` · `/terms/` · `/photo-child-safety-policy/`
 
-Navigation: **Primary** — About · Programmes · Facilities & Safety · Admissions · Gallery · Contact (+ "More": Our Approach, News, Reviews, Parent Corner). **Footer** — all pages + legal. Every page ends with one primary CTA (Book a Visit) and offers WhatsApp.
+Primary navigation groups school information under About, Programmes, Admissions, Facilities and Parents, with direct Home, Contact and visit links. Programme choices, safety details and admissions steps have dedicated pages.
 
-### Home (top → bottom)
-1. **Header** with the school name, Home, Admissions, Programmes, Facilities and School visits. Use a compact second row on small screens.
-2. **Hero** with welcome, school location, classroom photo, Call and WhatsApp.
-3. **A peek inside** with classroom, reading and outdoor scenes. Controls change the photo and description together. Sound starts off.
-4. **Trust strip** when data is available.
-5. **About the school** with a link to the story.
-6. **Why Global Kids** (`--bg`): 4–6 USP cards, each with a specific fact
-7. **A day at Global Kids** (`--tint-mint`): timeline
-8. **Safety information** lives on Facilities.
-9. **Gallery strip** (`--tint-blush`): 6 photos + "View gallery"
-10. **Founder note** (`--bg`): blob photo + 3-line note + signature-style name (text, not image)
-11. **Teachers** (`--tint-lilac`)
-12. **Reviews** (`--bg`): 3 testimonials + Google link (only if configured)
-13. **Admissions steps** live on Admissions.
-14. **FAQ** (`--bg`): 6 questions + "More FAQs"
-15. **CTA band + map card**
-16. **Footer**
+### Home
+1. The school name, location and Home indicator identify the site.
+2. The first screen introduces the school with a classroom photo, location, visit link and WhatsApp.
+3. A peek inside offers classroom, reading and outdoor scenes. Controls change the photo and description together. Sound starts off.
+4. The school introduction links to the principal’s message. Notices, events and school figures depend on available content. The static preview also shows the school’s approach and parent feedback from the sample material.
+5. The visit invitation, privacy choices and footer finish the page.
 
 ### Programmes index / detail
-Index: intro + grid + comparison table. Detail: hero (title, age chip, photo), at-a-glance row (age · timing · ratio · fee), "What your child will do" (3–5 cards), sample schedule, gallery, related FAQs, CTA band.
+The preview index has an introduction, group cards and a comparison table. On narrow screens, each row stacks into labelled values. Without JavaScript, tables scroll horizontally. Detail: hero (title, age chip, photo), at-a-glance row (age · timing · ratio · fee), "What your child will do" (3–5 cards), sample schedule, gallery, related FAQs, CTA band.
 
 ### About
 Story (editorial two-column, blob photo), founder note, values (3 cards), team grid, CTA.
