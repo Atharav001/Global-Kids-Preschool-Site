@@ -157,7 +157,7 @@ const NAV = [
   {
     label: 'Facilities', href: '/facilities-safety/',
     children: [
-      ['Facilities & Infrastructure', '/facilities-safety/'],
+      ['Facilities & Safety', '/facilities-safety/'],
       ['Child Safety & Security', '/safety/'],
       ['Photo Gallery', '/gallery/'],
       ['Events & Activities', '/events/'],
@@ -179,9 +179,8 @@ const NAV = [
 
 function isActive(item, activeSlug) {
   if (item.href === '/') return activeSlug === 'home';
-  const leaf = item.children ? item.children.map((c) => c[1]) : [item.href];
-  return leaf.some((href) => href.replace(/\/$/, '') === '/' + activeSlug) ||
-    (item.children || []).some((c) => '/' + activeSlug + '/' === c[1]);
+  const path = '/' + activeSlug + '/';
+  return item.href === path || item.children?.some(([, href]) => href === path);
 }
 
 /* ------------------------------------------------------------------ *
@@ -220,19 +219,12 @@ function renderHeader(activeSlug) {
       </nav>
 
       <div class="header-cta-group">
-        <a class="mobile-home" href="/"${activeSlug === 'home' ? ' aria-current="page"' : ''}>Home</a>
-        <a href="/admissions/#visit" class="btn btn-primary">School visits</a>
+        <a href="/admissions/#visit" class="btn btn-primary">Book a visit</a>
         <button class="btn-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Open navigation menu">
           ${icons.menu}
         </button>
       </div>
     </div>
-    <nav class="compact-nav" aria-label="School information">
-      <a href="/admissions/">Admissions</a>
-      <a href="/programmes/">Programmes</a>
-      <a href="/facilities-safety/">Facilities</a>
-      <a href="/admissions/#visit">School visits</a>
-    </nav>
   </header>`;
 }
 
@@ -254,14 +246,14 @@ function renderMobileNav(activeSlug) {
 
   return `
   <div class="mobile-menu-overlay" aria-hidden="true"></div>
-  <aside id="mobile-menu-drawer" class="mobile-menu-drawer" aria-label="Mobile navigation">
+  <aside id="mobile-menu-drawer" class="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
     <div class="mobile-menu-header">
       <a href="/" class="brand-logo">${renderEmblem()}<span class="brand-text"><span class="brand-title">${esc(settings.school_name)}</span></span></a>
       <button class="btn-menu-close btn-menu-toggle" type="button" aria-label="Close navigation menu">${icons.close}</button>
     </div>
     <ul class="mobile-nav-list">${items}</ul>
     <div class="mobile-menu-actions">
-      <a href="/admissions/#visit" class="btn btn-primary">School visits</a>
+      <a href="/admissions/#visit" class="btn btn-primary">Book a visit</a>
     </div>
   </aside>`;
 }
@@ -1510,7 +1502,7 @@ function resolvePage(pathname, query = {}) {
 
   const html = renderPage({
     title: result.title,
-    active: result.active,
+    active: result.active || pathname.slice(1),
     contentHtml: result.html,
   });
 

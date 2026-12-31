@@ -65,3 +65,7 @@ This is an append-only log of architectural and technical decisions, tradeoffs, 
 
 - At the owner's request, moved programme and facility grids and the visit form off Home. Admissions, Programmes, Facilities and School visits are visible in the header. Home has a current-page marker. Replaced fixed contact controls with inline actions.
 - The bee follows the selected flower and a live region announces the count. The short original pop effect from Sound loads on interaction and can be muted. The animation uses transforms and honours reduced motion. No extra library is required.
+
+## School identity and navigation
+
+The supplied reference sites separate the logo, main links and visit action. Use one full navigation row from 72em and one drawer below that breakpoint. The previous secondary link row duplicated the menu. Reserve Fredoka for the school identity and display text, with Nunito for navigation and reading. The teal and gold system is shared across the static export and WordPress theme.

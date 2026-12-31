@@ -4,7 +4,7 @@
  */
 ?>
 <div class="mobile-menu-overlay" aria-hidden="true"></div>
-<aside id="mobile-menu-drawer" class="mobile-menu-drawer" aria-label="<?php esc_attr_e('Mobile Navigation', 'gk-theme'); ?>">
+<aside id="mobile-menu-drawer" class="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e('Mobile Navigation', 'gk-theme'); ?>">
     <div class="mobile-menu-header">
         <div style="display: flex; align-items: center; gap: 0.75rem;">
             <?php get_template_part('template-parts/icons/school-emblem'); ?>
@@ -34,7 +34,7 @@
 
     <div class="mobile-menu-actions">
         <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-primary" style="width: 100%;">
-            <?php esc_html_e('School visits', 'gk-theme'); ?>
+            <?php esc_html_e('Book a visit', 'gk-theme'); ?>
         </a>
     </div>
 </aside>

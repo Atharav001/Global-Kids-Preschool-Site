@@ -32,15 +32,15 @@ function contrast(hex1, hex2) {
 }
 
 const colors = {
-  berry: '#BA3E60',
-  bg: '#FFF9EF',
+  berry: '#A33F35',
+  bg: '#FFFCF5',
   surface: '#FFFFFF',
-  ink: '#283353',
-  inkSoft: '#505675',
-  sun: '#FFC93C',
-  onSun: '#283353',
-  blue: '#354CB0',
-  navy900: '#292F59',
+  ink: '#113D42',
+  inkSoft: '#445E61',
+  sun: '#FFCE49',
+  onSun: '#113D42',
+  blue: '#075D68',
+  navy900: '#073E46',
   tintSky: '#E2F3FF',
   tintMint: '#DDF6EB',
   tintBlush: '#FFE5DE',

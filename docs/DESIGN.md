@@ -212,3 +212,7 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 ## 11. Preschool refresh overrides
 
 The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use a sky background, a crayon underline, a smiling sun and a flower garden. Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The WordPress version pairs its photo with the booking form.
+
+## 12. School identity revision
+
+Use a deep teal masthead (#073E46), school teal (#096061), gold (#FFCE49), cream (#FFFCF5) and dark ink (#113D42). The wordmark and crest share a column separated from desktop navigation by a vertical rule. From 72em, show links and the visit action. Smaller screens show a single menu trigger with the visit link also in the drawer. The mobile drawer closes on Escape or a transition to desktop.

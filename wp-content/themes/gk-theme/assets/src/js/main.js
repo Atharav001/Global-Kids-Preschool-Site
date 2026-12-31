@@ -20,6 +20,24 @@
     handleScroll();
   }
 
+  document.querySelectorAll('.nav-item').forEach((item) => {
+    const link = item.querySelector('.nav-link');
+    if (!item.querySelector('.nav-dropdown')) return;
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        link.focus();
+        item.classList.add('dismissed');
+      }
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        item.classList.remove('dismissed');
+        item.querySelector('.nav-dropdown a').focus();
+      }
+    });
+    item.addEventListener('pointerenter', () => item.classList.remove('dismissed'));
+    link.addEventListener('focus', () => item.classList.remove('dismissed'));
+  });
+
   // 2. Accessible Mobile Navigation Sheet
   const menuToggle = document.querySelector('.btn-menu-toggle');
   const menuOverlay = document.querySelector('.mobile-menu-overlay');
@@ -47,9 +65,23 @@
     if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMenu);
     menuOverlay.addEventListener('click', closeMenu);
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menuDrawer.classList.contains('open')) {
-        closeMenu();
+    const desktop = window.matchMedia('(min-width: 72em)');
+    desktop.addEventListener('change', () => {
+      if (desktop.matches && menuDrawer.classList.contains('open')) closeMenu();
+    });
+
+    menuDrawer.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+      if (event.key !== 'Tab') return;
+      const targets = [...menuDrawer.querySelectorAll('a, button')].filter((el) => el.offsetWidth);
+      const first = targets[0];
+      const last = targets[targets.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
   }

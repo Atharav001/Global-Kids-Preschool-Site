@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 }
 
 function gk_theme_scripts() {
-    $theme_version = '1.1.0';
+    $theme_version = '1.2.0';
 
     // Main Design System Stylesheet
     wp_enqueue_style(
