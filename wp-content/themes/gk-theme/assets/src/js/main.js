@@ -96,70 +96,80 @@
     });
   });
 
-  // The introduction doubles as a manual photo tour. Never advance on a timer.
-  const tour = document.querySelector('.home-hero');
-  if (tour) {
-    const controls = tour.querySelector('.tour-controls');
-    const choices = [...tour.querySelectorAll('.tour-choice')];
-    const photo = tour.querySelector('.tour-photo');
-    const story = tour.querySelector('.lead');
-    const sound = tour.querySelector('.tour-sound');
-    const cue = new Audio();
-    cue.preload = 'none';
-    cue.src = sound.dataset.audio;
-    cue.volume = 0.25;
-    const start = tour.querySelector('.tour-start');
-    let current = 0;
-    controls.hidden = false;
-    start.hidden = false;
-    const advance = (step) => selectScene(choices[(current + step + choices.length) % choices.length]);
-    tour.querySelector('.tour-prev').addEventListener('click', () => advance(-1));
-    tour.querySelector('.tour-next').addEventListener('click', () => advance(1));
-    start.addEventListener('click', () => advance(1));
-
-    function playCue() {
-      if (sound.getAttribute('aria-pressed') !== 'true') return;
-      cue.currentTime = 0;
-      cue.play().catch((error) => {
-        if (error.name !== 'AbortError') sound.setAttribute('aria-pressed', 'false');
-      });
-    }
-
-    sound.addEventListener('click', () => {
-      const enable = sound.getAttribute('aria-pressed') === 'false';
-      sound.setAttribute('aria-pressed', String(enable));
-      if (enable) playCue();
-      else cue.pause();
+  // Browsers may withhold permission until a gesture. Respect an explicit pause.
+  const music = document.querySelector('.music-toggle');
+  if (music) {
+    const track = new Audio();
+    const preference = 'gk-music';
+    track.loop = true;
+    track.preload = 'none';
+    track.volume = 0.32;
+    track.src = music.dataset.track;
+    music.hidden = false;
+    // Continue the tune across navigation in this tab.
+    track.addEventListener('loadedmetadata', () => {
+      try {
+        const resume = Number(sessionStorage.getItem('gk-position'));
+        if (resume > 0 && resume < track.duration) track.currentTime = resume;
+      } catch { /* Storage disabled. */ }
+    }, { once: true });
+    window.addEventListener('pagehide', () => {
+      try {
+        if (track.currentTime) sessionStorage.setItem('gk-position', String(track.currentTime));
+      } catch { /* Storage disabled. */ }
     });
+    let enabled = true;
+    try { enabled = localStorage.getItem(preference) !== 'off'; } catch { /* Session only. */ }
 
-    function selectScene(choice) {
-      if (choice.getAttribute('aria-pressed') === 'true') return;
-      choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
-      current = choices.indexOf(choice);
-      tour.classList.toggle('showing-photo', current !== 0);
-      start.textContent = current === 0 ? 'Take a tour' : current === choices.length - 1 ? 'Back to start' : 'Next stop';
-      photo.src = choice.dataset.photo;
-      photo.alt = choice.dataset.alt;
-      story.textContent = choice.dataset.story;
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && photo.animate) {
-        photo.animate([{ opacity: 0.45, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
-          { duration: 420, easing: 'ease-out' });
-      }
-      playCue();
+    function updateMusic() {
+      music.setAttribute('aria-pressed', String(!track.paused));
+      music.title = track.paused ? 'Play music' : 'Pause music';
     }
-
-    choices.forEach((choice, index) => {
-      choice.addEventListener('click', () => selectScene(choice));
-      choice.addEventListener('keydown', (event) => {
-        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-        event.preventDefault();
-        const offset = event.key === 'ArrowLeft' ? -1 : 1;
-        const next = choices[(index + offset + choices.length) % choices.length];
-        next.focus({ preventScroll: true });
-        selectScene(next);
-      });
+    function startMusic() {
+      track.play().catch(updateMusic);
+    }
+    function firstInteraction(event) {
+      if (!enabled || music.contains(event.target) || !track.paused) return;
+      startMusic();
+    }
+    function stopListening() {
+      document.removeEventListener('click', firstInteraction);
+      document.removeEventListener('keydown', firstInteraction);
+    }
+    track.addEventListener('playing', stopListening);
+    track.addEventListener('play', updateMusic);
+    track.addEventListener('pause', updateMusic);
+    music.addEventListener('click', () => {
+      stopListening();
+      enabled = track.paused;
+      if (enabled) startMusic();
+      else track.pause();
+      try { localStorage.setItem(preference, enabled ? 'on' : 'off'); } catch { /* Session only. */ }
     });
+    if (enabled) {
+      document.addEventListener('click', firstInteraction);
+      document.addEventListener('keydown', firstInteraction);
+      startMusic();
+    }
   }
+
+  // Follow a mouse at a small offset, leaving native cursors and hit targets intact.
+  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const bee = document.createElement('span');
+  bee.className = 'cursor-bee';
+  bee.setAttribute('aria-hidden', 'true');
+  document.body.append(bee);
+  const hideBee = () => bee.classList.remove('flying');
+  document.addEventListener('pointermove', (event) => {
+    if (!mouse.matches || event.pointerType !== 'mouse' ||
+        event.target.closest('input, select, textarea, [contenteditable], dialog')) return hideBee();
+    const x = event.clientX + (event.clientX > innerWidth - 70 ? -58 : 18);
+    const y = event.clientY + (event.clientY > innerHeight - 64 ? -52 : 16);
+    bee.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    bee.classList.add('flying');
+  });
+  document.addEventListener('pointerleave', hideBee);
+  window.addEventListener('blur', hideBee);
 
   // 4. Announcement Bar Dismissal
   const announcementBar = document.querySelector('.announcement-bar');

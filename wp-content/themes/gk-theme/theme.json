@@ -38,8 +38,8 @@
           "slug": "head"
         },
         {
-          "fontFamily": "\"Nunito\", system-ui, -apple-system, sans-serif",
-          "name": "Nunito (Body & UI)",
+          "fontFamily": "\"Poppins\", system-ui, -apple-system, sans-serif",
+          "name": "Poppins (Body & UI)",
           "slug": "body"
         }
       ],

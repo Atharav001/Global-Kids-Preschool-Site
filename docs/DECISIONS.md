@@ -81,3 +81,9 @@ The shared page banner repeats the homepage typography and chalk drawings. Admis
 ## Illustrated welcome
 
 The owner requested a closer match to the supplied preschool banners. The logo and navigation now sit on white above one illustrated scene. An original elephant and red panda fly on a pencil, with a curved trail tied to the headline. The 163,090-byte transparent WebP loads first. Classroom photographs load on selection. The flight entrance plays once and respects reduced motion. Contact links remain in the closing invitation. No new plugin, font or library is needed.
+
+## Classroom photography and sound
+
+The owner selected Little Millennium as the navigation, type and photographic reference. Self-host Latin Poppins 400, 600 and 700 from Fontsource under the bundled OFL. They replace Nunito on the page. With Fredoka the requested fonts total 51,372 bytes, below 80 KB. The new teacher and children are AI-generated illustrative figures. Keep them distinct from actual enrolled families and staff.
+
+The original 40-second Sound instrumental uses a mono MP3 at 56 kbps. It loops quietly, observes browser playback restrictions and remembers a pause. No runtime dependency was added. Smaller WebP activity images keep transfer costs down. The existing bee illustration follows a mouse without intercepting clicks.

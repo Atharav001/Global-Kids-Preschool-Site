@@ -217,7 +217,9 @@ function renderHeader(activeSlug) {
       </nav>
 
       <div class="header-cta-group">
-        <a href="/admissions/#visit" class="btn btn-primary">Book a visit</a>
+        <button type="button" class="music-toggle" hidden aria-label="Background music" title="Play music" aria-pressed="false" data-track="/assets/src/playtime.mp3">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="muted" d="M3 3l18 18"/></svg>
+        </button>
         <button class="btn-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Open navigation menu">
           ${icons.menu}
         </button>
@@ -530,54 +532,12 @@ const classroomScenes = [
   },
 ];
 
-function classroomTour() {
-  const welcome = {
-    photo: 'pencil-flight', title: 'Welcome',
-    alt: 'A little elephant pilot and red panda flying on a yellow pencil',
-    story: settings.announce_enabled && settings.announce_text
-      ? settings.announce_text : settings.tagline,
-  };
-  const scenes = [welcome, ...classroomScenes].map(({ photo, title, alt, story }, index) => `
-    <button class="tour-choice" type="button" aria-pressed="${index === 0}"
-      aria-label="${esc(title)}" title="${esc(title)}" data-photo="/assets/images/${photo}.webp"
-      data-alt="${esc(alt)}" data-story="${esc(story)}"></button>`).join('');
-  return `
-  <section class="home-hero" aria-labelledby="welcome">
-    <div class="container home-hero-grid">
-      <div class="home-hero-inner">
-        <h1 id="welcome">Let curiosity<br><span>take flight!</span></h1>
-        <p class="lead" aria-live="polite" aria-atomic="true">${esc(welcome.story)}</p>
-        <div class="hero-actions">
-          <a href="/admissions/#visit" class="btn btn-gold">Book a visit ${icons.arrowRight}</a>
-          <button class="tour-start" type="button" hidden>Take a tour</button>
-        </div>
-      </div>
-      <div class="home-hero-media">
-        <img class="tour-photo" src="/assets/images/pencil-flight.webp" alt="${esc(welcome.alt)}" width="1000" height="811" fetchpriority="high">
-      </div>
-      <div class="tour-controls" hidden>
-        <button type="button" class="tour-prev" aria-label="Previous slide">←</button>
-        ${scenes}
-        <button type="button" class="tour-next" aria-label="Next slide">→</button>
-        <button class="tour-sound" type="button" aria-pressed="false" aria-label="Tour sound effects" title="Tour sound effects" data-audio="/assets/src/flower-pop.wav"></button>
-      </div>
-    </div>
-  </section>`;
-}
-
 function getHomeHtml() {
-  const usps = [
-    [icons.heart, 'Joy-Led Learning', 'Children learn best through play. We build curiosity, confidence and a genuine love for school.'],
-    [icons.users, 'Small Groups', 'Thoughtful educator-to-child ratios so every child is seen, heard and supported every day.'],
-    [icons.shield, 'Safety First', 'Verified staff, CCTV-monitored premises and a strict authorised pick-up protocol.'],
-    [icons.book, 'Ready for Primary', 'A structured literacy and numeracy foundation that prepares children for formal schooling.'],
-    [icons.leaf, 'Holistic Growth', 'Music, movement, art, nature and social-emotional learning woven into every week.'],
-    [icons.sparkles, 'Family Partnership', 'Regular, transparent updates so parents are true partners in their child’s early years.'],
-  ].map(([icon, title, text]) => `<div class="feature-card reveal-item">
-      <div class="feature-icon-circle tint-sky">${icon}</div>
-      <h3>${title}</h3><p>${text}</p>
-    </div>`).join('');
-
+  const activities = classroomScenes.map(({ photo, title, alt, story }) => `
+    <figure>
+      <img src="/assets/images/${photo}-small.webp" alt="${esc(alt)}" loading="lazy" width="480" height="360">
+      <figcaption><h3>${esc(title)}</h3><p>${esc(story)}</p></figcaption>
+    </figure>`).join('');
   const notices = [
     ['12 OCT 2026', 'Admissions now open', 'Applications for Toddler, Nursery and KG batches are open. Limited seats per batch.', '/admissions/', true],
     ['05 OCT 2026', 'Parent orientation schedule', 'A staggered settling timetable to help new children transition comfortably.', '/circulars/', false],
@@ -608,7 +568,21 @@ function getHomeHtml() {
     </div>`).join('');
 
   return `
-  ${classroomTour()}
+  <section class="container home-hero" aria-labelledby="welcome">
+    <div class="welcome-board">
+      <div class="welcome-copy">
+        <p class="welcome-school">${esc(settings.school_name)}</p>
+        <h1 id="welcome">Little hands.<br><span>Big ideas!</span></h1>
+        <p class="welcome-note">${esc(settings.announce_enabled && settings.announce_text ? settings.announce_text : settings.tagline)}</p>
+        <a href="/admissions/#visit" class="btn btn-gold">Book a visit <span aria-hidden="true">→</span></a>
+      </div>
+      <img class="welcome-photo" src="/assets/images/build-together.webp" alt="A teacher and two children building a colourful wooden castle" width="1024" height="768" fetchpriority="high">
+    </div>
+  </section>
+  <section class="container school-day" aria-labelledby="school-day">
+    <h2 id="school-day">A day at ${esc(settings.school_name)}</h2>
+    <div class="activity-row">${activities}</div>
+  </section>
 
   <section class="section school-intro">
     <div class="container split-grid">
@@ -622,13 +596,6 @@ function getHomeHtml() {
       <div class="split-media reveal-item">
         <img src="/assets/images/principal-welcome.webp" width="1200" height="896" loading="lazy" alt="Head of school in the classroom">
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container school-values">
-      ${sectionHeader('Why families choose us', 'What your child can expect', '', true)}
-      <div class="cards-grid">${usps}</div>
     </div>
   </section>
 
@@ -1546,6 +1513,7 @@ const MIME = {
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
   '.wav': 'audio/wav',
   '.woff2': 'font/woff2',
   '.jpg': 'image/jpeg',

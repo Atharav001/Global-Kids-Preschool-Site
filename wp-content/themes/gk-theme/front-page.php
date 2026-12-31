@@ -34,41 +34,32 @@ $scenes = [
         'story' => __('Outside, children practise balancing, climbing and moving together. Waiting for a turn on the playground is part of learning to share.', 'gk-theme'),
     ],
 ];
-$welcome = [
-    'photo' => 'pencil-flight',
-    'title' => __('Welcome', 'gk-theme'),
-    'alt' => __('A little elephant pilot and red panda flying on a yellow pencil', 'gk-theme'),
-    'story' => gk_setting('announce_enabled') && gk_setting('announce_text')
-        ? gk_setting('announce_text') : gk_setting('tagline', $school_name),
-];
-array_unshift($scenes, $welcome);
 ?>
-<section class="home-hero" aria-labelledby="welcome">
-    <div class="container home-hero-grid">
-        <div class="home-hero-inner">
-            <h1 id="welcome"><?php esc_html_e('Let curiosity', 'gk-theme'); ?><br><span><?php esc_html_e('take flight!', 'gk-theme'); ?></span></h1>
-            <p class="lead" aria-live="polite" aria-atomic="true"><?php echo esc_html($welcome['story']); ?></p>
-            <div class="hero-actions">
-                <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-gold"><?php esc_html_e('Book a visit', 'gk-theme'); ?> →</a>
-                <button class="tour-start" type="button" hidden><?php esc_html_e('Take a tour', 'gk-theme'); ?></button>
-            </div>
-        </div>
-        <div class="home-hero-media">
-            <img class="tour-photo" src="<?php echo esc_url($assets_uri . '/images/pencil-flight.webp'); ?>" alt="<?php echo esc_attr($welcome['alt']); ?>" width="1000" height="811" fetchpriority="high">
-        </div>
-        <div class="tour-controls" hidden>
-            <button type="button" class="tour-prev" aria-label="<?php esc_attr_e('Previous slide', 'gk-theme'); ?>">←</button>
-            <?php foreach ($scenes as $index => $scene) : ?>
-                <button class="tour-choice" type="button" aria-pressed="<?php echo $index === 0 ? 'true' : 'false'; ?>"
-                    aria-label="<?php echo esc_attr($scene['title']); ?>" title="<?php echo esc_attr($scene['title']); ?>"
-                    data-photo="<?php echo esc_url($assets_uri . '/images/' . $scene['photo'] . '.webp'); ?>"
-                    data-alt="<?php echo esc_attr($scene['alt']); ?>" data-story="<?php echo esc_attr($scene['story']); ?>"></button>
-            <?php endforeach; ?>
-            <button type="button" class="tour-next" aria-label="<?php esc_attr_e('Next slide', 'gk-theme'); ?>">→</button>
-            <button class="tour-sound" type="button" aria-pressed="false" aria-label="<?php esc_attr_e('Tour sound effects', 'gk-theme'); ?>" data-audio="<?php echo esc_url($assets_uri . '/src/flower-pop.wav'); ?>"></button>
-        </div>
+<section class="container home-hero" aria-labelledby="welcome">
+    <div class="welcome-board">
+      <div class="welcome-copy">
+        <p class="welcome-school"><?php echo esc_html($school_name); ?></p>
+        <h1 id="welcome">Little hands.<br><span>Big ideas!</span></h1>
+        <p class="welcome-note"><?php echo esc_html(gk_setting('announce_enabled') && gk_setting('announce_text') ? gk_setting('announce_text') : gk_setting('tagline')); ?></p>
+        <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-gold">Book a visit <span aria-hidden="true">→</span></a>
+      </div>
+      <img class="welcome-photo" src="<?php echo esc_url($assets_uri); ?>/images/build-together.webp" alt="A teacher and two children building a colourful wooden castle" width="1024" height="768" fetchpriority="high">
     </div>
-</section>
+  </section>
+  <section class="container school-day" aria-labelledby="school-day">
+    <h2 id="school-day">A day at <?php echo esc_html($school_name); ?></h2>
+    <div class="activity-row">
+        <?php foreach ($scenes as $scene) : ?>
+            <figure>
+                <img src="<?php echo esc_url($assets_uri . '/images/' . $scene['photo'] . '-small.webp'); ?>" alt="<?php echo esc_attr($scene['alt']); ?>" loading="lazy" width="480" height="360">
+                <figcaption>
+                    <h3><?php echo esc_html($scene['title']); ?></h3>
+                    <p><?php echo esc_html($scene['story']); ?></p>
+                </figcaption>
+            </figure>
+        <?php endforeach; ?>
+    </div>
+  </section>
 
 <?php
 $figures = array_filter([

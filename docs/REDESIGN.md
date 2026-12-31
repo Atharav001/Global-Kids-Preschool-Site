@@ -23,3 +23,7 @@ The school settings, descriptions and existing images are preview material. The 
 The original oval picture and thumbnail strip gave equal emphasis to several choices. The revised design leads with one scene, the configured announcement and a visit button. The tour opens from the text link or arrows and returns to the illustration after Outdoor play. Small screens stack the headline above the artwork.
 
 The illustration brief called for a joyful sky-blue baby elephant in aviator goggles and a waving red panda riding a giant yellow pencil. A transparent background keeps the characters separate from the responsive landscape and the editable text.
+
+## Current homepage
+
+The latest revision replaces the illustrated slideshow with a single classroom banner, followed by three activities in reading order. The blue navigation bar carries the school name, uppercase links and a play or pause button. Both the teacher image and the instrumental were made for this project. The bee is decorative and honours reduced motion. The admissions notice comes from the configured school announcement. The previous tour checks above apply to the earlier revision.

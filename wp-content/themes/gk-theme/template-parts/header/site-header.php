@@ -28,9 +28,9 @@ $tagline = gk_setting('tagline', 'Where Joy Meets Early Learning');
         </nav>
 
         <div class="header-cta-group">
-            <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-primary btn-sm">
-                <?php esc_html_e('Book a visit', 'gk-theme'); ?>
-            </a>
+            <button type="button" class="music-toggle" hidden aria-label="Background music" title="Play music" aria-pressed="false" data-track="<?php echo esc_url(get_template_directory_uri()); ?>/assets/src/playtime.mp3">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="muted" d="M3 3l18 18"/></svg>
+        </button>
             <button class="btn-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="<?php esc_attr_e('Toggle navigation menu', 'gk-theme'); ?>">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="3" y1="12" x2="21" y2="12"></line>

@@ -89,7 +89,7 @@ Priority: **P0** = launch blocker · **P1** = should ship in v1 · **P2** = nice
 |---|---|---|
 | H1 | Hero: H1 with area + city, one-line promise, 2 CTAs (Call · WhatsApp), real photo | P0 |
 | H2 | Trust strip: years running, children taught, teacher–child ratio, Google rating. **Each item renders only if its Settings value exists**; rating only if value + count + review URL exist | P0 |
-| H3 | Header navigation to Programmes and a parent-controlled classroom tour in the hero | P0 |
+| H3 | Header navigation to Programmes and a static classroom introduction with activities below the hero | P0 |
 | H4 | "Why Global Kids": 4–6 evidence-backed points (icon + specific fact) | P0 |
 | H5 | "A day at Global Kids" timeline | P1 |
 | H6 | Header link to the Facilities & Safety page | P0 |

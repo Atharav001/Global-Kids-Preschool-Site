@@ -43,13 +43,13 @@ Derive/validate against the real logo: if the logo's colours clash, shift hue of
 Usage: page `--bg`; cards `--surface`; alternate sections between `--bg` and one tint (rotate sky → mint → blush → lilac, never two adjacent the same). Primary button = `--sun` with `--on-sun` text. Text colours: `--ink` / `--ink-soft` only. Coral/mint/lilac never carry text. Min contrast: 4.5:1 body, 3:1 large text and UI components.
 
 ### 2.2 Typography
-- **Headings:** Fredoka (600). **Body/UI:** Nunito (400/600/700). Self-hosted WOFF2 variable subsets (Latin), `font-display: swap`, size-adjusted fallbacks (`system-ui`), 2 families max.
+- **Headings:** Fredoka (600). **Body/UI:** Poppins (400/600/700). Self-hosted WOFF2 subsets (Latin), `font-display: swap`, size-adjusted fallbacks (`system-ui`), 2 families max.
 - If a regional language is enabled later: add the matching Noto Sans script as fallback for that `lang` only.
 - Spelling: Indian/British (colour, centre, programme).
 
 ```css
 :root{
-  --font-head:"Fredoka",system-ui,sans-serif; --font-body:"Nunito",system-ui,sans-serif;
+  --font-head:"Fredoka",system-ui,sans-serif; --font-body:"Poppins",system-ui,sans-serif;
   --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-base:1.0625rem; --fs-lg:1.25rem;
   --fs-xl:clamp(1.5rem,1.3rem + 1vw,2rem);
   --fs-2xl:clamp(1.875rem,1.5rem + 1.8vw,2.75rem);
@@ -99,9 +99,9 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 | Component | Spec |
 |---|---|
 | **Button** | Pill, min-height 48px, padding 0 1.5rem, Fredoka 600. *Primary:* `--sun` bg, `--on-sun` text, hover `--sun-hover` + lift 2px. *Secondary:* 2px `--ink` outline, transparent, hover fills `--ink` w/ white text. *Text:* underline offset 4px, `--blue`. Press: scale .98. |
-| **Header** | Sticky white masthead, crest and school name at left, divider, current page highlighted with purple, visit action at right. |
+| **Header** | Blue masthead with white uppercase navigation, a yellow active link and a music toggle. |
 | **Mobile menu** | Below 72em a single menu button opens the navigation drawer with a visit link. Escape closes it and returns focus. |
-| **Contact actions** | Visit and tour actions in the hero. Call, WhatsApp and visit links near the footer. No fixed contact controls. |
+| **Contact actions** | Visit action in the hero. Call, WhatsApp and visit links near the footer. No fixed contact controls. |
 | **Announcement bar** | Admissions only, dismissible and controlled in Settings. |
 | **Interior title** | Teal banner with breadcrumb links, white display heading, brief lead text and a paper plane on wide screens. |
 | **Section header** | Eyebrow + H2 + optional 1–2 line sub (max 55ch), left-aligned on mobile, centred on desktop. |
@@ -139,12 +139,12 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 
 Fixed slugs (do not rename): `/` · `/about/` · `/programmes/` (+ `/programmes/{slug}/`) · `/our-approach/` · `/facilities-safety/` · `/admissions/` · `/gallery/` (+ `/gallery/{album}/`) · `/news/` · `/reviews/` · `/parent-corner/` · `/contact/` · `/thank-you/` · `/privacy-policy/` · `/terms/` · `/photo-child-safety-policy/`
 
-Primary navigation groups school information under About, Programmes, Admissions, Facilities and Parents, with direct Home, Contact and visit links. Programme choices, safety details and admissions steps have dedicated pages.
+Primary navigation groups school information under About, Programmes, Admissions, Facilities and Parents, with direct Home and Contact links. Programme choices, safety details and admissions steps have dedicated pages.
 
 ### Home
 1. The school name, location and Home indicator identify the site.
-2. The first screen pairs the school announcement and a visit link with the elephant and red panda on a flying pencil.
-3. Take a tour offers classroom, reading and outdoor scenes. Controls change the photo and description together. Sound starts off.
+2. The first screen pairs the school announcement and a visit link with an original illustration of a teacher and children building together.
+3. Classroom, reading and outdoor activities appear in reading order below the banner. No carousel.
 4. The school introduction links to the principal’s message. Notices, events and school figures depend on available content. The static preview also shows the school’s approach and parent feedback from the sample material.
 5. The visit invitation, privacy choices and footer finish the page.
 
@@ -199,10 +199,10 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 - [ ] Reduced-motion mode verified
 - [ ] No stock photos, no placeholders, no dead links
 
-## 11. Preschool refresh overrides
+## 11. Homepage and navigation
 
-The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use the illustrated welcome scene with a purple background, sunshine yellow (#FFDA38) and a lilac paper edge (#F2EBFF). Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The booking form lives on Admissions.
+The header uses school blue (#0061A6), white and sunshine yellow (#FFDA38). At 72em the desktop menu replaces the mobile drawer. Keep the crest and school name together. Poppins is the primary reading and navigation family. Fredoka remains for the wordmark and display headings.
 
-## 12. School identity revision
+Set the green classroom board (#164A41) against warm paper (#FBF8EF). Place the teacher and children beside the invitation on wide displays and beneath it on phones. Three activities follow in normal document flow. A small bee follows fine pointers and disappears on touch, during form entry and for reduced motion.
 
-Use a white masthead with plum lettering (#452075), purple navigation accents (#6930A6), school teal (#096061), gold (#FFCE49), cream (#FFFCF5) and dark ink (#113D42). The wordmark and crest share a column separated from desktop navigation by a vertical rule. From 72em, show links and the visit action. Smaller screens show a single menu trigger with the visit link also in the drawer. The mobile drawer closes on Escape or a transition to desktop.
+The music button stays in the header on every page. Attempt playback at low volume and retry on interaction if required. Remember an explicit pause. Keep the visit form on Admissions and contact actions near the footer.

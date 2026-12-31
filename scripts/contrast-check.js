@@ -32,9 +32,8 @@ function contrast(hex1, hex2) {
 }
 
 const colors = {
-  plum: '#452075',
-  purple: '#6930A6',
-  skyLight: '#793BB6',
+  schoolBlue: '#0061A6',
+  board: '#164A41',
   sunshine: '#FFDA38',
   navy: '#096061',
   lightCopy: '#DEF1E9',
@@ -55,11 +54,10 @@ const colors = {
 };
 
 const checks = [
-  { name: 'Header on white', fg: colors.plum, bg: colors.surface, min: 4.5 },
-  { name: 'Visit button', fg: colors.plum, bg: colors.sunshine, min: 4.5 },
-  { name: 'Active link on white', fg: colors.purple, bg: colors.surface, min: 4.5 },
-  { name: 'Welcome on lightest purple', fg: colors.surface, bg: colors.skyLight, min: 4.5 },
-  { name: 'Yellow title on lightest purple', fg: colors.sunshine, bg: colors.skyLight, min: 3 },
+  { name: 'White header links', fg: colors.surface, bg: colors.schoolBlue, min: 4.5 },
+  { name: 'Active link', fg: colors.sunshine, bg: colors.schoolBlue, min: 4.5 },
+  { name: 'Board heading', fg: colors.sunshine, bg: colors.board, min: 4.5 },
+  { name: 'Board announcement', fg: colors.surface, bg: colors.board, min: 4.5 },
   { name: 'White banner title on teal', fg: colors.surface, bg: colors.navy, min: 4.5 },
   { name: 'Banner copy on teal', fg: colors.lightCopy, bg: colors.navy, min: 4.5 },
   { name: 'Gold highlight on teal', fg: colors.sun, bg: colors.navy, min: 4.5 },

@@ -56,13 +56,13 @@ get_header();
 
             <!-- Typography Hierarchy -->
             <div>
-                <h2><?php esc_html_e('3. Typography Scale (Fredoka + Nunito)', 'gk-theme'); ?></h2>
+                <h2><?php esc_html_e('3. Typography Scale (Fredoka + Poppins)', 'gk-theme'); ?></h2>
                 <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
                     <h1>H1 Display Heading (Fredoka 600)</h1>
                     <h2>H2 Section Title (Fredoka 600)</h2>
                     <h3>H3 Card Title (Fredoka 600)</h3>
                     <h4>H4 Feature Headline (Fredoka 600)</h4>
-                    <p>Body prose text rendered with Nunito 400. Ensuring readability for parents and grandparents with optimized contrast ratio and 65ch line measure.</p>
+                    <p>Body prose text rendered with Poppins 400. Ensuring readability for parents and grandparents with optimized contrast ratio and 65ch line measure.</p>
                 </div>
             </div>
         </article>
