@@ -17,3 +17,9 @@ The school settings, descriptions and existing images are preview material. The 
 - The internal link check resolved 68 distinct page and fragment destinations. Chrome checks covered menu focus, Escape, the tour, optional sound controls, reduced motion, gallery navigation and focus return, all four mobile comparison tables and both visit anchors.
 - Lint, build, contrast checks and the project tests passed. Compressed CSS measured 12.51 KB and JavaScript 4.96 KB. The build exported 34 pages and packaged the WordPress theme and plugin.
 - All 27 theme PHP files passed a syntax parser. Browser checks used the Node preview. WordPress runtime testing, delivery of actual enquiries and final approval of content and photographs remain separate launch checks.
+
+## Illustrated homepage revision
+
+The original oval picture and thumbnail strip gave equal emphasis to several choices. The revised design leads with one scene, the configured announcement and a visit button. The tour opens from the text link or arrows and returns to the illustration after Outdoor play. Small screens stack the headline above the artwork.
+
+The illustration brief called for a joyful sky-blue baby elephant in aviator goggles and a waving red panda riding a giant yellow pencil. A transparent background keeps the characters separate from the responsive landscape and the editable text.

@@ -108,7 +108,14 @@
     cue.preload = 'none';
     cue.src = sound.dataset.audio;
     cue.volume = 0.25;
+    const start = tour.querySelector('.tour-start');
+    let current = 0;
     controls.hidden = false;
+    start.hidden = false;
+    const advance = (step) => selectScene(choices[(current + step + choices.length) % choices.length]);
+    tour.querySelector('.tour-prev').addEventListener('click', () => advance(-1));
+    tour.querySelector('.tour-next').addEventListener('click', () => advance(1));
+    start.addEventListener('click', () => advance(1));
 
     function playCue() {
       if (sound.getAttribute('aria-pressed') !== 'true') return;
@@ -128,7 +135,10 @@
     function selectScene(choice) {
       if (choice.getAttribute('aria-pressed') === 'true') return;
       choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
-      photo.src = choice.querySelector('img').src;
+      current = choices.indexOf(choice);
+      tour.classList.toggle('showing-photo', current !== 0);
+      start.textContent = current === 0 ? 'Take a tour' : current === choices.length - 1 ? 'Back to start' : 'Next stop';
+      photo.src = choice.dataset.photo;
       photo.alt = choice.dataset.alt;
       story.textContent = choice.dataset.story;
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && photo.animate) {

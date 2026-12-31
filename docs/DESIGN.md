@@ -99,9 +99,9 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 | Component | Spec |
 |---|---|
 | **Button** | Pill, min-height 48px, padding 0 1.5rem, Fredoka 600. *Primary:* `--sun` bg, `--on-sun` text, hover `--sun-hover` + lift 2px. *Secondary:* 2px `--ink` outline, transparent, hover fills `--ink` w/ white text. *Text:* underline offset 4px, `--blue`. Press: scale .98. |
-| **Header** | Sticky dark teal masthead, crest and school name at left, divider, current page highlighted with gold, visit action at right. |
+| **Header** | Sticky white masthead, crest and school name at left, divider, current page highlighted with purple, visit action at right. |
 | **Mobile menu** | Below 72em a single menu button opens the navigation drawer with a visit link. Escape closes it and returns focus. |
-| **Contact actions** | Inline visit and WhatsApp actions in the hero. Call, WhatsApp and visit links near the footer. No fixed contact controls. |
+| **Contact actions** | Visit and tour actions in the hero. Call, WhatsApp and visit links near the footer. No fixed contact controls. |
 | **Announcement bar** | Admissions only, dismissible and controlled in Settings. |
 | **Interior title** | Teal banner with breadcrumb links, white display heading, brief lead text and a paper plane on wide screens. |
 | **Section header** | Eyebrow + H2 + optional 1–2 line sub (max 55ch), left-aligned on mobile, centred on desktop. |
@@ -143,8 +143,8 @@ Primary navigation groups school information under About, Programmes, Admissions
 
 ### Home
 1. The school name, location and Home indicator identify the site.
-2. The first screen introduces the school with a classroom photo, location, visit link and WhatsApp.
-3. A peek inside offers classroom, reading and outdoor scenes. Controls change the photo and description together. Sound starts off.
+2. The first screen pairs the school announcement and a visit link with the elephant and red panda on a flying pencil.
+3. Take a tour offers classroom, reading and outdoor scenes. Controls change the photo and description together. Sound starts off.
 4. The school introduction links to the principal’s message. Notices, events and school figures depend on available content. The static preview also shows the school’s approach and parent feedback from the sample material.
 5. The visit invitation, privacy choices and footer finish the page.
 
@@ -201,8 +201,8 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 
 ## 11. Preschool refresh overrides
 
-The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use a deep teal classroom scene with gold accents, school sketches and a cream curved divider. Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The booking form lives on Admissions.
+The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use the illustrated welcome scene with a purple background, sunshine yellow (#FFDA38) and a lilac paper edge (#F2EBFF). Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The booking form lives on Admissions.
 
 ## 12. School identity revision
 
-Use a deep teal masthead (#073E46), school teal (#096061), gold (#FFCE49), cream (#FFFCF5) and dark ink (#113D42). The wordmark and crest share a column separated from desktop navigation by a vertical rule. From 72em, show links and the visit action. Smaller screens show a single menu trigger with the visit link also in the drawer. The mobile drawer closes on Escape or a transition to desktop.
+Use a white masthead with plum lettering (#452075), purple navigation accents (#6930A6), school teal (#096061), gold (#FFCE49), cream (#FFFCF5) and dark ink (#113D42). The wordmark and crest share a column separated from desktop navigation by a vertical rule. From 72em, show links and the visit action. Smaller screens show a single menu trigger with the visit link also in the drawer. The mobile drawer closes on Escape or a transition to desktop.

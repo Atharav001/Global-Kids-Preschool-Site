@@ -531,37 +531,36 @@ const classroomScenes = [
 ];
 
 function classroomTour() {
-  const scenes = classroomScenes.map(({ photo, title, detail, alt, story }, index) => `
+  const welcome = {
+    photo: 'pencil-flight', title: 'Welcome',
+    alt: 'A little elephant pilot and red panda flying on a yellow pencil',
+    story: settings.announce_enabled && settings.announce_text
+      ? settings.announce_text : settings.tagline,
+  };
+  const scenes = [welcome, ...classroomScenes].map(({ photo, title, alt, story }, index) => `
     <button class="tour-choice" type="button" aria-pressed="${index === 0}"
-      data-alt="${esc(alt)}" data-story="${esc(story)}">
-      <img src="/assets/images/${photo}.webp" alt="" width="84" height="68">
-      <span>${esc(title)}<small>${esc(detail)}</small></span>
-    </button>`).join('');
-  const first = classroomScenes[0];
+      aria-label="${esc(title)}" title="${esc(title)}" data-photo="/assets/images/${photo}.webp"
+      data-alt="${esc(alt)}" data-story="${esc(story)}"></button>`).join('');
   return `
   <section class="home-hero" aria-labelledby="welcome">
-    <div class="hero-stage">
-      <div class="container home-hero-grid">
-        <div class="home-hero-inner">
-          <p class="hero-location">${icons.mapPin} ${esc(settings.area)}, ${esc(settings.city)}</p>
-          <h1 id="welcome">Where learning<br><span>feels like play</span></h1>
-          <p class="lead" aria-live="polite" aria-atomic="true">${esc(first.story)}</p>
-          <div class="hero-actions">
-            <a href="/admissions/#visit" class="btn btn-gold">Book a school visit ${icons.arrowRight}</a>
-            <a href="${wa()}" class="btn tour-chat" target="_blank" rel="noopener noreferrer">${icons.whatsapp} WhatsApp</a>
-          </div>
-        </div>
-        <div class="home-hero-media">
-          <div class="tour-frame">
-            <img class="tour-photo" src="/assets/images/${first.photo}.webp" alt="${esc(first.alt)}" width="1376" height="768" fetchpriority="high">
-          </div>
+    <div class="container home-hero-grid">
+      <div class="home-hero-inner">
+        <h1 id="welcome">Let curiosity<br><span>take flight!</span></h1>
+        <p class="lead" aria-live="polite" aria-atomic="true">${esc(welcome.story)}</p>
+        <div class="hero-actions">
+          <a href="/admissions/#visit" class="btn btn-gold">Book a visit ${icons.arrowRight}</a>
+          <button class="tour-start" type="button" hidden>Take a tour</button>
         </div>
       </div>
-    </div>
-    <div class="container tour-controls" hidden>
-      <h2>A peek inside</h2>
-      <div class="tour-choices" role="group" aria-label="Explore the school day">${scenes}</div>
-      <button class="tour-sound" type="button" aria-pressed="false" aria-label="Tour sound effects" title="Tour sound effects" data-audio="/assets/src/flower-pop.wav"></button>
+      <div class="home-hero-media">
+        <img class="tour-photo" src="/assets/images/pencil-flight.webp" alt="${esc(welcome.alt)}" width="1000" height="811" fetchpriority="high">
+      </div>
+      <div class="tour-controls" hidden>
+        <button type="button" class="tour-prev" aria-label="Previous slide">←</button>
+        ${scenes}
+        <button type="button" class="tour-next" aria-label="Next slide">→</button>
+        <button class="tour-sound" type="button" aria-pressed="false" aria-label="Tour sound effects" title="Tour sound effects" data-audio="/assets/src/flower-pop.wav"></button>
+      </div>
     </div>
   </section>`;
 }

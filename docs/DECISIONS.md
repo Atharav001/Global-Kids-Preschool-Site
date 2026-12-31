@@ -77,3 +77,7 @@ The previous game displaced the school introduction. The three manually selected
 ## Interior pages and gallery
 
 The shared page banner repeats the homepage typography and chalk drawings. Admissions has the only announcement bar, keeping the school name and navigation together on other pages. The preview gallery and About page now use local WebP images. The gallery no longer claims a named event or verified consent for these preview images. Keyboard controls and swipe gestures use the browser’s native dialog. On mobile, comparison tables pair each value with its column heading. No new runtime dependency is needed.
+
+## Illustrated welcome
+
+The owner requested a closer match to the supplied preschool banners. The logo and navigation now sit on white above one illustrated scene. An original elephant and red panda fly on a pencil, with a curved trail tied to the headline. The 163,090-byte transparent WebP loads first. Classroom photographs load on selection. The flight entrance plays once and respects reduced motion. Contact links remain in the closing invitation. No new plugin, font or library is needed.

@@ -32,6 +32,10 @@ function contrast(hex1, hex2) {
 }
 
 const colors = {
+  plum: '#452075',
+  purple: '#6930A6',
+  skyLight: '#793BB6',
+  sunshine: '#FFDA38',
   navy: '#096061',
   lightCopy: '#DEF1E9',
   berry: '#A33F35',
@@ -51,6 +55,11 @@ const colors = {
 };
 
 const checks = [
+  { name: 'Header on white', fg: colors.plum, bg: colors.surface, min: 4.5 },
+  { name: 'Visit button', fg: colors.plum, bg: colors.sunshine, min: 4.5 },
+  { name: 'Active link on white', fg: colors.purple, bg: colors.surface, min: 4.5 },
+  { name: 'Welcome on lightest purple', fg: colors.surface, bg: colors.skyLight, min: 4.5 },
+  { name: 'Yellow title on lightest purple', fg: colors.sunshine, bg: colors.skyLight, min: 3 },
   { name: 'White banner title on teal', fg: colors.surface, bg: colors.navy, min: 4.5 },
   { name: 'Banner copy on teal', fg: colors.lightCopy, bg: colors.navy, min: 4.5 },
   { name: 'Gold highlight on teal', fg: colors.sun, bg: colors.navy, min: 4.5 },
