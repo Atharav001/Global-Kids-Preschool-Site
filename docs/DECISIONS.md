@@ -60,3 +60,8 @@ This is an append-only log of architectural and technical decisions, tradeoffs, 
 - Reduced the header to the optional announcement and main navigation. Contact details and hours are in the footer, with mobile contact actions always available outside form entry.
 - Moved the analytics choice above the footer so visitors can see the full classroom image and reach the navigation on small screens. Analytics still requires acceptance.
 - Switched the home page to a cream background with a crayon underline. The smiling sun responds to hover, and only section headings below the fold reveal on scroll. Kept the rainbow for inner pages.
+
+## Homepage navigation and garden
+
+- At the owner's request, moved programme and facility grids and the visit form off Home. Admissions, Programmes, Facilities and School visits are visible in the header. Home has a current-page marker. Replaced fixed contact controls with inline actions.
+- The bee follows the selected flower and a live region announces the count. The short original pop effect from Sound loads on interaction and can be muted. The animation uses transforms and honours reduced motion. No extra library is required.

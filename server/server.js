@@ -155,7 +155,7 @@ const NAV = [
     ],
   },
   {
-    label: 'Campus', href: '/facilities-safety/',
+    label: 'Facilities', href: '/facilities-safety/',
     children: [
       ['Facilities & Infrastructure', '/facilities-safety/'],
       ['Child Safety & Security', '/safety/'],
@@ -192,7 +192,7 @@ function renderHeader(activeSlug) {
   const items = NAV.map((item) => {
     const active = isActive(item, activeSlug) ? ' active' : '';
     if (!item.children) {
-      return `<div class="nav-item"><a href="${item.href}" class="nav-link${active}">${item.label}</a></div>`;
+      return `<div class="nav-item"><a href="${item.href}" class="nav-link${active}"${active ? ' aria-current="page"' : ''}>${item.label}</a></div>`;
     }
     const dropdown = item.children.map(([label, href]) => {
       const childActive = href.replace(/\/$/, '') === '/' + activeSlug ? ' class="active"' : '';
@@ -220,12 +220,19 @@ function renderHeader(activeSlug) {
       </nav>
 
       <div class="header-cta-group">
-        <a href="/admissions/#visit" class="btn btn-primary">Book a visit</a>
+        <a class="mobile-home" href="/"${activeSlug === 'home' ? ' aria-current="page"' : ''}>Home</a>
+        <a href="/admissions/#visit" class="btn btn-primary">School visits</a>
         <button class="btn-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Open navigation menu">
           ${icons.menu}
         </button>
       </div>
     </div>
+    <nav class="compact-nav" aria-label="School information">
+      <a href="/admissions/">Admissions</a>
+      <a href="/programmes/">Programmes</a>
+      <a href="/facilities-safety/">Facilities</a>
+      <a href="/admissions/#visit">School visits</a>
+    </nav>
   </header>`;
 }
 
@@ -233,7 +240,7 @@ function renderMobileNav(activeSlug) {
   const items = NAV.map((item) => {
     const active = isActive(item, activeSlug) ? ' active' : '';
     if (!item.children) {
-      return `<li><a href="${item.href}" class="mobile-nav-link${active}">${item.label}</a></li>`;
+      return `<li><a href="${item.href}" class="mobile-nav-link${active}"${active ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
     }
     const sub = item.children.map(([label, href]) => {
       const childActive = href.replace(/\/$/, '') === '/' + activeSlug ? ' class="active"' : '';
@@ -254,9 +261,7 @@ function renderMobileNav(activeSlug) {
     </div>
     <ul class="mobile-nav-list">${items}</ul>
     <div class="mobile-menu-actions">
-      <a href="/admissions/#visit" class="btn btn-primary">Book a Campus Visit</a>
-      <a href="${wa()}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-      <a href="tel:${esc(settings.phone_e164)}" class="btn btn-secondary">Call ${esc(settings.phone_display)}</a>
+      <a href="/admissions/#visit" class="btn btn-primary">School visits</a>
     </div>
   </aside>`;
 }
@@ -458,10 +463,10 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
   <link rel="stylesheet" href="/assets/src/css/main.css">
   <script type="application/ld+json">${schema}</script>
 </head>
-<body class="has-sticky-bar">
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  ${settings.announce_enabled ? `<aside class="announcement-bar" role="complementary" aria-label="School announcement">
+  ${settings.announce_enabled && active !== 'home' ? `<aside class="announcement-bar" role="complementary" aria-label="School announcement">
     <div><span>${esc(settings.announce_text)}</span> <a href="${esc(settings.announce_url)}">Details →</a></div>
     <button class="announcement-dismiss" type="button" aria-label="Dismiss announcement">${icons.close}</button>
   </aside>` : ''}
@@ -483,12 +488,6 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
 
   ${renderFooter()}
 
-  <aside class="sticky-action-bar" aria-label="Quick contact">
-    <a href="tel:${esc(settings.phone_e164)}" class="btn btn-call" aria-label="Call the school">${icons.phone}<span>Call</span></a>
-    <a href="${wa()}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">${icons.whatsapp}<span>WhatsApp</span></a>
-    <a href="/admissions/#visit" class="btn btn-primary" aria-label="Book a campus visit">${icons.calendar}<span>Book Visit</span></a>
-  </aside>
-
   <dialog class="gk-lightbox" aria-label="Image preview">
     <div class="lightbox-content">
       <button class="lightbox-close-btn" type="button" aria-label="Close preview">&times;</button>
@@ -496,8 +495,6 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
       <p class="lightbox-caption"></p>
     </div>
   </dialog>
-
-  <a href="${wa()}" class="floating-whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">${icons.whatsapp}</a>
 
   <script src="/assets/src/js/main.js" defer></script>
 </body>
@@ -509,24 +506,6 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
  * ------------------------------------------------------------------ */
 
 function getHomeHtml() {
-  const quicklinks = [
-    ['Admissions', '/admissions/', 'Ages, fees and how to apply', icons.file],
-    ['Programmes', '/programmes/', 'Find a group for your child', icons.graduation],
-    ['Facilities & safety', '/facilities-safety/', 'See the classrooms and play areas', icons.shield],
-    ['School visits', '/admissions/#visit', 'Pick a day to meet us', icons.calendar],
-  ].map(([title, href, text, icon]) => `<a class="quicklink-card" href="${href}">
-      <span class="ql-icon">${icon}</span>
-      <div><h2>${title}</h2><p>${text}</p></div>
-    </a>`).join('');
-
-  const programmes = content.programmes.slice(0, 4).map((p) => `
-    <a class="stage-card reveal-item" href="${programmeHref(p.slug)}">
-      <span class="stage-age">${esc(p.age_band)}</span>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
-      <span class="stage-foot"><span>Ratio ${esc(p.ratio)}</span><span>${esc(p.timings)}</span></span>
-    </a>`).join('');
-
   const usps = [
     [icons.heart, 'Joy-Led Learning', 'Children learn best through play. We build curiosity, confidence and a genuine love for school.'],
     [icons.users, 'Small Groups', 'Thoughtful educator-to-child ratios so every child is seen, heard and supported every day.'],
@@ -537,15 +516,6 @@ function getHomeHtml() {
   ].map(([icon, title, text]) => `<div class="feature-card reveal-item">
       <div class="feature-icon-circle tint-sky">${icon}</div>
       <h3>${title}</h3><p>${text}</p>
-    </div>`).join('');
-
-  const facilities = [
-    ['/assets/images/hero-classroom.jpg', 'Learning Classrooms', 'Bright, naturally lit rooms with child-height shelving and hands-on Montessori materials.'],
-    ['/assets/images/outdoor-play.jpg', 'Outdoor Play Area', 'A soft-lawn play arena with sandpit, climbing frames and shaded seating.'],
-    ['/assets/images/library-story.jpg', 'Reading Corner', 'A cosy story nook with picture books, puppets and daily reading circles.'],
-  ].map(([img, title, text]) => `<div class="campus-gallery-card reveal-item">
-      <img src="${img}" alt="${esc(title)} at ${esc(settings.school_name)}">
-      <div class="campus-gallery-body"><h4>${title}</h4><p>${text}</p></div>
     </div>`).join('');
 
   const notices = [
@@ -581,23 +551,20 @@ function getHomeHtml() {
   <section class="home-hero">
     <div class="container home-hero-grid">
       <div class="home-hero-inner">
-        <span class="eyebrow">Preschool in ${esc(settings.area)}, ${esc(settings.city)}</span>
+        <span class="eyebrow">Welcome to ${esc(settings.school_name)}</span>
         <h1>Little hands,<br><span>big discoveries</span></h1>
-        <p class="lead">At ${esc(settings.school_name)}, children sort shapes, share stories and make friends through Montessori play.</p>
+        <p class="lead">In ${esc(settings.area)}, ${esc(settings.city)}, children sort shapes, turn storybook pages and make new friends through Montessori play.</p>
         <div class="hero-actions">
-          <a href="/admissions/#visit" class="btn btn-gold">${icons.calendar} Book a visit</a>
-          <a href="/programmes/" class="btn btn-secondary">Explore programmes ${icons.arrowRight}</a>
+          <a href="tel:${esc(settings.phone_e164)}" class="btn btn-gold">${icons.phone} Call us</a>
+          <a href="${wa()}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">${icons.whatsapp} WhatsApp</a>
         </div>
       </div>
       <div class="home-hero-media">
         <img src="/assets/images/hero-classroom.jpg" alt="Children learning together at ${esc(settings.school_name)}" fetchpriority="high">
       </div>
     </div>
+    <div class="garden" data-pop="/assets/src/flower-pop.wav"></div>
   </section>
-
-  <div class="container quicklinks-wrap">
-    <div class="quicklinks-grid">${quicklinks}</div>
-  </div>
 
   <section class="section">
     <div class="container split-grid">
@@ -619,26 +586,10 @@ function getHomeHtml() {
     </div>
   </section>
 
-  <section class="section tint-sky">
-    <div class="container">
-      ${sectionHeader('Programmes', 'From toddler play to kindergarten', 'Compare age groups, timings and what children do each day.', true)}
-      <div class="stage-grid">${programmes}</div>
-      <div style="text-align:center; margin-top:2.5rem;"><a href="/programmes/" class="btn btn-primary">Compare programmes ${icons.arrowRight}</a></div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container">
       ${sectionHeader('Why families choose us', 'What your child can expect', '', true)}
       <div class="cards-grid">${usps}</div>
-    </div>
-  </section>
-
-  <section class="section tint-mint">
-    <div class="container">
-      ${sectionHeader('Campus & Facilities', 'Spaces built for safety and discovery', 'Purpose-designed rooms and outdoor areas that let children explore confidently.', true)}
-      <div class="campus-gallery-grid">${facilities}</div>
-      <div style="text-align:center; margin-top:2.5rem;"><a href="/facilities-safety/" class="btn btn-secondary">Explore Campus &amp; Safety ${icons.arrowRight}</a></div>
     </div>
   </section>
 
@@ -1577,6 +1528,7 @@ const MIME = {
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.wav': 'audio/wav',
   '.woff2': 'font/woff2',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',

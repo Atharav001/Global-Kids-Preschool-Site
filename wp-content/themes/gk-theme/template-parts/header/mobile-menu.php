@@ -34,13 +34,7 @@
 
     <div class="mobile-menu-actions">
         <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-primary" style="width: 100%;">
-            <?php esc_html_e('Book a School Visit', 'gk-theme'); ?>
-        </a>
-        <a href="<?php echo esc_url(gk_whatsapp_link()); ?>" class="btn btn-whatsapp" style="width: 100%;" target="_blank" rel="noopener noreferrer">
-            <?php esc_html_e('Chat on WhatsApp', 'gk-theme'); ?>
-        </a>
-        <a href="<?php echo esc_url(gk_phone_link()); ?>" class="btn btn-secondary" style="width: 100%;">
-            <?php esc_html_e('Call School Direct', 'gk-theme'); ?>
+            <?php esc_html_e('School visits', 'gk-theme'); ?>
         </a>
     </div>
 </aside>

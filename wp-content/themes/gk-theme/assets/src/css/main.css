@@ -20,6 +20,7 @@
 :root {
   --berry: #BA3E60;
   --tap: 44px;
+  --header-clearance: 8rem;
   --icon: 18px;
   --stroke: 2px;
   --shortcut-icon: 40px;
@@ -120,6 +121,7 @@ html {
   color: var(--ink);
   background-color: var(--bg);
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-clearance);
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
   max-width: 100vw;
@@ -133,16 +135,6 @@ body {
   max-width: 100vw;
   width: 100%;
   background-color: var(--bg);
-}
-
-body.has-sticky-bar {
-  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 16px);
-}
-
-@media (min-width: 64em) {
-  body.has-sticky-bar {
-    padding-bottom: 0;
-  }
 }
 
 img, svg, video, canvas, iframe {
@@ -512,6 +504,7 @@ a:hover {
 
 .nav-link:hover,
 .nav-link.active,
+.nav-link[aria-current],
 .nav-item:focus-within > .nav-link {
   color: var(--navy);
   border-bottom-color: var(--sun);
@@ -766,73 +759,6 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
-}
-
-/* Sticky Action Bar (Mobile Only) */
-.sticky-action-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  max-width: 100vw;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  box-shadow: 0 -4px 16px rgba(43, 42, 53, 0.08);
-  padding: var(--s-2) var(--gutter);
-  padding-bottom: calc(var(--s-2) + env(safe-area-inset-bottom, 0px));
-  z-index: 95;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.2fr;
-  gap: var(--s-2);
-  transition: transform var(--t-base) var(--ease);
-}
-
-.sticky-action-bar.hidden-keyboard {
-  transform: translateY(100%);
-}
-
-.sticky-action-bar .btn {
-  min-height: 44px;
-  font-size: clamp(0.72rem, 2.7vw, var(--fs-xs));
-  padding: 0 0.35rem;
-  white-space: nowrap;
-}
-
-@media (min-width: 64em) {
-  .sticky-action-bar {
-    display: none;
-  }
-}
-
-/* Floating WhatsApp (Desktop Only) */
-.floating-whatsapp-btn {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  width: 58px;
-  height: 58px;
-  background: var(--mint);
-  color: #FFFFFF;
-  border-radius: var(--r-pill);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-md);
-  z-index: 90;
-  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
-}
-
-.floating-whatsapp-btn:hover {
-  background: var(--navy);
-  box-shadow: var(--shadow-sm);
-  color: #FFFFFF;
-}
-
-@media (min-width: 64em) {
-  .floating-whatsapp-btn {
-    display: flex;
-  }
 }
 
 /* Announcement Bar */
@@ -1668,7 +1594,7 @@ textarea.form-control {
   box-shadow: var(--shadow-md);
 }
 
-/* Inline so privacy controls never obscure a page or sticky actions. */
+/* Inline privacy controls */
 .consent-banner {
   display: flex;
   align-items: center;
@@ -1867,41 +1793,6 @@ textarea.form-control {
 .school-emblem-lg {
   width: 80px;
   height: 80px;
-}
-
-/* 2. School Hero & Tour Booking Form */
-.school-hero-container {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .school-hero-container {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  }
-}
-
-.hero-tour-card {
-  background: var(--surface);
-  border: 2px solid var(--sun);
-  border-radius: var(--r-lg);
-  padding: clamp(1.15rem, 4vw, 2rem);
-  box-shadow: 0 12px 30px -5px rgba(28, 43, 84, 0.12);
-  position: relative;
-}
-
-.hero-tour-card h3 {
-  margin-bottom: 0.25rem;
-  font-size: 1.35rem;
-  color: var(--ink);
-}
-
-.hero-tour-card p {
-  font-size: var(--fs-sm);
-  color: var(--ink-soft);
-  margin-bottom: 1.25rem;
 }
 
 /* 3. Principal's Desk Section */
@@ -2519,15 +2410,18 @@ textarea.form-control {
 
 /* Classroom photo and paper stickers */
 .home-hero {
-  background: var(--bg);
+  background: var(--tint-sky);
   overflow: hidden;
+  position: relative;
 }
 
 .home-hero-grid {
   display: grid;
   align-items: center;
   gap: var(--s-12);
-  padding-block: var(--section-y);
+  padding-block: var(--section-y) var(--s-8);
+  position: relative;
+  z-index: 1;
 }
 
 .home-hero-inner .eyebrow {
@@ -2573,10 +2467,6 @@ textarea.form-control {
   isolation: isolate;
 }
 
-.school-hero-container .home-hero-media {
-  margin-block: var(--s-12);
-}
-
 .home-hero-media img {
   display: block;
   width: 100%;
@@ -2604,25 +2494,9 @@ textarea.form-control {
   transform: rotate(-12deg);
 }
 
-.hero-actions .btn-secondary {
-  border-color: transparent;
-  color: var(--navy);
-  padding-inline: var(--s-3);
-}
-
-.hero-actions .btn-secondary:hover {
-  background: var(--tint-sun);
-  box-shadow: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero-media::before { transition: transform var(--t-base) var(--ease); }
-  .home-hero-media:hover::before { transform: rotate(3deg); }
-}
-
 @media (min-width: 56em) {
   .home-hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-hero-grid img { aspect-ratio: 5 / 4; }
+
 }
 
 @media (max-width: 56em) {
@@ -2641,7 +2515,232 @@ textarea.form-control {
     padding-inline: var(--s-3);
   }
   .home-hero-inner .hero-actions { gap: var(--s-2); }
-  .home-hero-inner .btn svg { display: none; }
+
+}
+
+/* Keep the main school destinations visible at tablet and phone widths. */
+.compact-nav {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+
+.compact-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding-inline: var(--s-1);
+  font: 500 clamp(var(--fs-xs), 3.6vw, var(--fs-base)) var(--font-head);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.compact-nav a:hover { text-decoration: underline; }
+
+@media (max-width: 73.99em) {
+  .header-cta-group a.btn { display: none; }
+}
+
+@media (min-width: 74em) {
+  .compact-nav { display: none; }
+}
+
+
+.mobile-home {
+  color: var(--ink);
+  font: 500 var(--fs-sm) var(--font-head);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.mobile-home[aria-current] {
+  text-decoration: underline var(--sun) var(--s-1);
+  text-underline-offset: var(--s-1);
+}
+
+@media (min-width: 74em) {
+  .mobile-home { display: none; }
+}
+
+@media (max-width: 30em) {
+  .brand-title { font-size: var(--fs-sm); }
+  .brand-logo { gap: var(--s-1); }
+  .brand-logo .school-emblem { width: var(--shortcut-icon); height: var(--shortcut-icon); }
+  .brand-subtitle { display: none; }
+}
+
+.home-hero::before,
+.home-hero::after {
+  content: "";
+  position: absolute;
+  top: 1%;
+  left: -2%;
+  width: 13%;
+  aspect-ratio: 2;
+  background: url("../icons/cloud.svg") center / contain no-repeat;
+  transform: rotate(-6deg);
+  opacity: .72;
+}
+
+.home-hero::after {
+  inset: 2% -2% auto auto;
+  transform: rotate(8deg);
+}
+
+.garden {
+  --grass: #BCEDBE;
+  --hill: #D8F4C7;
+  --leaf: #318060;
+  --rose: #F578A5;
+  --orange: #FF9359;
+  --violet: #A888EE;
+  --sky: #62B8F7;
+  --poppy: #FB7265;
+  --bed: min(100%, 33rem);
+  --flower-size: clamp(3.5rem, 7vw, 5.5rem);
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--s-8) var(--s-6);
+}
+
+.garden::before, .garden::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  width: 105%;
+  height: 85%;
+  left: -32%;
+  background: var(--hill);
+  border-radius: 50% 55% 0 0 / 75% 95% 0 0;
+}
+
+.garden::after {
+  background: var(--grass);
+  inset: auto -28% 0 auto;
+  height: 74%;
+  border-radius: 65% 35% 0 0 / 92% 70% 0 0;
+}
+
+.garden-inner, .flower-bed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.garden-copy h2 { font-size: var(--fs-xl); }
+.garden-copy p { font-size: var(--fs-sm); color: var(--ink); }
+.flower-bed {
+  position: relative;
+  gap: 0;
+  width: var(--bed);
+  padding-top: var(--s-6);
+}
+
+.flower, .sound-switch {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+}
+
+.sound-switch {
+  background: var(--surface);
+  padding-inline: var(--s-4);
+  min-height: var(--tap);
+  font: 500 var(--fs-sm) var(--font-head);
+  white-space: nowrap;
+}
+
+.sound-switch::before {
+  content: "";
+  display: inline-block;
+  width: var(--s-2);
+  height: var(--s-2);
+  margin-right: var(--s-2);
+  border-radius: 50%;
+  background: var(--leaf);
+}
+
+.sound-switch[aria-pressed="false"]::before { background: var(--ink-soft); }
+.sound-switch:hover { box-shadow: var(--shadow-sm); }
+.flower { width: 20%; padding: 0; color: var(--rose); }
+.flower:nth-child(2) { color: var(--orange); }
+.flower:nth-child(3) { color: var(--violet); }
+.flower:nth-child(4) { color: var(--sky); }
+.flower:nth-child(5) { color: var(--poppy); }
+.flower svg { width: var(--flower-size); margin: auto; overflow: visible; }
+.flower .stem { stroke: var(--leaf); }
+.flower .leaves { fill: var(--leaf); }
+.flower .pollen { fill: var(--sun); }
+.flower .smile { stroke: var(--ink); }
+
+.flower svg, .blossom {
+  transform-origin: center bottom;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.flower svg { transform: scale(.7); }
+.flower:nth-child(even) svg { transform: scale(.8); }
+.flower[aria-pressed="true"] svg { transform: scale(1); }
+.blossom { transform-origin: 50% 32.26%; }
+.flower:hover .blossom { transform: rotate(12deg); }
+.flower[aria-pressed="true"] .blossom { transform: rotate(-18deg) scale(1.12); }
+
+.garden-bee {
+  position: absolute;
+  inset: auto auto 100% 0;
+  width: 20%;
+  transition: transform var(--t-slow) var(--ease);
+  pointer-events: none;
+}
+
+.garden-bee::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: var(--s-12);
+  aspect-ratio: 90 / 78;
+  background: url("../icons/bee.svg") center / contain no-repeat;
+}
+
+@media (max-width: 56em) {
+  .garden { padding-top: var(--s-12); }
+  .garden-inner { flex-wrap: wrap; justify-content: space-around; gap: var(--s-2); }
+  .garden-copy h2 { font-size: var(--fs-lg); }
+  .garden-copy p, .sound-switch { font-size: var(--fs-xs); }
+  .sound-switch { padding-inline: var(--s-3); }
+  .flower-bed { order: -1; flex-basis: 100%; max-width: var(--bed); }
+  .garden-bee::before { width: var(--shortcut-icon); }
+  .home-hero-grid { gap: var(--s-8); padding-block: var(--s-8) var(--s-4); }
+}
+
+@keyframes buzz-in {
+  0% { transform: translate(400%, 25%) rotate(16deg); }
+  35% { transform: translate(270%, -80%) rotate(-12deg); }
+  68% { transform: translate(140%, 15%) rotate(10deg); }
+  88% { transform: translate(38%, -45%) rotate(-10deg); }
+}
+
+@keyframes sunshine {
+  40% { transform: translateY(var(--s-2)) rotate(9deg); }
+  75% { transform: translateY(calc(-1 * var(--s-2))) rotate(-20deg); }
+}
+
+@keyframes bloom {
+  50% { transform: rotate(15deg) scale(1.23); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden-bee::before { animation: buzz-in 3.6s ease-in-out; }
+  .home-hero-media::before { animation: sunshine 4s ease-in-out; }
+  .home-hero-media:hover::before { animation: sunshine 1.2s ease-in-out; }
+  .flower[aria-pressed="true"] .blossom { animation: bloom var(--t-slow) var(--ease); }
 }
 
 .quicklinks-grid {
@@ -3191,10 +3290,4 @@ textarea.form-control {
 .principals-photo-frame img {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-}
-
-.hero-tour-card {
-  border-width: 1px;
-  border-color: var(--line);
-  border-top: 4px solid var(--sun);
 }

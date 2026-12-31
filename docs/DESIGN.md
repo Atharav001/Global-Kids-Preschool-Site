@@ -101,7 +101,7 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 | **Button** | Pill, min-height 48px, padding 0 1.5rem, Fredoka 600. *Primary:* `--sun` bg, `--on-sun` text, hover `--sun-hover` + lift 2px. *Secondary:* 2px `--ink` outline, transparent, hover fills `--ink` w/ white text. *Text:* underline offset 4px, `--blue`. Press: scale .98. |
 | **Header** | Sticky, `--bg` at 92% + subtle blur only if perf OK; logo left, nav centre, "Book a Visit" button right; shadow appears after 8px scroll. Mobile: logo + menu button. |
 | **Mobile menu** | Full-screen sheet, 56px links, close button first in focus order, traps focus, Esc closes, includes Call/WhatsApp buttons. |
-| **Sticky action bar (mobile)** | Bottom, 3 equal buttons: Call · WhatsApp · Book Visit; height 56px + `env(safe-area-inset-bottom)`; hides when keyboard/form field focused; body gets matching bottom padding. |
+| **Contact actions** | Inline Call and WhatsApp buttons in the hero. No fixed contact controls. |
 | **Announcement bar** | `--tint-sun`, centred 1-line, dismissible (remembers via localStorage), toggled in Settings. |
 | **Section header** | Eyebrow + H2 + optional 1–2 line sub (max 55ch), left-aligned on mobile, centred on desktop. |
 | **Hero** | See §6 Home. |
@@ -128,7 +128,7 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 ## 5. Motion
 - Reveal-on-scroll: fade + translateY(12px → 0), 420ms `--ease`, once, via IntersectionObserver, **disabled under `prefers-reduced-motion`**.
 - Hover: cards lift 4px; buttons lift 2px; links underline grow.
-- One slow ambient float (12s) on a hero sticker only, no-preference users only.
+- The sun rocks and a bee flies in once. Flowers bloom on activation. Respect reduced motion.
 - Page transitions: none. No parallax. No autoplay video. No scroll-jacking.
 - Never animate layout properties; use `transform/opacity` only.
 
@@ -141,19 +141,19 @@ Fixed slugs (do not rename): `/` · `/about/` · `/programmes/` (+ `/programmes/
 Navigation: **Primary** — About · Programmes · Facilities & Safety · Admissions · Gallery · Contact (+ "More": Our Approach, News, Reviews, Parent Corner). **Footer** — all pages + legal. Every page ends with one primary CTA (Book a Visit) and offers WhatsApp.
 
 ### Home (top → bottom)
-1. **Announcement bar** (optional)
-2. **Header**
-3. **Hero** (`--bg`): left column — eyebrow ("Preschool in {Area}, {City}"), H1 with one squiggle-underlined word, 1–2 line promise, buttons *Book a school visit* + *Chat on WhatsApp*, a one-line micro-proof (rating only if real). Right — blob-masked real photo with two sticker badges fed from Settings (e.g., "{N}+ years", "Teacher–child ratio {x}") shown only if data exists. Mobile: text first, photo 4:3 below. LCP rule: text is LCP on mobile; hero image `fetchpriority=high` on desktop.
-4. **Trust strip** (white card overlapping hero bottom by −2rem)
-5. **Programmes** (`--tint-sky`): 3–4 cards
+1. **Header** with the school name, Home, Admissions, Programmes, Facilities and School visits. Use a compact second row on small screens.
+2. **Hero** with welcome, school location, classroom photo, Call and WhatsApp.
+3. **Interactive garden** with a bee and five flowers, live count, optional tap sound and reduced-motion support.
+4. **Trust strip** when data is available.
+5. **About the school** with a link to the story.
 6. **Why Global Kids** (`--bg`): 4–6 USP cards, each with a specific fact
 7. **A day at Global Kids** (`--tint-mint`): timeline
-8. **Safety** (`--bg`): 6 checklist items + "See all safety measures"
+8. **Safety information** lives on Facilities.
 9. **Gallery strip** (`--tint-blush`): 6 photos + "View gallery"
 10. **Founder note** (`--bg`): blob photo + 3-line note + signature-style name (text, not image)
 11. **Teachers** (`--tint-lilac`)
 12. **Reviews** (`--bg`): 3 testimonials + Google link (only if configured)
-13. **Admissions in 4 steps** (`--tint-sun`)
+13. **Admissions steps** live on Admissions.
 14. **FAQ** (`--bg`): 6 questions + "More FAQs"
 15. **CTA band + map card**
 16. **Footer**
@@ -190,7 +190,7 @@ Two columns desktop: contact card (call, WhatsApp, email, address, hours, parkin
 - Container padding `--gutter`; text blocks capped at `--measure`.
 - Touch targets ≥ 44px; spacing between tappables ≥ 8px.
 - Tables (comparison) become stacked cards below 48em.
-- Sticky bar replaces floating WhatsApp bubble on mobile; on ≥ 64em show a small floating WhatsApp button bottom-right instead.
+- Keep contact buttons in the document flow at all widths.
 
 ## 8. Accessibility specifics
 Skip link first focusable; landmarks (`header/nav/main/footer`); one H1; heading order; visible 3px focus ring with 2px offset on every focusable; forms: label+`for`, `aria-describedby` for errors, `aria-live=polite` status region; lightbox & mobile menu trap focus and restore it; decorative SVG `aria-hidden`; informative images have real alt; no information by colour alone; link text meaningful ("Read about our Nursery programme", not "Click here"); `prefers-reduced-motion` honoured; zoom to 200% without loss.
@@ -205,10 +205,10 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 - [ ] Section background rhythm follows §6 order; no adjacent identical tints
 - [ ] Every component shows all states
 - [ ] 360 / 390 / 768 / 1024 / 1440 screenshots reviewed for clipping, tap size, spacing
-- [ ] Sticky bar never hides content or form fields
+- [ ] Contact controls scroll with the page
 - [ ] Reduced-motion mode verified
 - [ ] No stock photos, no placeholders, no dead links
 
 ## 11. Preschool refresh overrides
 
-The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use a cream background, a crayon underline and a rounded classroom photo with a smiling sun. The sun tilts on hover only when motion is permitted. Reserve the rainbow for wide inner banners. Pair the yellow visit button with a text link to programmes. Give the four quick links pastel icon circles and a shared divider. Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The WordPress version pairs its photo with the booking form.
+The current front-end palette uses cream (#FFF9EF), ink (#283353), secondary ink (#505675), blueberry (#394580), berry (#BA3E60), blue (#354CB0) and sun (#FFC93C). Use the theme tokens for these colours and the sky, mint, blush, lilac and yellow tints. Use a sky background, a crayon underline, a smiling sun and a flower garden. Use sentence case and medium-weight labels. Place the inline analytics choice above the footer. The WordPress version pairs its photo with the booking form.

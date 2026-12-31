@@ -76,7 +76,7 @@ Priority: **P0** = launch blocker · **P1** = should ship in v1 · **P2** = nice
 | ID | Requirement | P |
 |---|---|---|
 | G1 | Header: logo, primary nav, persistent **Book a Visit** button | P0 |
-| G2 | Mobile: accessible full-screen menu + **sticky bottom action bar** (Call · WhatsApp · Book Visit) that never covers form fields/focus | P0 |
+| G2 | Mobile navigation with visible Home and school links. Call and WhatsApp scroll with the homepage. | P0 |
 | G3 | Footer: address, phone, WhatsApp, email, hours, socials, map link, quick links, legal links, auto-year copyright | P0 |
 | G4 | Optional announcement bar (e.g., "Admissions open for 2027–28") toggled in Settings | P1 |
 | G5 | Breadcrumbs on inner pages | P1 |
@@ -87,17 +87,17 @@ Priority: **P0** = launch blocker · **P1** = should ship in v1 · **P2** = nice
 ### 5.2 Home
 | ID | Requirement | P |
 |---|---|---|
-| H1 | Hero: H1 with area + city, one-line promise, 2 CTAs (Book a Visit · WhatsApp), real photo | P0 |
+| H1 | Hero: H1 with area + city, one-line promise, 2 CTAs (Call · WhatsApp), real photo | P0 |
 | H2 | Trust strip: years running, children taught, teacher–child ratio, Google rating. **Each item renders only if its Settings value exists**; rating only if value + count + review URL exist | P0 |
-| H3 | Programme cards (from Programme entries) → programme pages | P0 |
+| H3 | Header navigation to Programmes and an interactive flower garden in the hero | P0 |
 | H4 | "Why Global Kids": 4–6 evidence-backed points (icon + specific fact) | P0 |
 | H5 | "A day at Global Kids" timeline | P1 |
-| H6 | Safety highlights (icons) → Facilities & Safety page | P0 |
+| H6 | Header link to the Facilities & Safety page | P0 |
 | H7 | Gallery strip (latest consented photos) | P1 |
 | H8 | Founder note with real photo | P0 |
 | H9 | Teachers strip | P1 |
 | H10 | Reviews (approved testimonials + link to Google reviews) | P1 |
-| H11 | Admission in 4 steps | P0 |
+| H11 | Header links to Admissions and School visits | P0 |
 | H12 | FAQ (top 6) | P1 |
 | H13 | Final CTA band + map card + footer | P0 |
 

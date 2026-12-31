@@ -6,13 +6,13 @@
     <link rel="preload" href="<?php echo esc_url(get_template_directory_uri()); ?>/assets/src/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
     <?php wp_head(); ?>
 </head>
-<body <?php body_class('has-sticky-bar'); ?>>
+<body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
 <a class="skip-link" href="#main-content"><?php esc_html_e('Skip to main content', 'gk-theme'); ?></a>
 
 <?php
-if (gk_setting('announce_enabled')) {
+if (!is_front_page() && gk_setting('announce_enabled')) {
     get_template_part('template-parts/header/announcement-bar');
 }
 get_template_part('template-parts/header/site-header');
