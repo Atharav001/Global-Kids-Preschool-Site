@@ -56,7 +56,7 @@ $maps_url = gk_setting('maps_url', 'https://maps.google.com/?q=Global+Kids+Presc
                     <li><a href="<?php echo esc_url(home_url('/facilities-safety/')); ?>"><?php esc_html_e('Safety & Facilities', 'gk-theme'); ?></a></li>
                     <li><a href="<?php echo esc_url(home_url('/admissions/')); ?>"><?php esc_html_e('Admissions Process', 'gk-theme'); ?></a></li>
                     <li><a href="<?php echo esc_url(home_url('/reviews/')); ?>"><?php esc_html_e('Parent Reviews', 'gk-theme'); ?></a></li>
-                    <li><a href="<?php echo esc_url(home_url('/parent-corner/')); ?>"><?php esc_html_e('Parent Corner 🔒', 'gk-theme'); ?></a></li>
+                    <li><a href="<?php echo esc_url(home_url('/parent-corner/')); ?>"><?php esc_html_e('Parent Corner', 'gk-theme'); ?></a></li>
                 </ul>
             </div>
 

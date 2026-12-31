@@ -185,27 +185,8 @@ function isActive(item, activeSlug) {
 }
 
 /* ------------------------------------------------------------------ *
- * Chrome: utility bar, header, mobile nav, footer
+ * Chrome: header, mobile nav, footer
  * ------------------------------------------------------------------ */
-
-function renderUtilityBar() {
-  return `
-  <div class="school-top-utility">
-    <div class="container school-utility-inner">
-      <div class="utility-left">
-        <a href="tel:${esc(settings.phone_e164)}">${icons.phone} ${esc(settings.phone_display)}</a>
-        <span class="utility-divider">|</span>
-        <a href="mailto:${esc(settings.email)}">${icons.mail} ${esc(settings.email)}</a>
-        <span class="utility-divider">|</span>
-        <span>Mon–Sat, 8:30 AM – 4:30 PM</span>
-      </div>
-      <div class="utility-right">
-        <a href="/parent-corner/" class="utility-link">${icons.lock} Parent Corner</a>
-        <a href="${wa()}" target="_blank" rel="noopener noreferrer" class="utility-link utility-wa">${icons.whatsapp} WhatsApp</a>
-      </div>
-    </div>
-  </div>`;
-}
 
 function renderHeader(activeSlug) {
   const items = NAV.map((item) => {
@@ -230,7 +211,7 @@ function renderHeader(activeSlug) {
         ${renderEmblem()}
         <span class="brand-text">
           <span class="brand-title">${esc(settings.school_name)}</span>
-          <span class="brand-subtitle">Annanagar West · Chennai</span>
+          <span class="brand-subtitle">${esc(settings.area)} · ${esc(settings.city)}</span>
         </span>
       </a>
 
@@ -239,7 +220,7 @@ function renderHeader(activeSlug) {
       </nav>
 
       <div class="header-cta-group">
-        <a href="/admissions/#visit" class="btn btn-primary">Book a Visit</a>
+        <a href="/admissions/#visit" class="btn btn-primary">Book a visit</a>
         <button class="btn-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Open navigation menu">
           ${icons.menu}
         </button>
@@ -485,13 +466,20 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
     <button class="announcement-dismiss" type="button" aria-label="Dismiss announcement">${icons.close}</button>
   </aside>` : ''}
 
-  ${renderUtilityBar()}
   ${renderHeader(active)}
   ${renderMobileNav(active)}
 
   <main id="main-content" tabindex="-1">
     ${contentHtml}
   </main>
+
+  <aside class="consent-banner hidden" aria-label="Cookie and analytics consent">
+    <p>May we use analytics to see how families find our school? <a href="/privacy-policy/">Privacy policy</a>.</p>
+    <div class="consent-banner-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-consent-action="accept">Accept</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-consent-action="decline">Decline</button>
+    </div>
+  </aside>
 
   ${renderFooter()}
 
@@ -511,14 +499,6 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
 
   <a href="${wa()}" class="floating-whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">${icons.whatsapp}</a>
 
-  <aside class="consent-banner hidden" role="dialog" aria-label="Cookie and analytics consent">
-    <p>May we use analytics to see how families find our school? <a href="/privacy-policy/">Read our Privacy Policy</a>.</p>
-    <div class="consent-banner-actions">
-      <button type="button" class="btn btn-primary btn-sm" data-consent-action="accept">Accept</button>
-      <button type="button" class="btn btn-secondary btn-sm" data-consent-action="decline">Decline</button>
-    </div>
-  </aside>
-
   <script src="/assets/src/js/main.js" defer></script>
 </body>
 </html>`;
@@ -530,13 +510,13 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
 
 function getHomeHtml() {
   const quicklinks = [
-    ['Admissions', '/admissions/', 'Process, eligibility, documents & fees', icons.file],
-    ['Our Programmes', '/programmes/', 'Toddler, nursery, kindergarten & daycare', icons.graduation],
-    ['Facilities & Safety', '/facilities-safety/', 'Campus infrastructure and child safety', icons.shield],
-    ['Book a Campus Visit', '/admissions/#visit', 'Meet our educators in person', icons.calendar],
+    ['Admissions', '/admissions/', 'Ages, fees and how to apply', icons.file],
+    ['Programmes', '/programmes/', 'Find a group for your child', icons.graduation],
+    ['Facilities & safety', '/facilities-safety/', 'See the classrooms and play areas', icons.shield],
+    ['School visits', '/admissions/#visit', 'Pick a day to meet us', icons.calendar],
   ].map(([title, href, text, icon]) => `<a class="quicklink-card" href="${href}">
       <span class="ql-icon">${icon}</span>
-      <div><h3>${title}</h3><p>${text}</p></div>
+      <div><h2>${title}</h2><p>${text}</p></div>
     </a>`).join('');
 
   const programmes = content.programmes.slice(0, 4).map((p) => `
@@ -602,11 +582,11 @@ function getHomeHtml() {
     <div class="container home-hero-grid">
       <div class="home-hero-inner">
         <span class="eyebrow">Preschool in ${esc(settings.area)}, ${esc(settings.city)}</span>
-        <h1>Little learners,<br><span>big discoveries.</span></h1>
-        <p class="lead">At ${esc(settings.school_name)}, children explore, make friends and learn through play and Montessori activities.</p>
+        <h1>Little hands,<br><span>big discoveries</span></h1>
+        <p class="lead">At ${esc(settings.school_name)}, children sort shapes, share stories and make friends through Montessori play.</p>
         <div class="hero-actions">
-          <a href="/admissions/#visit" class="btn btn-gold">${icons.calendar} Book a Visit</a>
-          <a href="/programmes/" class="btn btn-secondary">Explore Programmes ${icons.arrowRight}</a>
+          <a href="/admissions/#visit" class="btn btn-gold">${icons.calendar} Book a visit</a>
+          <a href="/programmes/" class="btn btn-secondary">Explore programmes ${icons.arrowRight}</a>
         </div>
       </div>
       <div class="home-hero-media">
@@ -622,8 +602,8 @@ function getHomeHtml() {
   <section class="section">
     <div class="container split-grid">
       <div class="reveal-item">
-        <span class="eyebrow">Welcome to our school</span>
-        <h2>A warm, secure start to a child’s education</h2>
+        <span class="eyebrow">About ${esc(settings.school_name)}</span>
+        <h2>Learning at your child’s pace</h2>
         <p style="margin-bottom:1rem;">Founded in ${esc(settings.est_year)}, ${esc(settings.school_name)} was created on a simple belief: early childhood should be joyful, unhurried and rooted in care. We blend Montessori self-discovery, structured play and early literacy so children build confidence at their own pace.</p>
         <p>Today our classrooms welcome children from across ${esc(settings.city)}, supported by experienced educators and a campus designed entirely around little learners.</p>
         <ul class="value-list">
@@ -641,15 +621,15 @@ function getHomeHtml() {
 
   <section class="section tint-sky">
     <div class="container">
-      ${sectionHeader('Academic Programmes', 'Programmes for every stage of early childhood', 'From gentle first steps to confident primary-school readiness, each stage is designed for the way young children learn.', true)}
+      ${sectionHeader('Programmes', 'From toddler play to kindergarten', 'Compare age groups, timings and what children do each day.', true)}
       <div class="stage-grid">${programmes}</div>
-      <div style="text-align:center; margin-top:2.5rem;"><a href="/programmes/" class="btn btn-primary">View All Programmes &amp; Comparison ${icons.arrowRight}</a></div>
+      <div style="text-align:center; margin-top:2.5rem;"><a href="/programmes/" class="btn btn-primary">Compare programmes ${icons.arrowRight}</a></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      ${sectionHeader('Why Families Choose Us', 'A thoughtful foundation for the early years', '', true)}
+      ${sectionHeader('Why families choose us', 'What your child can expect', '', true)}
       <div class="cards-grid">${usps}</div>
     </div>
   </section>
@@ -664,7 +644,7 @@ function getHomeHtml() {
 
   <section class="section school-notice-section" style="background:var(--surface);">
     <div class="container">
-      ${sectionHeader('School Communications', 'Notice board &amp; upcoming events', '', true)}
+      ${sectionHeader('For families', 'School notices and events', '', true)}
       <div class="notice-columns-grid">
         <div class="notice-col-card">
           <div class="notice-col-header"><h3>Circulars &amp; Announcements</h3><a href="/circulars/" style="font-size:0.8rem; font-weight:700;">View all →</a></div>
@@ -684,8 +664,9 @@ function getHomeHtml() {
       <div class="stat-strip reveal-item">
         <div class="stat"><strong>${esc(settings.years_running)}</strong><span>Years of service</span></div>
         <div class="stat"><strong>${esc(settings.children_taught)}</strong><span>Children taught</span></div>
-        <div class="stat"><strong>1:8</strong><span>Educator ratio</span></div>
-        <div class="stat"><strong>${esc(settings.google_rating)} ★</strong><span>${esc(settings.google_review_count)} parent reviews</span></div>
+        ${settings.ratio_text ? `<div class="stat"><strong>${esc(settings.ratio_text)}</strong></div>` : ''}
+        ${settings.google_rating && settings.google_review_count && settings.google_review_url ? `
+          <a class="stat" href="${esc(settings.google_review_url)}"><strong>${esc(settings.google_rating)} ★</strong><span>${esc(settings.google_review_count)} Google reviews</span></a>` : ''}
       </div>
     </div>
   </section>
@@ -1030,7 +1011,7 @@ function getAdmissionsHtml(queryParams = {}) {
         </div>
       </div>
       <div class="side-card reveal-item" id="visit">
-        <span class="eyebrow">Book a Visit</span>
+        <span class="eyebrow">Book a visit</span>
         <h2 style="font-size:var(--fs-xl); margin-bottom:0.5rem;">Schedule a campus tour</h2>
         <p style="font-size:var(--fs-sm); margin-bottom:1.25rem;">Fill in your details and our admissions team will call within one working day to confirm your slot.</p>
         ${enquiryForm('Confirm &amp; Book Visit', '', { selected, idPrefix: 'adm' })}
@@ -1163,7 +1144,7 @@ function getFacilitiesSafetyHtml() {
   ].map(([title, text]) => `<div class="safety-item reveal-item"><div class="safety-check-icon">${icons.check}</div><div class="safety-text"><h4>${title}</h4><p>${text}</p></div></div>`).join('');
 
   return `
-  ${pageBanner('Facilities &amp; Child Safety', 'A campus designed around the safety and comfort of young children.', [['Home', '/'], ['Campus', '/facilities-safety/'], ['Facilities & Safety', '/facilities-safety/']])}
+  ${pageBanner('Facilities &amp; Child Safety', 'A campus designed around the safety and comfort of young children.', [['Home', '/'], ['Campus', '/facilities-safety/'], ['Facilities & safety', '/facilities-safety/']])}
   <section class="section">
     <div class="container">
       ${sectionHeader('Facilities', 'Purpose-built learning spaces', '', true)}
@@ -1506,8 +1487,8 @@ function get404Html() {
         <p style="margin:0 auto 2rem;">The page you are looking for may have moved or no longer exists. Let’s get you back on track.</p>
         <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
           <a href="/" class="btn btn-primary">Return to Homepage</a>
-          <a href="/programmes/" class="btn btn-secondary">Explore Programmes</a>
-          <a href="/admissions/#visit" class="btn btn-whatsapp">Book a Visit</a>
+          <a href="/programmes/" class="btn btn-secondary">Explore programmes</a>
+          <a href="/admissions/#visit" class="btn btn-whatsapp">Book a visit</a>
         </div>
       </div>
     </div>

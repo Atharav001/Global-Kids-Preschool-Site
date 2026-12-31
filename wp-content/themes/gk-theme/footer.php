@@ -1,9 +1,9 @@
 </main><!-- #main-content -->
 
 <?php
+get_template_part('template-parts/footer/consent-banner');
 get_template_part('template-parts/footer/site-footer');
 get_template_part('template-parts/footer/sticky-action-bar');
-get_template_part('template-parts/footer/consent-banner');
 ?>
 
 <!-- Native Accessible Lightbox Dialog -->

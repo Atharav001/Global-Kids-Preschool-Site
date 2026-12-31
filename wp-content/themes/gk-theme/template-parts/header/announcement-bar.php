@@ -3,12 +3,14 @@
  * Announcement Bar Template Part
  */
 
-$text = gk_setting('announce_text', 'Admissions open for Academic Year 2026–2027! Limited seats available.');
+$text = gk_setting('announce_text');
 $url = gk_setting('announce_url', home_url('/admissions/'));
+if (!$text) {
+    return;
+}
 ?>
 <aside class="announcement-bar" role="complementary" aria-label="<?php esc_attr_e('School Announcement', 'gk-theme'); ?>">
     <div>
-        <strong><?php esc_html_e('Notice:', 'gk-theme'); ?></strong>
         <span><?php echo esc_html($text); ?></span>
         <?php if ($url): ?>
             <a href="<?php echo esc_url($url); ?>"><?php esc_html_e('Learn more →', 'gk-theme'); ?></a>

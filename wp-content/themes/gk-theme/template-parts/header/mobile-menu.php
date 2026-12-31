@@ -28,7 +28,7 @@
         <a href="<?php echo esc_url(home_url('/gallery/')); ?>" class="mobile-nav-link"><?php esc_html_e('Photo Gallery', 'gk-theme'); ?></a>
         <a href="<?php echo esc_url(home_url('/news/')); ?>" class="mobile-nav-link"><?php esc_html_e('News & Events', 'gk-theme'); ?></a>
         <a href="<?php echo esc_url(home_url('/reviews/')); ?>" class="mobile-nav-link"><?php esc_html_e('Parent Reviews', 'gk-theme'); ?></a>
-        <a href="<?php echo esc_url(home_url('/parent-corner/')); ?>" class="mobile-nav-link"><?php esc_html_e('Parent Corner 🔒', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/parent-corner/')); ?>" class="mobile-nav-link"><?php esc_html_e('Parent Corner', 'gk-theme'); ?></a>
         <a href="<?php echo esc_url(home_url('/contact/')); ?>" class="mobile-nav-link"><?php esc_html_e('Contact Us', 'gk-theme'); ?></a>
     </nav>
 

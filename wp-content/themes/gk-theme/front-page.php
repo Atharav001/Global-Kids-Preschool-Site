@@ -19,8 +19,8 @@ $assets_uri  = get_template_directory_uri() . '/assets';
     <div class="container school-hero-container">
         <div class="home-hero-inner">
             <span class="eyebrow"><?php printf(esc_html__('Preschool in %s, %s', 'gk-theme'), esc_html($area), esc_html($city)); ?></span>
-            <h1><?php esc_html_e('Little learners,', 'gk-theme'); ?><br><span><?php esc_html_e('big discoveries.', 'gk-theme'); ?></span></h1>
-            <p class="lead"><?php printf(esc_html__('At %s, children explore, make friends and learn through play and Montessori activities.', 'gk-theme'), esc_html($school_name)); ?></p>
+            <h1><?php esc_html_e('Little hands,', 'gk-theme'); ?><br><span><?php esc_html_e('big discoveries', 'gk-theme'); ?></span></h1>
+            <p class="lead"><?php printf(esc_html__('At %s, children sort shapes, share stories and make friends through Montessori play.', 'gk-theme'), esc_html($school_name)); ?></p>
             <div class="home-hero-media">
                 <img src="<?php echo esc_url($assets_uri . '/images/hero-classroom.jpg'); ?>" alt="<?php esc_attr_e('Children learning together in the classroom', 'gk-theme'); ?>" fetchpriority="high">
             </div>
@@ -70,8 +70,7 @@ $assets_uri  = get_template_directory_uri() . '/assets';
                 </form>
 
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8125rem;">
-                    <span style="color: #F7B500; font-weight: 700;">★ <?php echo esc_html(gk_setting('google_rating', '4.9')); ?> on Google (<?php echo esc_html(gk_setting('google_review_count', '86')); ?> reviews)</span>
-                    <a href="<?php echo esc_url($wa_link); ?>" target="_blank" rel="noopener noreferrer" style="color: #25D366; font-weight: 700; text-decoration: none;">💬 WhatsApp Direct</a>
+                    <a href="<?php echo esc_url($wa_link); ?>" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -93,10 +92,12 @@ $assets_uri  = get_template_directory_uri() . '/assets';
             <span class="trust-number"><?php echo esc_html(gk_setting('ratio_text', '1:8')); ?></span>
             <span class="trust-label"><?php esc_html_e('Attentive Educator Ratio', 'gk-theme'); ?></span>
         </div>
-        <div class="trust-item">
-            <span class="trust-number"><?php echo esc_html(gk_setting('google_rating', '4.9')); ?> ★</span>
-            <span class="trust-label"><?php printf(esc_html__('Google Rating (%s Reviews)', 'gk-theme'), esc_html(gk_setting('google_review_count', '86'))); ?></span>
-        </div>
+        <?php if (gk_has_rating()): ?>
+            <a class="trust-item" href="<?php echo esc_url(gk_setting('google_review_url')); ?>">
+                <span class="trust-number"><?php echo esc_html(gk_setting('google_rating')); ?> ★</span>
+                <span class="trust-label"><?php printf(esc_html__('%s Google reviews', 'gk-theme'), esc_html(gk_setting('google_review_count'))); ?></span>
+            </a>
+        <?php endif; ?>
     </div>
 </div>
 

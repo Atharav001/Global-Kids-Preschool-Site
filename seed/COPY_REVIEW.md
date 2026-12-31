@@ -6,6 +6,7 @@ All factual claims about the school, programmes, educators, ratios, and policies
 | Claim / Fact Category | Drafted Statement in Build | Source / Verification Requirement | Client Approval Status |
 |---|---|---|---|
 | **School Name & Tagline** | Global Kids Preschool — "Where Joy Meets Early Learning" | Registered entity name | Pending client sign-off |
+| **Classroom activities** | Children sort shapes, share stories and make friends through Montessori play. | Confirm with teachers | Pending client sign-off |
 | **Founding Year & Legacy** | Established 2014 (12+ Years of Early Education) | School registration record | Pending client sign-off |
 | **Educator-to-Child Ratio** | 1:8 overall (1:5 for Toddlers, 1:7 Playgroup, 1:8 Nursery, 1:10 KG) | Actual classroom staffing roster | Pending client sign-off |
 | **Children Taught** | 1,200+ Alumni Children | Internal admission registry | Pending client sign-off |

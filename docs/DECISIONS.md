@@ -54,3 +54,9 @@ This is an append-only log of architectural and technical decisions, tradeoffs, 
 - Replaced the formal type with self-hosted Fredoka and Nunito variable Latin subsets from Fontsource (70,904 bytes together, within the 80 KB limit). Their OFL licences travel with the theme. This removes the front-end Google Fonts request.
 - Paired the existing classroom image with original sun and rainbow stickers. Only the sun floats, and only when visitors allow motion. The preview keeps its quick links and the WordPress homepage keeps the tour form.
 - Used blueberry for navigation, berry for large headline accents and lighter pastels for the cards. Kept the school crest. The homepage shows its school statistics in the existing recognition section.
+
+## Classroom photo and navigation polish
+
+- Reduced the header to the optional announcement and main navigation. Contact details and hours are in the footer, with mobile contact actions always available outside form entry.
+- Moved the analytics choice above the footer so visitors can see the full classroom image and reach the navigation on small screens. Analytics still requires acceptance.
+- Switched the home page to a cream background with a crayon underline. The smiling sun responds to hover, and only section headings below the fold reveal on scroll. Kept the rainbow for inner pages.

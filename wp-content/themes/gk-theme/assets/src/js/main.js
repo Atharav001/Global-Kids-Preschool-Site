@@ -127,27 +127,22 @@
     });
   }
 
-  // 6. Reveal-on-Scroll with IntersectionObserver
+  // Only reveal below-the-fold sections. Keep content visible without JavaScript.
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    document.querySelectorAll('.reveal-item').forEach((item) => {
-      observer.observe(item);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.replace('pending-reveal', 'revealed');
+        observer.unobserve(target);
+      });
     });
-  } else {
-    document.querySelectorAll('.reveal-item').forEach((item) => {
-      item.classList.add('revealed');
+
+    document.querySelectorAll('.section-header.reveal-item').forEach((heading) => {
+      if (heading.getBoundingClientRect().top >= window.innerHeight) {
+        heading.classList.add('pending-reveal');
+        observer.observe(heading);
+      }
     });
   }
 
