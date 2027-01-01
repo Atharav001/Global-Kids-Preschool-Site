@@ -17,7 +17,14 @@ $tagline = gk_setting('tagline', 'Where Joy Meets Early Learning');
         </a>
 
         <nav class="nav-menu-desktop" role="navigation" aria-label="<?php esc_attr_e('Primary Navigation', 'gk-theme'); ?>">
-            <?php get_template_part('template-parts/header/school-links', null, ['mobile' => false]); ?>
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="nav-link" <?php if (is_front_page()) echo 'aria-current="page"'; ?>><?php esc_html_e('Home', 'gk-theme'); ?></a>
+            <a href="<?php echo esc_url(home_url('/about/')); ?>" class="nav-link"><?php esc_html_e('About', 'gk-theme'); ?></a>
+            <a href="<?php echo esc_url(home_url('/programmes/')); ?>" class="nav-link"><?php esc_html_e('Programmes', 'gk-theme'); ?></a>
+            <a href="<?php echo esc_url(home_url('/our-approach/')); ?>" class="nav-link"><?php esc_html_e('Our Approach', 'gk-theme'); ?></a>
+            <a href="<?php echo esc_url(home_url('/facilities-safety/')); ?>" class="nav-link"><?php esc_html_e('Facilities & Safety', 'gk-theme'); ?></a>
+            <a href="<?php echo esc_url(home_url('/admissions/')); ?>" class="nav-link"><?php esc_html_e('Admissions', 'gk-theme'); ?></a>
+            <a href="<?php echo esc_url(home_url('/gallery/')); ?>" class="nav-link"><?php esc_html_e('Gallery', 'gk-theme'); ?></a>
+            <a href="<?php echo esc_url(home_url('/contact/')); ?>" class="nav-link"><?php esc_html_e('Contact', 'gk-theme'); ?></a>
         </nav>
 
         <div class="header-cta-group">

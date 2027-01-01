@@ -19,7 +19,17 @@
     </div>
 
     <nav class="mobile-nav-list" role="navigation">
-        <?php get_template_part('template-parts/header/school-links', null, ['mobile' => true]); ?>
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="mobile-nav-link"><?php esc_html_e('Home', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/about/')); ?>" class="mobile-nav-link"><?php esc_html_e('About Us', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/programmes/')); ?>" class="mobile-nav-link"><?php esc_html_e('Programmes', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/our-approach/')); ?>" class="mobile-nav-link"><?php esc_html_e('Our Approach', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/facilities-safety/')); ?>" class="mobile-nav-link"><?php esc_html_e('Facilities & Safety', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/admissions/')); ?>" class="mobile-nav-link"><?php esc_html_e('Admissions', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/gallery/')); ?>" class="mobile-nav-link"><?php esc_html_e('Photo Gallery', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/news/')); ?>" class="mobile-nav-link"><?php esc_html_e('News & Events', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/reviews/')); ?>" class="mobile-nav-link"><?php esc_html_e('Parent Reviews', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/parent-corner/')); ?>" class="mobile-nav-link"><?php esc_html_e('Parent Corner', 'gk-theme'); ?></a>
+        <a href="<?php echo esc_url(home_url('/contact/')); ?>" class="mobile-nav-link"><?php esc_html_e('Contact Us', 'gk-theme'); ?></a>
     </nav>
 
     <div class="mobile-menu-actions">

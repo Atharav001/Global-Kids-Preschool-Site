@@ -33,6 +33,7 @@
 
 :root {
   --school-blue: #0061a6;
+  --board: #164a41;
   --paper: #fbf8ef;
   --nav-size: clamp(.8125rem, 1vw, .9375rem);
   --plum: #452075;
@@ -2360,19 +2361,19 @@ textarea.form-control {
 
 /* Inner-page banner */
 .page-banner {
-  background: var(--paper);
+  background: var(--navy) url("../icons/chalk.svg") center / cover;
   padding-block: clamp(var(--s-8), 4vw, var(--s-16));
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--rule) solid var(--sun);
 }
 
 .page-banner h1 {
-  color: var(--ink);
+  color: var(--surface);
   font-size: var(--fs-3xl);
   text-wrap: balance;
 }
 
 .page-banner p {
-  color: var(--ink);
+  color: var(--light-copy);
   font-size: var(--fs-lead);
   max-width: var(--measure);
   margin-top: var(--s-3);
@@ -2380,79 +2381,129 @@ textarea.form-control {
 
 .page-banner .breadcrumbs {
   flex-wrap: wrap;
-  color: var(--ink);
+  color: var(--light-copy);
   margin-bottom: var(--s-4);
 }
 
 .page-banner .breadcrumbs :is(a, span) { color: inherit; }
 .page-banner .breadcrumbs a { text-decoration: underline; }
-.page-banner .breadcrumbs a:hover { color: var(--navy); }
-.page-banner a:focus-visible { outline-color: var(--focus); }
-.site-footer a:focus-visible { outline-color: var(--sun); }
+.page-banner .breadcrumbs a:hover { color: var(--sun); }
+.page-banner a:focus-visible, .site-footer a:focus-visible { outline-color: var(--sun); }
 
-/* School journal */
-.morning {
-  --copy-inset: max(6vw, calc((100vw - var(--container)) / 2 + var(--gutter)));
-  --morning-title: clamp(3.5rem, 6.8vw, 7.5rem);
-  display: grid;
-  grid-template-columns: 45% 55%;
-  background: var(--paper);
+@media (min-width: 48em) {
+  .page-banner .container {
+    padding-right: min(25%, 22rem);
+    background: url("../icons/flight.svg") no-repeat 96% center / 16% auto;
+  }
 }
-.morning-copy {
-  padding: var(--section-y) var(--s-8) var(--section-y) var(--copy-inset);
-  align-self: center;
+
+/* A single admissions banner followed by the school day in reading order. */
+body:has(.home-hero) { background: var(--paper); }
+.home-hero {
+  --board-gap: clamp(var(--s-4), 3.6vw, var(--s-16));
+  --board-title: clamp(3rem, 6.1vw, 5.75rem);
+  padding-top: var(--board-gap);
 }
-.morning-copy .location {
+.welcome-board {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(var(--r-md), 3vw, var(--s-12));
+  background: var(--board) url("../icons/chalk.svg") center / 100% 100% no-repeat;
+  min-height: clamp(28rem, 43vw, 40rem);
+  display: flex;
+  align-items: center;
+  color: var(--surface);
+}
+.welcome-copy { max-width: 46%; padding: var(--board-gap) 0 var(--board-gap) 7%; }
+.welcome-school, .welcome-note {
+  font: 600 clamp(var(--fs-base), 1.8vw, var(--fs-xl))/1.4 var(--font-body);
+  color: inherit;
+  margin: 0;
+}
+.welcome-school { font-size: var(--fs-lg); color: var(--light-copy); }
+.welcome-board h1 {
+  font: 650 var(--board-title)/1.04 var(--font-head);
+  margin: var(--s-4) 0 var(--s-6);
+  color: inherit;
+}
+.welcome-board h1 span { color: var(--sunshine); }
+.welcome-board .btn { margin-top: var(--s-6); background: var(--sunshine); }
+.welcome-board .btn:focus-visible { outline-color: var(--surface); }
+.welcome-photo {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  right: 0;
+  width: 54%;
+  height: auto;
+}
+.welcome-board::before, .welcome-board::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+}
+.welcome-board::before {
+  background: url("../icons/rays.svg") center/contain no-repeat;
+  width: 7%;
+  aspect-ratio: 1;
+  top: 8%;
+  right: 9%;
+}
+.welcome-board::after {
+  background: url("../icons/flight.svg") center/contain no-repeat;
+  width: 14%;
+  aspect-ratio: 2;
+  right: 40%;
+  top: 11%;
+}
+.school-day { text-align: center; padding-block: var(--section-y); }
+.school-day h2 {
+  font: 600 var(--fs-2xl)/1.3 var(--font-body);
   color: var(--school-blue);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  margin-bottom: var(--s-6);
+  text-wrap: balance;
 }
-.morning h1 {
-  color: var(--ink);
-  font: 550 var(--morning-title)/.99 var(--font-head);
-  letter-spacing: -.025em;
-  margin-bottom: var(--s-6);
-}
-.morning h1 em { font-style: normal; color: var(--berry); }
-.morning-copy p { max-width: 36ch; font-size: var(--fs-lead); }
-.morning-copy .btn { margin-top: var(--s-8); }
-.morning img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
-}
-.morning ~ .journal { width: min(88%, var(--container)); padding-inline: 0; }
-.journal {
+.activity-row {
   display: grid;
-  grid-template-columns: minmax(0, 39fr) minmax(0, 55fr);
-  gap: 6%;
-  padding-block: var(--section-y);
-  text-align: left;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8);
+  margin: var(--s-8) auto 0;
+  max-width: 74rem;
 }
-.journal + .journal { border-top: 1px solid var(--line); }
-.journal h2 { font-weight: 550; max-width: 18ch; text-wrap: balance; }
-.journal > div { max-width: var(--measure); }
-.section-photo { width: 100%; height: auto; margin-top: var(--s-6); }
-.journal p, .journal li { color: var(--ink-soft); line-height: 1.8; }
-.journal p + p, .journal p + a, .journal details { margin-top: var(--s-4); }
-.journal p + a { display: inline-block; }
-.journal a { font-weight: 600; text-underline-offset: var(--s-1); }
-.journal ol, .journal ul { padding-inline-start: var(--s-6); }
-.journal li + li { margin-top: var(--s-3); }
-.journal summary { cursor: pointer; color: var(--navy); font-weight: 600; min-height: var(--tap); }
-.journal#visit { border-top: 1px solid var(--line); }
-.journal .gk-form { margin-top: 0; }
-.sidebar-layout .side-card { background: transparent; box-shadow: none; border: 0; padding: 0; }
-.sidebar-layout .side-card#visit { border-top: none; }
+.activity-row img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+.activity-row h3 { margin: var(--s-4) 0 var(--s-2); color: var(--school-blue); }
+.activity-row p { font-size: var(--fs-sm); }
+.school-intro { background: var(--tint-sky); }
+@media (max-width: 62em) {
+  .welcome-copy { padding-left: 5%; }
+  .welcome-school, .welcome-note { font-size: var(--fs-base); }
+  .welcome-board { min-height: 23rem; }
+  .activity-row { gap: var(--s-4); }
+}
+@media (max-width: 47em) {
+  .welcome-board { display: block; min-height: 0; text-align: center; }
+  .welcome-copy { max-width: none; padding: var(--s-8) var(--s-2) 0; }
+  .welcome-photo { position: static; width: 100%; margin: var(--s-4) auto 0; }
+  .welcome-board::before { top: 53%; width: 12%; }
+  .welcome-board::after { top: 48%; right: 78%; width: 20%; }
+  .activity-row { grid-template-columns: 1fr; gap: var(--s-8); max-width: 30rem; }
+}
+.school-intro p { margin-block: var(--s-4); }
+.school-intro .btn { margin-top: var(--s-2); }
+.school-intro .split-media img { max-height: 28rem; object-fit: cover; }
+.school-values .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 56em) {
-  .morning { grid-template-columns: 1fr; }
-  .morning-copy { padding: var(--s-12) 6vw; }
-  .morning-copy p { max-width: 48ch; }
-  .morning img { height: auto; max-height: none; }
-  .journal { grid-template-columns: 100%; gap: var(--s-4); }
-  .journal h2 { max-width: none; }
+  .school-values .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36em) {
+  .school-values .cards-grid { grid-template-columns: 1fr; }
 }
 
 .quicklinks-grid {
@@ -2789,11 +2840,6 @@ textarea.form-control {
   max-width: 60ch;
 }
 
-.section-cta .tour-chat {
-  color: var(--surface);
-  border: 1px solid currentColor;
-}
-.section-cta a:focus-visible { outline-color: var(--sun); }
 .section-cta .cta-actions {
   display: flex;
   gap: 0.75rem;

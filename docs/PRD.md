@@ -84,10 +84,22 @@ Priority: **P0** = launch blocker · **P1** = should ship in v1 · **P2** = nice
 | G7 | All phone/WhatsApp/email/address/hours come from Settings only — never typed into templates or prose | P0 |
 | G8 | Skip-link, visible focus, landmarks, `lang` attribute | P0 |
 
-### 5.2 Home and public site revision
-The current public preview has eight primary destinations. Home introduces the first morning and an invitation to visit. About covers meeting the school team. Programmes combines eligibility, activities and routines. Admissions combines the steps, documents, fees and visit form. Facilities includes safety. Parents covers practical preparation. News carries current notices. Contact has directions and enquiries.
-
-Keep old URLs working through redirects. Policies and confirmation stay outside navigation. The detailed feature lists below describe content for the school to verify before publication. Do not fill missing content with invented profiles, ratings or photos.
+### 5.2 Home
+| ID | Requirement | P |
+|---|---|---|
+| H1 | Hero: H1 with area + city, one-line promise, 2 CTAs (Call · WhatsApp), real photo | P0 |
+| H2 | Trust strip: years running, children taught, teacher–child ratio, Google rating. **Each item renders only if its Settings value exists**; rating only if value + count + review URL exist | P0 |
+| H3 | Header navigation to Programmes and a static classroom introduction with activities below the hero | P0 |
+| H4 | "Why Global Kids": 4–6 evidence-backed points (icon + specific fact) | P0 |
+| H5 | "A day at Global Kids" timeline | P1 |
+| H6 | Header link to the Facilities & Safety page | P0 |
+| H7 | Gallery strip (latest consented photos) | P1 |
+| H8 | Founder note with real photo | P0 |
+| H9 | Teachers strip | P1 |
+| H10 | Reviews (approved testimonials + link to Google reviews) | P1 |
+| H11 | Header links to Admissions and School visits | P0 |
+| H12 | FAQ (top 6) | P1 |
+| H13 | Final CTA band + map card + footer | P0 |
 
 ### 5.3 About & Team
 | ID | Requirement | P |

@@ -26,4 +26,4 @@ The illustration brief called for a joyful sky-blue baby elephant in aviator gog
 
 ## Current homepage
 
-The latest revision supersedes the earlier gallery and slideshow plans. The doorway illustration occupies a reserved space for an approved school photograph. Left-aligned articles replace card grids. The static version serves eight primary destinations, three policies and the confirmation page. See [the photography guide](PHOTOGRAPHY.md) for the twelve requested views.
+The latest revision replaces the illustrated slideshow with a single classroom banner, followed by three activities in reading order. The blue navigation bar carries the school name, uppercase links and a play or pause button. Both the teacher image and the instrumental were made for this project. The admissions notice comes from the configured school announcement. The previous tour checks above apply to the earlier revision.
