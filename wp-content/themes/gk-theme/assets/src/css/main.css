@@ -36,7 +36,6 @@
   --board: #164a41;
   --paper: #fbf8ef;
   --nav-size: clamp(.8125rem, 1vw, .9375rem);
-  --bee-size: 2.375rem;
   --plum: #452075;
   --purple: #6930a6;
   --lilac-paper: #f2ebff;
@@ -2482,25 +2481,6 @@ body:has(.home-hero) { background: var(--paper); }
 .activity-row h3 { margin: var(--s-4) 0 var(--s-2); color: var(--school-blue); }
 .activity-row p { font-size: var(--fs-sm); }
 .school-intro { background: var(--tint-sky); }
-.cursor-bee { display: none; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor-bee {
-    display: block;
-    position: fixed;
-    inset: 0 auto auto 0;
-    z-index: 1100;
-    pointer-events: none;
-    opacity: 0;
-    width: var(--bee-size);
-    aspect-ratio: 90/78;
-    background: url("../icons/bee.svg") center/contain no-repeat;
-    transition: opacity var(--t-fast) var(--ease);
-  }
-  .cursor-bee.flying {
-    opacity: 1;
-    transition: transform var(--t-base) ease-out, opacity var(--t-fast) var(--ease);
-  }
-}
 @media (max-width: 62em) {
   .welcome-copy { padding-left: 5%; }
   .welcome-school, .welcome-note { font-size: var(--fs-base); }

@@ -87,3 +87,7 @@ The owner requested a closer match to the supplied preschool banners. The logo a
 The owner selected Little Millennium as the navigation, type and photographic reference. Self-host Latin Poppins 400, 600 and 700 from Fontsource under the bundled OFL. They replace Nunito on the page. With Fredoka the requested fonts total 51,372 bytes, below 80 KB. The new teacher and children are AI-generated illustrative figures. Keep them distinct from actual enrolled families and staff.
 
 The original 40-second Sound instrumental uses a mono MP3 at 56 kbps. It loops quietly, observes browser playback restrictions and remembers a pause. No runtime dependency was added. Smaller WebP activity images keep transfer costs down. The existing bee illustration follows a mouse without intercepting clicks.
+
+## Cursor behaviour
+
+Removed the decorative bee and its pointer listeners at the owner’s request. All pages use the browser’s standard cursor behaviour.

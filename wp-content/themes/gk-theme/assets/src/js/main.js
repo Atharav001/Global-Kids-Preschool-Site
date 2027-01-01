@@ -153,24 +153,6 @@
     }
   }
 
-  // Follow a mouse at a small offset, leaving native cursors and hit targets intact.
-  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const bee = document.createElement('span');
-  bee.className = 'cursor-bee';
-  bee.setAttribute('aria-hidden', 'true');
-  document.body.append(bee);
-  const hideBee = () => bee.classList.remove('flying');
-  document.addEventListener('pointermove', (event) => {
-    if (!mouse.matches || event.pointerType !== 'mouse' ||
-        event.target.closest('input, select, textarea, [contenteditable], dialog')) return hideBee();
-    const x = event.clientX + (event.clientX > innerWidth - 70 ? -58 : 18);
-    const y = event.clientY + (event.clientY > innerHeight - 64 ? -52 : 16);
-    bee.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    bee.classList.add('flying');
-  });
-  document.addEventListener('pointerleave', hideBee);
-  window.addEventListener('blur', hideBee);
-
   // 4. Announcement Bar Dismissal
   const announcementBar = document.querySelector('.announcement-bar');
   const announcementDismiss = document.querySelector('.announcement-dismiss');

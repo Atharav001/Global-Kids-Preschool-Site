@@ -203,6 +203,6 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 
 The header uses school blue (#0061A6), white and sunshine yellow (#FFDA38). At 72em the desktop menu replaces the mobile drawer. Keep the crest and school name together. Poppins is the primary reading and navigation family. Fredoka remains for the wordmark and display headings.
 
-Set the green classroom board (#164A41) against warm paper (#FBF8EF). Place the teacher and children beside the invitation on wide displays and beneath it on phones. Three activities follow in normal document flow. A small bee follows fine pointers and disappears on touch, during form entry and for reduced motion.
+Set the green classroom board (#164A41) against warm paper (#FBF8EF). Place the teacher and children beside the invitation on wide displays and beneath it on phones. Three activities follow in normal document flow.
 
 The music button stays in the header on every page. Attempt playback at low volume and retry on interaction if required. Remember an explicit pause. Keep the visit form on Admissions and contact actions near the footer.

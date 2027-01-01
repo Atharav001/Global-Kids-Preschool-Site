@@ -26,4 +26,4 @@ The illustration brief called for a joyful sky-blue baby elephant in aviator gog
 
 ## Current homepage
 
-The latest revision replaces the illustrated slideshow with a single classroom banner, followed by three activities in reading order. The blue navigation bar carries the school name, uppercase links and a play or pause button. Both the teacher image and the instrumental were made for this project. The bee is decorative and honours reduced motion. The admissions notice comes from the configured school announcement. The previous tour checks above apply to the earlier revision.
+The latest revision replaces the illustrated slideshow with a single classroom banner, followed by three activities in reading order. The blue navigation bar carries the school name, uppercase links and a play or pause button. Both the teacher image and the instrumental were made for this project. The admissions notice comes from the configured school announcement. The previous tour checks above apply to the earlier revision.
