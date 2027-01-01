@@ -91,3 +91,9 @@ The original 40-second Sound instrumental uses a mono MP3 at 56 kbps. It loops q
 ## Cursor behaviour
 
 Removed the decorative bee and its pointer listeners at the owner’s request. All pages use the browser’s standard cursor behaviour.
+
+## First morning and quieter navigation
+
+The owner requested a school visit guide with fewer pages and real photographs. No approved campus shots were available. Use the original doorway drawing until the school supplies one. The Vercel export allows only approved photos with descriptions. Remove the composite, invented portraits, unverified safety guarantees and repetitive cards from the public pages. Parents covers everyday questions. News uses the active announcement. Keep three policies and the enquiry confirmation outside the eight-page menu. The 22 previous addresses redirect via the shared Vercel and local map.
+
+The existing music now crossfades for 2.5 seconds across the former fade-out and starts midway through the original recording so the new boundary is continuous. Playback volume is 0.38, previously 0.32. Internal static navigation swaps the main content and retains the player. Forms, private WordPress pages and external links retain normal navigation.

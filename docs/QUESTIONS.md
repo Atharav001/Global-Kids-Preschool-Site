@@ -30,3 +30,8 @@ This document tracks items requiring client sign-off (Gokul / Founder Shanmuga P
 - [ ] **Domain & Hostinger Access**: Existing Hostinger account access (PHP 8.2+, LiteSpeed).
 - [ ] **Transactional Mail**: Domain email SMTP credentials (configured via FluentSMTP).
 - [ ] **Analytics & Tracking**: Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`).
+
+## People and photography
+
+- [ ] Which teacher greets new families for each group, and how do they communicate after drop-off?
+- [ ] Which shots in [the photography guide](PHOTOGRAPHY.md) are approved for public use, including the public code repository?

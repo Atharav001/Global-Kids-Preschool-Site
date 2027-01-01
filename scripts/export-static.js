@@ -3,6 +3,7 @@
  */
 
 const fs = require('fs');
+const { imageDir, publishedImages } = require('../server/photography');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -15,6 +16,7 @@ function copyDir(src, dest) {
   }
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (src === imageDir && !publishedImages.has(entry.name)) continue;
     const from = path.join(src, entry.name);
     const to = path.join(dest, entry.name);
     if (entry.isDirectory()) {

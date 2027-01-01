@@ -142,11 +142,7 @@ Fixed slugs (do not rename): `/` · `/about/` · `/programmes/` (+ `/programmes/
 Primary navigation groups school information under About, Programmes, Admissions, Facilities and Parents, with direct Home and Contact links. Programme choices, safety details and admissions steps have dedicated pages.
 
 ### Home
-1. The school name, location and Home indicator identify the site.
-2. The first screen pairs the school announcement and a visit link with an original illustration of a teacher and children building together.
-3. Classroom, reading and outdoor activities appear in reading order below the banner. No carousel.
-4. The school introduction links to the principal’s message. Notices, events and school figures depend on available content. The static preview also shows the school’s approach and parent feedback from the sample material.
-5. The visit invitation, privacy choices and footer finish the page.
+Use a short introduction and one visit link beside a full-bleed school photograph. Until an approved school photograph is supplied, use the doorway illustration. Follow with two left-aligned sections about meeting the teacher and learning through play. Keep contact actions in the closing invitation. See [the photography guide](PHOTOGRAPHY.md).
 
 ### Programmes index / detail
 The preview index has an introduction, group cards and a comparison table. On narrow screens, each row stacks into labelled values. Without JavaScript, tables scroll horizontally. Detail: hero (title, age chip, photo), at-a-glance row (age · timing · ratio · fee), "What your child will do" (3–5 cards), sample schedule, gallery, related FAQs, CTA band.
@@ -203,6 +199,6 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 
 The header uses school blue (#0061A6), white and sunshine yellow (#FFDA38). At 72em the desktop menu replaces the mobile drawer. Keep the crest and school name together. Poppins is the primary reading and navigation family. Fredoka remains for the wordmark and display headings.
 
-Set the green classroom board (#164A41) against warm paper (#FBF8EF). Place the teacher and children beside the invitation on wide displays and beneath it on phones. Three activities follow in normal document flow.
+Use a warm paper background for the introduction and full-width photography on the right. On phones place the picture below the introduction. Keep each idea in a separate row with a left-aligned heading, natural photo aspect ratio and short prose. Avoid grids of cards, sliders and decorative cursor effects.
 
-The music button stays in the header on every page. Attempt playback at low volume and retry on interaction if required. Remember an explicit pause. Keep the visit form on Admissions and contact actions near the footer.
+The music controls stay in the header. Start quietly when permitted and remember an explicit pause.
