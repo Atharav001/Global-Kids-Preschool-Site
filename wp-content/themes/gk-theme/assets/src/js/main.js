@@ -103,7 +103,7 @@
     const preference = 'gk-music';
     track.loop = true;
     track.preload = 'none';
-    track.volume = 0.32;
+    track.volume = 0.38;
     track.src = music.dataset.track;
     music.hidden = false;
     // Continue the tune across navigation in this tab.
@@ -151,6 +151,61 @@
       document.addEventListener('keydown', firstInteraction);
       startMusic();
     }
+  }
+
+  // Keep the audio element alive between public preview pages. WordPress,
+  // forms, downloads and private pages retain normal browser navigation.
+  if (document.querySelector('main[data-school-page]')) {
+    const routes = new Set([...document.querySelectorAll('.nav-link')].map(link => link.pathname));
+    let pending;
+    async function navigate(url, push) {
+      pending?.abort();
+      const request = new AbortController();
+      pending = request;
+      try {
+        const response = await fetch(url, { signal: request.signal });
+        if (!response.ok || response.redirected) throw new Error('Navigate normally');
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const next = page.querySelector('main[data-school-page]');
+        if (!next) throw new Error('Navigate normally');
+        if (request.signal.aborted) return;
+        if (push) history.pushState(null, '', url);
+        document.title = page.title;
+        document.querySelector('meta[name="description"]').content =
+          page.querySelector('meta[name="description"]').content;
+        document.querySelector('main').replaceWith(next);
+        document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+          const active = link.pathname === url.pathname;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        const target = document.getElementById(url.hash.slice(1)) || next;
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        if (target === next) window.scrollTo({ top: 0, behavior: 'instant' });
+        else target.scrollIntoView({ behavior: 'instant' });
+      } catch (error) {
+        if (!request.signal.aborted) location.assign(url.href);
+      }
+    }
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.shiftKey ||
+          event.altKey || event.metaKey || link.target || link.hasAttribute('download')) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || !routes.has(url.pathname) || url.search ||
+          url.pathname === location.pathname) return;
+      event.preventDefault();
+      if (menuDrawer?.classList.contains('open')) menuCloseBtn.click();
+      navigate(url, true);
+    });
+    window.addEventListener('popstate', () => {
+      if (menuDrawer?.classList.contains('open')) menuCloseBtn.click();
+      if (location.pathname !== document.querySelector('main').dataset.schoolPage) {
+        navigate(new URL(location.href), false);
+      } else pending?.abort();
+    });
   }
 
   // 4. Announcement Bar Dismissal
@@ -289,70 +344,61 @@
     }
   }
 
-  // 8. Analytics Event Tracking
-  const trackEvent = (eventName, params = {}) => {
-    if (localStorage.getItem('gk_cookie_consent') === 'accepted' && typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params);
+  function trackEvent(type) {
+    if (typeof window.gtag === 'function' && localStorage.getItem('gk_cookie_consent') === 'accepted') {
+      window.gtag('event', type);
     }
-  };
+  }
 
-  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
-    link.addEventListener('click', () => trackEvent('call_click', { phone: link.href }));
-  });
-
-  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
-    link.addEventListener('click', () => trackEvent('whatsapp_click', { url: link.href }));
-  });
-
-  document.querySelectorAll('a[data-track="brochure_download"]').forEach((link) => {
-    link.addEventListener('click', () => trackEvent('brochure_download'));
-  });
-
-  document.querySelectorAll('a[data-track="directions_click"]').forEach((link) => {
-    link.addEventListener('click', () => trackEvent('directions_click'));
+  // Delegate contact tracking so it also applies after an internal navigation.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    const type = link.protocol === 'tel:' ? 'call_click' :
+      link.hostname === 'wa.me' ? 'whatsapp_click' : link.dataset.track;
+    if (type) trackEvent(type);
   });
 
   // 9. Interactive Form Validation (Progressive Enhancement)
-  const forms = document.querySelectorAll('form[data-gk-validate="true"]');
-  forms.forEach((form) => {
-    form.addEventListener('submit', (e) => {
-      let hasError = false;
-      const phoneInput = form.querySelector('input[name="phone"]');
-      const consentCheckbox = form.querySelector('input[name="consent"]');
-      const nameInput = form.querySelector('input[name="parent_name"]');
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form.matches('form[data-gk-validate="true"]')) return;
+    let hasError = false;
+    const phoneInput = form.querySelector('input[name="phone"]');
+    const consentCheckbox = form.querySelector('input[name="consent"]');
+    const nameInput = form.querySelector('input[name="parent_name"]');
 
-      if (nameInput && !nameInput.value.trim()) {
+    if (nameInput && !nameInput.value.trim()) {
+      hasError = true;
+      nameInput.closest('.form-group')?.classList.add('has-error');
+    } else if (nameInput) {
+      nameInput.closest('.form-group')?.classList.remove('has-error');
+    }
+
+    if (phoneInput) {
+      const cleaned = phoneInput.value.replace(/[^0-9]/g, '');
+      if (cleaned.length !== 10) {
         hasError = true;
-        nameInput.closest('.form-group')?.classList.add('has-error');
-      } else if (nameInput) {
-        nameInput.closest('.form-group')?.classList.remove('has-error');
-      }
-
-      if (phoneInput) {
-        const cleaned = phoneInput.value.replace(/[^0-9]/g, '');
-        if (cleaned.length !== 10) {
-          hasError = true;
-          phoneInput.closest('.form-group')?.classList.add('has-error');
-        } else {
-          phoneInput.closest('.form-group')?.classList.remove('has-error');
-        }
-      }
-
-      if (consentCheckbox && !consentCheckbox.checked) {
-        hasError = true;
-        consentCheckbox.closest('.consent-checkbox-row')?.classList.add('has-error');
-      } else if (consentCheckbox) {
-        consentCheckbox.closest('.consent-checkbox-row')?.classList.remove('has-error');
-      }
-
-      if (hasError) {
-        e.preventDefault();
-        const firstErr = form.querySelector('.has-error input, .has-error');
-        if (firstErr) firstErr.focus();
+        phoneInput.closest('.form-group')?.classList.add('has-error');
       } else {
-        trackEvent('visit_form_submit');
+        phoneInput.closest('.form-group')?.classList.remove('has-error');
       }
-    });
+    }
+
+    if (consentCheckbox && !consentCheckbox.checked) {
+      hasError = true;
+      consentCheckbox.closest('.consent-checkbox-row')?.classList.add('has-error');
+    } else if (consentCheckbox) {
+      consentCheckbox.closest('.consent-checkbox-row')?.classList.remove('has-error');
+    }
+
+    if (hasError) {
+      e.preventDefault();
+      const firstErr = form.querySelector('.has-error input, .has-error');
+      if (firstErr) firstErr.focus();
+    } else {
+      trackEvent('visit_form_submit');
+    }
   });
 
   // 10. Interactive Campus Spaces Explorer Tabs
