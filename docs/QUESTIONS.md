@@ -30,3 +30,8 @@ This document tracks items requiring client sign-off (Gokul / Founder Shanmuga P
 - [ ] **Domain & Hostinger Access**: Existing Hostinger account access (PHP 8.2+, LiteSpeed).
 - [ ] **Transactional Mail**: Domain email SMTP credentials (configured via FluentSMTP).
 - [ ] **Analytics & Tracking**: Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`).
+
+## Parent journey review
+- [ ] Which approved enquiry inbox and storage system should receive visit requests, and who follows up?
+- [ ] Can the school confirm daycare pickup times, the joining cutoff, fee inclusions and which notices are current?
+- [ ] Which Parent Corner materials require sign-in and which can be made public?

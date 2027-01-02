@@ -1,5 +1,7 @@
 # QA_REPORT.md — Global Kids Preschool Website (v1.0)
 
+> **Historical report.** See the [current parent experience audit](PARENT_AUDIT.md) for the 34-route preview, test limits and unresolved release blockers. The checks below do not establish readiness for live enquiries.
+
 ## Executive Summary
 This report summarizes the comprehensive Quality Assurance, Security, and Compliance verification conducted for the **Global Kids Preschool** website project, matching all criteria defined in `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, and `AGENTS.md`.
 
