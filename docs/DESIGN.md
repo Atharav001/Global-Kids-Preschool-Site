@@ -142,9 +142,9 @@ Fixed slugs (do not rename): `/` · `/about/` · `/programmes/` (+ `/programmes/
 Primary navigation groups school information under About, Programmes, Admissions, Facilities and Parents, with direct Home and Contact links. Programme choices, safety details and admissions steps have dedicated pages.
 
 ### Home
-1. The school name, location and Home indicator identify the site.
-2. The first screen pairs the school announcement and a visit link with an original illustration of a teacher and children building together.
-3. Classroom, reading and outdoor activities appear in reading order below the banner. No carousel.
+1. The masthead and full-width classroom scene fill one small viewport. Overlay the welcome, announcement and visit action. Link the address to directions at the lower right. Allow extra height for zoom or long content.
+2. Start Choose your programme immediately below the scene. Follow it with We are pioneers in, a list of published programmes with age range, ratio, hours and details.
+3. The fee section offers a programme-specific enquiry. Show approved prices only in public fee mode. Classroom, reading and outdoor activities follow without a carousel.
 4. The school introduction links to the principal’s message. Notices, events and school figures depend on available content. The static preview also shows the school’s approach and parent feedback from the sample material.
 5. The visit invitation, privacy choices and footer finish the page.
 
@@ -201,8 +201,8 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 
 ## 11. Homepage and navigation
 
-The header uses school blue (#0061A6), white and sunshine yellow (#FFDA38). At 72em the desktop menu replaces the mobile drawer. Keep the crest and school name together. Poppins is the primary reading and navigation family. Fredoka remains for the wordmark and display headings.
+The header uses school blue (#0061A6), white and sunshine yellow (#FFDA38). At 72em the desktop menu replaces the mobile drawer. Keep the crest and school name together. Poppins is the primary reading and navigation family. Use semibold Poppins for the school name and homepage section headings. Reserve Fredoka for the welcome headline on Home. Homepage text steps are at least 15% apart, starting at 12, 14, 16.5, 20 and 24 CSS pixels.
 
-Set the green classroom board (#164A41) against warm paper (#FBF8EF). Place the teacher and children beside the invitation on wide displays and beneath it on phones. Three activities follow in normal document flow.
+Set the green classroom board (#164A41) against warm paper (#FBF8EF). Place the teacher and children beside the invitation on wide displays and beneath it on phones. Keep the programme finder next in document order.
 
 The music button stays in the header on every page. Attempt playback at low volume and retry on interaction if required. Remember an explicit pause. Keep the visit form on Admissions and contact actions near the footer.

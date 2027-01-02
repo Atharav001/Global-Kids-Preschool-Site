@@ -4,7 +4,6 @@
  */
 
 $school_name = gk_setting('school_name', 'Global Kids Preschool');
-$tagline = gk_setting('tagline', 'Where Joy Meets Early Learning');
 ?>
 <header class="site-header" role="banner">
     <div class="container header-inner">
@@ -12,7 +11,6 @@ $tagline = gk_setting('tagline', 'Where Joy Meets Early Learning');
             <?php get_template_part('template-parts/icons/school-emblem'); ?>
             <div class="brand-text">
                 <span class="brand-title"><?php echo esc_html($school_name); ?></span>
-                <span class="brand-subtitle"><?php echo esc_html($tagline); ?></span>
             </div>
         </a>
 

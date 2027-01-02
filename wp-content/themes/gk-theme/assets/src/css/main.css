@@ -35,7 +35,7 @@
   --school-blue: #0061a6;
   --board: #164a41;
   --paper: #fbf8ef;
-  --nav-size: clamp(.8125rem, 1vw, .9375rem);
+  --nav-size: var(--fs-sm);
   --plum: #452075;
   --purple: #6930a6;
   --lilac-paper: #f2ebff;
@@ -47,14 +47,14 @@
   --rule: 3px;
   --dropdown-width: 16rem;
   --header-clearance: calc(var(--masthead) + var(--s-4));
-  --fs-brand: clamp(1.25rem, 1.75vw, 1.625rem);
-  --fs-nav: clamp(.9375rem, 1.15vw, 1.0625rem);
+  --fs-brand: var(--fs-xl);
+  --fs-nav: var(--fs-base);
   --on-dark-line: rgba(255,255,255,.28);
   --light-copy: #DEF1E9;
   --icon: 18px;
   --stroke: 2px;
   --shortcut-icon: 40px;
-  --fs-lead: clamp(var(--fs-base), 1.5vw, var(--fs-lg));
+  --fs-lead: var(--fs-lg);
   /* Neutrals */
   --bg: #FFFCF5;
   --surface: #FFFFFF;
@@ -90,13 +90,17 @@
   --font-head: "Fredoka", system-ui, -apple-system, sans-serif;
   --font-body: "Poppins", system-ui, -apple-system, sans-serif;
 
-  --fs-xs: 0.8125rem;
-  --fs-sm: 0.9375rem;
-  --fs-base: 1.0625rem;
+  /* 12, 14, 16.5, 20, 24, 36, 48 px at the default root size. */
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-base: 1.03125rem;
   --fs-lg: 1.25rem;
-  --fs-xl: clamp(1.375rem, 1rem + 1vw, 1.75rem);
-  --fs-2xl: clamp(1.875rem, 1.35rem + 1.55vw, 2.625rem);
-  --fs-3xl: clamp(2.375rem, 1.7rem + 3.2vw, 4rem);
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 3rem;
+  --page-edge: max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter));
+  --hero-floor: #0c332e;
+  --hero-shade: rgba(6, 36, 33, .94);
 
   --lh-body: 1.65;
   --lh-head: 1.15;
@@ -430,9 +434,15 @@ a:hover {
 .btn-sm {
   min-height: 40px;
   padding: 0 1rem;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
+@media (min-width: 72em) and (max-width: 80em) {
+  :root { --fs-brand: var(--fs-lg); }
+}
+@media (max-width: 72em) {
+  :root { --masthead: 4.5rem; }
+}
 /* The wordmark and the primary links occupy separate columns. */
 .site-header {
   background: var(--school-blue);
@@ -440,7 +450,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 200;
-  border-bottom: 1px solid var(--on-dark-line);
+  box-shadow: inset 0 -1px var(--on-dark-line);
 }
 
 .site-header.scrolled { box-shadow: var(--shadow-md); }
@@ -464,7 +474,7 @@ a:hover {
 .site-header .brand-logo { color: var(--surface); }
 .brand-text { display: grid; gap: var(--s-1); }
 .brand-title {
-  font: 600 var(--fs-brand)/1.1 var(--font-head);
+  font: 600 var(--fs-brand)/1.2 var(--font-body);
   letter-spacing: -.015em;
 }
 
@@ -511,7 +521,7 @@ a:hover {
 @media (max-width: 36em) {
   .header-inner { gap: var(--s-1); }
   .header-inner .brand-title { font-size: var(--fs-base); }
-  .header-inner .brand-subtitle { display: none; }
+  :root { --fs-2xl: 1.875rem; --fs-3xl: 2.5rem; }
   .header-cta-group { gap: var(--s-1); }
   .brand-logo { gap: var(--s-2); }
   .brand-title { font-size: var(--fs-lg); }
@@ -520,6 +530,7 @@ a:hover {
 
 @media (min-width: 72em) {
   :root { --masthead: 5rem; --crest: 3.5rem; }
+  .site-header { border-bottom: 0; }
   .header-inner { gap: clamp(var(--s-4), 2vw, var(--s-8)); }
   .header-inner .brand-logo {
     padding-right: clamp(var(--s-4), 2vw, var(--s-8));
@@ -653,7 +664,7 @@ a:hover {
   padding: var(--s-2) 0;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   color: var(--ink);
   text-decoration: none;
   background: none;
@@ -692,7 +703,7 @@ a:hover {
 .mobile-submenu a {
   display: block;
   padding: 0.7rem 1rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   text-decoration: none;
   border-bottom: 1px solid var(--line);
@@ -1225,7 +1236,7 @@ a:hover {
   color: var(--on-sun);
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1277,7 +1288,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   font-family: monospace;
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   transition: transform var(--t-fast) var(--ease);
 }
 
@@ -1501,7 +1512,7 @@ textarea.form-control {
   background: var(--surface);
   border: 2px solid var(--ink);
   color: var(--ink);
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1815,7 +1826,7 @@ textarea.form-control {
   color: var(--sun);
   padding: 0.4rem 1.2rem;
   border-radius: var(--r-pill);
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   white-space: nowrap;
   box-shadow: var(--shadow-sm);
@@ -1871,7 +1882,7 @@ textarea.form-control {
 }
 
 .principals-name-title span {
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
 }
 
@@ -1927,7 +1938,7 @@ textarea.form-control {
 }
 
 .campus-gallery-tag {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--blue);
   margin-bottom: 0.35rem;
@@ -1985,7 +1996,7 @@ textarea.form-control {
 }
 
 .notice-col-header h3 {
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   color: var(--ink);
   margin-bottom: 0;
   display: flex;
@@ -2012,7 +2023,7 @@ textarea.form-control {
   color: var(--on-sun);
   padding: 0.35rem 0.6rem;
   border-radius: var(--r-sm);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-align: center;
   min-width: 65px;
@@ -2020,7 +2031,7 @@ textarea.form-control {
 }
 
 .notice-info h4 {
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   margin-bottom: 0.2rem;
   color: var(--ink);
 }
@@ -2036,7 +2047,7 @@ textarea.form-control {
 }
 
 .notice-info p {
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   margin-bottom: 0;
 }
@@ -2044,7 +2055,7 @@ textarea.form-control {
 .notice-pill-new {
   background: #E53E3E;
   color: #FFFFFF;
-  font-size: 0.6875rem;
+  font-size: var(--fs-xs);
   padding: 0.1rem 0.4rem;
   border-radius: var(--r-pill);
   font-weight: 600;
@@ -2061,14 +2072,14 @@ textarea.form-control {
 }
 
 .event-date-block .event-day {
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   font-weight: 600;
   line-height: 1;
   display: block;
 }
 
 .event-date-block .event-month {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   display: block;
 }
@@ -2157,13 +2168,13 @@ textarea.form-control {
 }
 
 .accreditation-info h4 {
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   margin-bottom: 2px;
   color: var(--ink);
 }
 
 .accreditation-info p {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   line-height: 1.35;
 }
@@ -2268,7 +2279,7 @@ textarea.form-control {
   color: #FFFFFF;
   padding: 0.35rem 0.8rem;
   border-radius: var(--r-pill);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-family: var(--font-head);
   font-weight: 600;
 }
@@ -2397,66 +2408,153 @@ textarea.form-control {
   }
 }
 
-/* A single admissions banner followed by the school day in reading order. */
-body:has(.home-hero) { background: var(--paper); }
+/* The header and welcome share the first viewport. */
+body:has(.home-hero) { font-size: var(--fs-base); background: var(--paper); }
+body:has(.home-hero) :is(h2, h3, h4, .btn) { font-family: var(--font-body); }
 .home-hero {
-  --board-gap: clamp(var(--s-4), 3.6vw, var(--s-16));
-  --board-title: clamp(3rem, 6.1vw, 5.75rem);
-  padding-top: var(--board-gap);
+  --board-title: clamp(3.5rem, 6.6vw, 7.5rem);
+  --first-screen: calc(100svh - var(--masthead));
+  background: var(--board) url("../icons/chalk.svg") center / 100% 100% no-repeat;
+  color: var(--surface);
 }
 .welcome-board {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  border-radius: clamp(var(--r-md), 3vw, var(--s-12));
-  background: var(--board) url("../icons/chalk.svg") center / 100% 100% no-repeat;
-  min-height: clamp(28rem, 43vw, 40rem);
-  display: flex;
+  min-height: var(--first-screen);
+  display: grid;
   align-items: center;
-  color: var(--surface);
+  grid-template-columns: 44% 56%;
+  overflow: hidden;
 }
-.welcome-copy { max-width: 46%; padding: var(--board-gap) 0 var(--board-gap) 7%; }
-.welcome-school, .welcome-note {
-  font: 600 clamp(var(--fs-base), 1.8vw, var(--fs-xl))/1.4 var(--font-body);
-  color: inherit;
-  margin: 0;
+.welcome-copy {
+  z-index: 1;
+  margin-left: max(8%, (100vw - var(--container)) / 2 + var(--gutter));
+  padding-block: var(--s-16) var(--s-24);
 }
-.welcome-school { font-size: var(--fs-lg); color: var(--light-copy); }
 .welcome-board h1 {
-  font: 650 var(--board-title)/1.04 var(--font-head);
-  margin: var(--s-4) 0 var(--s-6);
+  font: 600 var(--board-title)/1.03 var(--font-head);
+  letter-spacing: -.025em;
   color: inherit;
 }
 .welcome-board h1 span { color: var(--sunshine); }
-.welcome-board .btn { margin-top: var(--s-6); background: var(--sunshine); }
-.welcome-board .btn:focus-visible { outline-color: var(--surface); }
+.welcome-note {
+  margin-block: var(--s-6) var(--s-8);
+  font: 400 var(--fs-xl)/1.5 var(--font-body);
+  color: inherit;
+}
+.welcome-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); }
+.welcome-actions .btn { background: var(--sunshine); min-height: var(--s-12); }
+.welcome-actions a:not(.btn) { color: inherit; font-size: var(--fs-base); font-weight: 600; }
+.welcome-board a:focus-visible { outline-color: var(--surface); }
 .welcome-photo {
   position: absolute;
-  z-index: -1;
   bottom: 0;
   right: 0;
-  width: 54%;
-  height: auto;
+  width: 57%;
+  height: 94%;
+  object-fit: contain;
+  object-position: right bottom;
 }
 .welcome-board::before, .welcome-board::after {
   content: "";
   position: absolute;
-  z-index: -2;
   pointer-events: none;
 }
 .welcome-board::before {
-  background: url("../icons/rays.svg") center/contain no-repeat;
-  width: 7%;
-  aspect-ratio: 1;
-  top: 8%;
-  right: 9%;
+  z-index: -1;
+  background: url("../icons/flight.svg") center/contain no-repeat;
+  width: 12%;
+  aspect-ratio: 2;
+  right: 44%;
+  top: 9%;
 }
 .welcome-board::after {
-  background: url("../icons/flight.svg") center/contain no-repeat;
-  width: 14%;
-  aspect-ratio: 2;
-  right: 40%;
-  top: 11%;
+  inset: auto 0 0;
+  height: var(--s-24);
+  background: linear-gradient(transparent, var(--hero-shade));
+}
+.welcome-address {
+  position: absolute;
+  z-index: 1;
+  right: var(--page-edge);
+  bottom: var(--s-4);
+  max-width: 60%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--surface);
+  font: 600 var(--fs-sm)/1.55 var(--font-body);
+  text-decoration: none;
+  text-align: right;
+  padding: var(--s-3) var(--s-4);
+  background: var(--hero-shade);
+  border-radius: var(--r-sm);
+}
+.welcome-address:hover { color: var(--sunshine); }
+.welcome-address svg { flex: none; width: var(--fs-lg); color: var(--sunshine); }
+@media (min-width: 90em) {
+  .welcome-copy { margin-left: calc((100vw - var(--container)) / 2 + var(--gutter)); }
+}
+@media (max-width: 62em) {
+  .welcome-note { font-size: var(--fs-lg); }
+  .welcome-actions { gap: var(--s-4); }
+}
+@media (max-width: 47.99em) and (min-height: 34.01em), (max-aspect-ratio: 1/1) {
+  .home-hero { --board-title: clamp(3rem, min(15vw, 8svh), 5rem); }
+  .welcome-board {
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr min(72vw, 48svh) auto;
+    min-height: var(--first-screen);
+  }
+  .welcome-copy {
+    text-align: center;
+    margin: 0;
+    padding: var(--s-4) var(--gutter);
+  }
+  .welcome-note { margin: var(--s-4) auto var(--s-6); }
+  .welcome-actions { justify-content: center; gap: var(--s-4); }
+  .welcome-actions a:not(.btn) { font-size: var(--fs-sm); }
+  .welcome-actions .btn { padding-inline: var(--s-4); }
+  .welcome-photo {
+    position: absolute;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    object-position: center bottom;
+  }
+  .welcome-board::before { width: 18%; top: 16%; right: 3%; }
+  .welcome-board::after { display: none; }
+  .welcome-address {
+    position: static;
+    grid-row: 3;
+    justify-content: flex-end;
+    max-width: none;
+    border-radius: 0;
+    background: var(--hero-floor);
+    padding-inline: var(--gutter);
+  }
+}
+@media (max-width: 36em) {
+  .welcome-board::before { top: var(--s-3); right: var(--gutter); }
+  .welcome-actions a:not(.btn) { display: none; }
+}
+@media (max-height: 42em) and (max-width: 47.99em) {
+  .welcome-board { grid-template-rows: 1fr min(72vw, 31svh) auto; }
+  .welcome-note { margin-block: var(--s-3); font-size: var(--fs-base); }
+}
+@media (orientation: landscape) and (max-height: 34em) {
+  .home-hero { --board-title: clamp(var(--fs-2xl), 6vw, var(--fs-3xl)); }
+  .welcome-copy { padding-block: var(--s-4) var(--s-16); }
+  .welcome-note { margin-block: var(--s-3); font-size: var(--fs-base); }
+  .welcome-actions a:not(.btn) { display: none; }
+  .welcome-address { bottom: 0; max-width: 90%; padding-block: var(--s-2); }
+}
+@media (orientation: landscape) and (max-height: 26em) and (max-width: 47.99em) {
+  .welcome-board { grid-template-columns: 50% 50%; }
+  .welcome-photo { width: 50%; }
+  .welcome-address { font-size: var(--fs-xs); max-width: 100%; }
+  .welcome-copy { padding-top: var(--s-1); }
+  .welcome-note { font-size: var(--fs-sm); margin-block: var(--s-2); }
 }
 /* Age and care finder */
 .programme-finder {
@@ -2524,6 +2622,42 @@ body:has(.home-hero) { background: var(--paper); }
   .finder-choices button { padding-inline: var(--s-3); }
   .finder-result:not([hidden]) { gap: var(--s-4); }
 }
+.programme-directory { background: var(--surface); }
+.programme-directory, .fee-panel { padding-block: var(--section-y); }
+.programme-directory h2, .fee-panel h2 { color: var(--school-blue); }
+.programme-list { list-style: none; margin-block: var(--s-8); border-top: 1px solid var(--line); }
+.programme-list li {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.35fr auto;
+  align-items: center;
+  gap: var(--s-6);
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line);
+}
+.programme-list h3 { font-size: var(--fs-lg); line-height: 1.4; }
+.programme-list small { display: block; color: var(--ink-soft); font-size: var(--fs-sm); }
+.programme-list a, .directory-link, .fee-enquiry a:not(.btn) { font-weight: 600; }
+.fee-panel { background: var(--tint-sky); }
+.fee-panel .container { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-12); }
+.fee-panel h2 { margin-bottom: var(--s-4); }
+.fee-enquiry { min-width: 0; }
+.fee-enquiry label { font-weight: 600; }
+.fee-enquiry select { margin: var(--s-2) 0 var(--s-4); }
+.fee-value:not(:empty) { font-weight: 600; margin-bottom: var(--s-4); }
+.fee-enquiry .btn { margin-right: var(--s-4); }
+.fee-enquiry a { display: inline-flex; align-items: center; min-height: var(--tap); }
+@media (max-width: 62em) {
+  .programme-list li { grid-template-columns: repeat(3, 1fr); gap: var(--s-3); }
+  .programme-list h3 { grid-column: 1 / 3; }
+  .programme-list a { grid-column: 3; grid-row: 1; justify-self: end; }
+  .fee-panel .container { grid-template-columns: 100%; gap: var(--s-6); }
+}
+@media (max-width: 36em) {
+  .programme-list li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .programme-list span:last-of-type { grid-column: 1 / 3; }
+  .programme-list a { grid-area: auto; justify-self: start; min-height: var(--tap); }
+  .fee-enquiry .btn { margin: 0; padding-inline: var(--s-3); }
+}
 .school-day { text-align: center; padding-block: var(--section-y); }
 .school-day h2 {
   font: 600 var(--fs-2xl)/1.3 var(--font-body);
@@ -2548,17 +2682,9 @@ body:has(.home-hero) { background: var(--paper); }
 .activity-row p { font-size: var(--fs-sm); }
 .school-intro { background: var(--tint-sky); }
 @media (max-width: 62em) {
-  .welcome-copy { padding-left: 5%; }
-  .welcome-school, .welcome-note { font-size: var(--fs-base); }
-  .welcome-board { min-height: 23rem; }
   .activity-row { gap: var(--s-4); }
 }
 @media (max-width: 47em) {
-  .welcome-board { display: block; min-height: 0; text-align: center; }
-  .welcome-copy { max-width: none; padding: var(--s-8) var(--s-2) 0; }
-  .welcome-photo { position: static; width: 100%; margin: var(--s-4) auto 0; }
-  .welcome-board::before { top: 53%; width: 12%; }
-  .welcome-board::after { top: 48%; right: 78%; width: 20%; }
   .activity-row { grid-template-columns: 1fr; gap: var(--s-8); max-width: 30rem; }
 }
 .school-intro p { margin-block: var(--s-4); }
@@ -2861,7 +2987,7 @@ body:has(.home-hero) { background: var(--paper); }
   font-variant-numeric: tabular-nums;
   display: block;
   font-family: var(--font-head);
-  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-size: var(--fs-2xl);
   font-weight: 600;
   color: var(--navy);
   line-height: 1;
@@ -2896,7 +3022,7 @@ body:has(.home-hero) { background: var(--paper); }
 
 .section-cta h2 {
   color: var(--surface);
-  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-size: var(--fs-2xl);
   margin-bottom: 0.35rem;
 }
 
@@ -2995,7 +3121,7 @@ body:has(.home-hero) { background: var(--paper); }
   justify-content: center;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 1.85rem;
+  font-size: var(--fs-2xl);
 }
 
 .faculty-card h3 {

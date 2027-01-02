@@ -170,6 +170,20 @@
     choices.hidden = false;
   });
 
+  const feeSelect = document.getElementById('fee-programme');
+  if (feeSelect) {
+    const panel = feeSelect.closest('.fee-enquiry');
+    const request = panel.querySelector('.btn');
+    function updateFee() {
+      const option = feeSelect.selectedOptions[0];
+      if (!option) return;
+      panel.querySelector('.fee-value').textContent = option.dataset.fee || '';
+      if (request) request.href = option.value;
+    }
+    feeSelect.addEventListener('change', updateFee);
+    updateFee();
+  }
+
   // 4. Announcement Bar Dismissal
   const announcementBar = document.querySelector('.announcement-bar');
   const announcementDismiss = document.querySelector('.announcement-dismiss');

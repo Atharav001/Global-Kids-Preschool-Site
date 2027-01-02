@@ -95,3 +95,7 @@ Removed the decorative bee and its pointer listeners at the owner’s request. A
 ## Homepage programme finder
 
 The age and care selector sits between the existing static welcome and school day sections. Playgroup appears first when available. Each choice shows one programme with a link to its details and a programme-specific WhatsApp message. Use the existing preview data and published WordPress programme records. No carousel, new assets, dependencies or child data collection are needed.
+
+## First screen and programme comparison
+
+The masthead and classroom scene share a small viewport so the next scroll reaches programme selection. Keep content legible when zoom or longer school copy requires more height. Use the existing Poppins font and shared type scale for the masthead and information sections. The programme list and fee enquiry reuse the finder records. Fees remain on request unless the school enables public pricing. No new assets, dependencies or data collection.

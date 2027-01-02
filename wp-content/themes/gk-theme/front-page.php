@@ -11,6 +11,22 @@ $phone       = gk_setting('phone_e164');
 $wa_link     = gk_whatsapp_link();
 $assets_uri  = get_template_directory_uri() . '/assets';
 
+$street = (string) gk_setting('address_line1');
+$area = (string) gk_setting('area');
+$address = implode(', ', array_filter([
+    $street, gk_setting('address_line2'),
+    $area && stripos($street, $area) === false ? $area : '',
+    implode(' – ', array_filter([gk_setting('city'), gk_setting('pincode')])),
+]));
+
+$programmes = get_posts([
+    'post_type' => 'gk_programme',
+    'post_status' => 'publish',
+    'numberposts' => -1,
+    'orderby' => 'menu_order title',
+    'order' => 'ASC',
+]);
+
 $scenes = [
     [
         'photo' => 'hero-classroom',
@@ -35,18 +51,26 @@ $scenes = [
     ],
 ];
 ?>
-<section class="container home-hero" aria-labelledby="welcome">
+<section class="home-hero" aria-labelledby="welcome">
     <div class="welcome-board">
       <div class="welcome-copy">
-        <p class="welcome-school"><?php echo esc_html($school_name); ?></p>
         <h1 id="welcome">Little hands.<br><span>Big ideas!</span></h1>
         <p class="welcome-note"><?php echo esc_html(gk_setting('announce_enabled') && gk_setting('announce_text') ? gk_setting('announce_text') : gk_setting('tagline')); ?></p>
-        <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-gold">Book a visit <span aria-hidden="true">→</span></a>
+        <div class="welcome-actions">
+          <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-gold">Book a visit <span aria-hidden="true">→</span></a>
+          <?php if ($programmes) : ?><a href="#choose-programme"><?php esc_html_e('Choose a programme ↓', 'gk-theme'); ?></a><?php endif; ?>
+        </div>
       </div>
-      <img class="welcome-photo" src="<?php echo esc_url($assets_uri); ?>/images/build-together.webp" alt="A teacher and two children building a colourful wooden castle" width="1024" height="768" fetchpriority="high">
+      <img class="welcome-photo" src="<?php echo esc_url($assets_uri); ?>/images/build-together.webp" alt="Two children building a block castle with a cartoon red panda teacher" width="1024" height="768" fetchpriority="high">
+      <?php if ($address) : ?>
+        <a class="welcome-address" href="<?php echo esc_url(gk_setting('maps_url') ?: home_url('/contact/')); ?>">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span><?php echo esc_html($address); ?></span>
+        </a>
+      <?php endif; ?>
     </div>
   </section>
-  <?php get_template_part('template-parts/programme-finder'); ?>
+  <?php get_template_part('template-parts/programme-finder', null, ['programmes' => $programmes]); ?>
   <section class="container school-day" aria-labelledby="school-day">
     <h2 id="school-day">A day at <?php echo esc_html($school_name); ?></h2>
     <div class="activity-row">

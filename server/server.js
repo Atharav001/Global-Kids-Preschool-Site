@@ -208,7 +208,6 @@ function renderHeader(activeSlug) {
         ${renderEmblem()}
         <span class="brand-text">
           <span class="brand-title">${esc(settings.school_name)}</span>
-          <span class="brand-subtitle">${esc(settings.area)} · ${esc(settings.city)}</span>
         </span>
       </a>
 
@@ -274,11 +273,11 @@ function renderFooter() {
             ${renderEmblem()}
             <h4 style="margin:0;">${esc(settings.school_name)}</h4>
           </div>
-          <p style="color: rgba(255,255,255,0.78); font-size:0.92rem; margin-bottom:1.25rem;">
+          <p style="color: rgba(255,255,255,0.78); font-size:var(--fs-sm); margin-bottom:1.25rem;">
             ${esc(settings.tagline)}. A child-centred preschool in ${esc(settings.area)}, ${esc(settings.city)}, committed to joyful learning, safety and family partnership.
           </p>
           <div class="footer-contact-item">${icons.mapPin}<span>${esc(campusAddress)}</span></div>
-          <div style="font-size:0.78rem; color:var(--sun); margin-top:0.4rem;">Affiliated to the Early Childhood Association (ECA India)</div>
+          <div style="font-size:var(--fs-sm); color:var(--sun); margin-top:0.4rem;">Affiliated to the Early Childhood Association (ECA India)</div>
         </div>
 
         <div class="footer-col">
@@ -572,6 +571,44 @@ function programmeFinder() {
   </section>`;
 }
 
+function programmeDirectory() {
+  if (!content.programmes.length) return '';
+  const rows = content.programmes.map(p => `
+    <li>
+      <h3>${esc(p.title)}</h3>
+      <span><small>Age group</small>${esc(p.age_band)}</span>
+      <span><small>Teacher–child ratio</small>${esc(p.ratio)}</span>
+      <span><small>Timings</small>${esc(p.timings)}</span>
+      <a href="${programmeHref(p.slug)}#group-${esc(p.slug)}" aria-label="Details for ${esc(p.title)}">Details →</a>
+    </li>`).join('');
+  const fees = content.programmes.map(p => {
+    const fee = settings.fee_mode === 'show' ? p.fee_text : '';
+    const message = `Hello! Please share the fee structure for ${p.title}, including registration, tuition and any additional charges.`;
+    return `<option data-fee="${esc(fee)}" value="${esc(wa(message))}">${esc(p.title)}</option>`;
+  }).join('');
+  return `<section class="programme-directory" aria-labelledby="pioneers">
+    <div class="container">
+      <h2 id="pioneers">We are pioneers in</h2>
+      <ul class="programme-list">${rows}</ul>
+      <a href="#fees" class="directory-link">View fee structure ↓</a>
+    </div>
+  </section>
+  <section class="fee-panel" id="fees" aria-labelledby="fee-title">
+    <div class="container">
+      <div><h2 id="fee-title">Fee structure</h2>
+        <p>Choose a programme to request a breakdown of tuition, registration and any additional charges.</p>
+      </div>
+      <div class="fee-enquiry">
+        <label for="fee-programme">Programme</label>
+        <select class="form-control" id="fee-programme">${fees}</select>
+        <p class="fee-value" aria-live="polite"></p>
+        <a class="btn btn-primary" href="${esc(wa('Please share the current programme fees.'))}">Request fees on WhatsApp</a>
+        <a href="/admissions/fees/">Fee information →</a>
+      </div>
+    </div>
+  </section>`;
+}
+
 function getHomeHtml() {
   const activities = classroomScenes.map(({ photo, title, alt, story }) => `
     <figure>
@@ -608,18 +645,22 @@ function getHomeHtml() {
     </div>`).join('');
 
   return `
-  <section class="container home-hero" aria-labelledby="welcome">
+  <section class="home-hero" aria-labelledby="welcome">
     <div class="welcome-board">
       <div class="welcome-copy">
-        <p class="welcome-school">${esc(settings.school_name)}</p>
         <h1 id="welcome">Little hands.<br><span>Big ideas!</span></h1>
         <p class="welcome-note">${esc(settings.announce_enabled && settings.announce_text ? settings.announce_text : settings.tagline)}</p>
-        <a href="/admissions/#visit" class="btn btn-gold">Book a visit <span aria-hidden="true">→</span></a>
+        <div class="welcome-actions">
+          <a href="/admissions/#visit" class="btn btn-gold">Book a visit ${icons.arrowRight}</a>
+          <a href="#choose-programme">Choose a programme ↓</a>
+        </div>
       </div>
-      <img class="welcome-photo" src="/assets/images/build-together.webp" alt="A teacher and two children building a colourful wooden castle" width="1024" height="768" fetchpriority="high">
+      <img class="welcome-photo" src="/assets/images/build-together.webp" alt="Two children building a block castle with a cartoon red panda teacher" width="1024" height="768" fetchpriority="high">
+      ${campusAddress ? `<a class="welcome-address" href="${esc(settings.maps_url || '/contact/')}">${icons.mapPin}<span>${esc(campusAddress)}</span></a>` : ''}
     </div>
   </section>
   ${programmeFinder()}
+  ${programmeDirectory()}
   <section class="container school-day" aria-labelledby="school-day">
     <h2 id="school-day">A day at ${esc(settings.school_name)}</h2>
     <div class="activity-row">${activities}</div>
@@ -645,11 +686,11 @@ function getHomeHtml() {
       ${sectionHeader('For families', 'School notices and events', '', true)}
       <div class="notice-columns-grid">
         <div class="notice-col-card">
-          <div class="notice-col-header"><h3>Circulars &amp; Announcements</h3><a href="/circulars/" style="font-size:0.8rem; font-weight:700;">View all →</a></div>
+          <div class="notice-col-header"><h3>Circulars &amp; Announcements</h3><a href="/circulars/" style="font-size:var(--fs-sm); font-weight:700;">View all →</a></div>
           ${notices}
         </div>
         <div class="notice-col-card">
-          <div class="notice-col-header"><h3>Upcoming Events</h3><a href="/school-calendar/" style="font-size:0.8rem; font-weight:700;">Full calendar →</a></div>
+          <div class="notice-col-header"><h3>Upcoming Events</h3><a href="/school-calendar/" style="font-size:var(--fs-sm); font-weight:700;">Full calendar →</a></div>
           ${events}
         </div>
       </div>
