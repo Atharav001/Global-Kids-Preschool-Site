@@ -23,7 +23,6 @@ foreach ($groups as $group) {
         ], 'strlen')),
         'hours' => get_post_meta($id, '_gk_timings', true),
         'ratio' => get_post_meta($id, '_gk_ratio', true),
-        'fees' => gk_setting('fee_mode') === 'show' ? get_post_meta($id, '_gk_fee_text', true) : '',
     ];
 }
 if ($rows) : ?>
@@ -45,7 +44,6 @@ if ($rows) : ?>
             </li>
         <?php endforeach; ?>
     </ul>
-    <a href="<?php echo esc_url(home_url('/#fees')); ?>" class="btn btn-primary">View fee structure →</a>
 </section>
 <section class="section tint-sky">
     <div class="container">

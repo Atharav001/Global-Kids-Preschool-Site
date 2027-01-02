@@ -148,7 +148,6 @@ const NAV = [
       ['Admission Process', '/admissions/process/'],
       ['Age Criteria & Eligibility', '/admissions/eligibility/'],
       ['Documents Checklist', '/admissions/documents/'],
-      ['Fee Structure', '/admissions/fees/'],
       ['Frequently Asked Questions', '/admissions/faqs/'],
     ],
   },
@@ -213,7 +212,6 @@ function renderHeader(activeSlug) {
 
       <div class="school-links">
         <span>${esc([settings.area, settings.city].filter(Boolean).join(', '))}</span>
-        <a href="/#fees">Fee structure</a>
         <a href="/admissions/#visit">Book a visit ${icons.arrowRight}</a>
       </div>
       <nav class="primary-nav" aria-label="Primary">
@@ -600,31 +598,17 @@ function programmeDirectory() {
   return `<section class="programme-directory container" aria-labelledby="pioneers">
     <h2 id="pioneers">We are pioneers in</h2>
     <ul class="programme-list">${rows}</ul>
-    <a href="/#fees" class="btn btn-primary">View fee structure →</a>
   </section>`;
 }
 
-function programmeFees() {
-  if (!content.programmes.length) return '';
-  const fees = content.programmes.map(p => {
-    const fee = settings.fee_mode === 'show' ? p.fee_text : '';
-    const message = `Hello! Please share the fee structure for ${p.title}, including registration, tuition and any additional charges.`;
-    return `<option${p.slug === 'playgroup' ? ' selected' : ''} data-fee="${esc(fee)}" value="${esc(wa(message))}">${esc(p.title)}</option>`;
-  }).join('');
-  return `<section class="fee-panel" id="fees" aria-labelledby="fee-title">
-    <div class="container">
-      <div><h2 id="fee-title">Fee structure</h2>
-        <p>Choose a programme to request a breakdown of tuition, registration and any additional charges.</p>
-      </div>
-      <div class="fee-enquiry">
-        <label for="fee-programme">Programme</label>
-        <select class="form-control" id="fee-programme">${fees}</select>
-        <p class="fee-value" aria-live="polite"></p>
-        <a class="btn btn-primary" href="${esc(wa('Please share the current programme fees.'))}">Request fees on WhatsApp</a>
-        <a href="/admissions/fees/">Fee information →</a>
-      </div>
-    </div>
-  </section>`;
+function programmeFees(p) {
+  const fee = settings.fee_mode === 'show' && p.fee_text;
+  const message = `Please share the fee breakdown for ${p.title}, including tuition, registration and any additional charges.`;
+  return `<details class="programme-fees">
+    <summary>Fee structure</summary>
+    <p>${fee ? esc(fee) : 'Fees are available on request.'}</p>
+    ${settings.whatsapp_e164 ? `<a href="${esc(wa(message))}">Request breakdown on WhatsApp →</a>` : '<a href="/contact/">Contact the school →</a>'}
+  </details>`;
 }
 
 function getHomeHtml() {
@@ -682,7 +666,6 @@ function getHomeHtml() {
     </div>` : ''}
   </section>
   ${programmeFinder()}
-  ${programmeFees()}
   <section class="container school-day" aria-labelledby="school-day">
     <h2 id="school-day">A day at ${esc(settings.school_name)}</h2>
     <div class="activity-row">${activities}</div>
@@ -918,12 +901,11 @@ function programmeComparison() {
       <td>${esc(p.age_band)}</td>
       <td>${esc(p.timings)}</td>
       <td>${esc(p.ratio)}</td>
-      <td>${settings.fee_mode === 'show' && p.fee_text ? esc(p.fee_text) : 'On request'}</td>
     </tr>`).join('');
 
   return `<div class="table-scroll">
         <table class="data-table" aria-label="Compare programmes">
-          <thead><tr><th>Programme</th><th>Age Band</th><th>Timings</th><th>Educator Ratio</th><th>Fees</th></tr></thead>
+          <thead><tr><th>Programme</th><th>Age Band</th><th>Timings</th><th>Educator Ratio</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>`;
@@ -938,7 +920,6 @@ function getProgrammesHtml() {
     <div class="container">
       ${sectionHeader('', 'Compare programmes')}
       ${programmeComparison()}
-      <p style="font-size:var(--fs-xs); color:var(--ink-soft); margin-top:1rem;"><a href="/#fees">Request a fee breakdown for your chosen programme →</a></p>
     </div>
   </section>
   ${ctaBand()}`;
@@ -992,6 +973,7 @@ function getProgrammeSingleHtml(key) {
             <li><strong>Educator ratio:</strong>&nbsp;${esc(p.ratio)}</li>
           </ul>
           <p style="font-size:var(--fs-xs); color:var(--ink-soft); margin-top:1rem;"><strong>Sample day:</strong> ${esc(p.schedule)}</p>
+          ${programmeFees(p)}
           <a href="/admissions/?programme=${encodeURIComponent(p.title)}#visit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Enquire for this Programme</a>
         </div>
       </div>
@@ -1058,7 +1040,6 @@ function getAdmissionsHtml(queryParams = {}) {
         <div class="quicklinks-grid" style="margin-top:2rem;">
           <a class="quicklink-card" href="/admissions/eligibility/"><span class="ql-icon">${icons.calendar}</span><span><h3>Age Criteria</h3><p>Check eligibility by age</p></span></a>
           <a class="quicklink-card" href="/admissions/documents/"><span class="ql-icon">${icons.file}</span><span><h3>Documents</h3><p>What to bring along</p></span></a>
-          <a class="quicklink-card" href="/admissions/fees/"><span class="ql-icon">${icons.award}</span><span><h3>Fees</h3><p>Transparent fee structure</p></span></a>
           <a class="quicklink-card" href="/admissions/faqs/"><span class="ql-icon">${icons.book}</span><span><h3>FAQs</h3><p>Common questions</p></span></a>
         </div>
       </div>
@@ -1130,27 +1111,14 @@ function getAdmissionsDocumentsHtml() {
   ${ctaBand()}`;
 }
 
+// Keep previously shared admissions links working.
 function getAdmissionsFeesHtml() {
-  const rows = content.programmes.map((p) => `<tr><td>${esc(p.title)}</td><td>${esc(p.age_band)}</td><td>Shared on request</td></tr>`).join('');
-  return `
-  ${pageBanner('Fee Structure', 'Transparent, term-wise fees with no hidden charges.', [['Home', '/'], ['Admissions', '/admissions/'], ['Fees', '/admissions/fees/']])}
-  <section class="section">
-    <div class="container">
-      <div class="prose">
-        <p>Our fee structure is transparent and shared in full during your campus visit. Fees are term-wise and include curriculum materials, activity kits, student insurance and daily fruit snacks. There are no mid-term surprise charges.</p>
-      </div>
-      <div class="table-scroll reveal-item" style="margin-top:1.5rem;">
-        <table class="data-table">
-          <thead><tr><th>Programme</th><th>Age Band</th><th>Fees</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-      <div style="margin-top:1.5rem;">
-        <a href="${wa('Hi! I would like to request the fee schedule for Global Kids Preschool.')}" class="btn btn-whatsapp">Request Fee Schedule on WhatsApp</a>
-      </div>
-    </div>
-  </section>
-  ${ctaBand()}`;
+  return `${pageBanner('Programme details', 'Select a programme to see its schedule and request a fee breakdown.', [['Home', '/'], ['Programmes', '/programmes/'], ['Details', '/admissions/fees/']])}
+  <section class="section container">
+    <ul class="value-list">${content.programmes.map(p =>
+      `<li><a href="${programmeHref(p.slug)}#group-${esc(p.slug)}">${esc(p.title)} →</a></li>`
+    ).join('')}</ul>
+  </section>`;
 }
 
 function getAdmissionsFaqsHtml() {

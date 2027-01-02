@@ -153,19 +153,13 @@
     }
   }
 
-  const feeSelect = document.getElementById('fee-programme');
-
   // Show one programme at a time, only on an explicit selection.
   document.querySelectorAll('.programme-finder').forEach((finder) => {
     const choices = finder.querySelector('.finder-choices');
     const buttons = choices.querySelectorAll('button');
     if (buttons.length < 2) return;
-    buttons.forEach((button, index) => {
+    buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        if (feeSelect && feeSelect.options[index]) {
-          feeSelect.selectedIndex = index;
-          feeSelect.dispatchEvent(new Event('change'));
-        }
         buttons.forEach((option) => {
           const selected = option === button;
           option.setAttribute('aria-pressed', String(selected));
@@ -175,19 +169,6 @@
     });
     choices.hidden = false;
   });
-
-  if (feeSelect) {
-    const panel = feeSelect.closest('.fee-enquiry');
-    const request = panel.querySelector('.btn');
-    function updateFee() {
-      const option = feeSelect.selectedOptions[0];
-      if (!option) return;
-      panel.querySelector('.fee-value').textContent = option.dataset.fee || '';
-      if (request) request.href = option.value;
-    }
-    feeSelect.addEventListener('change', updateFee);
-    updateFee();
-  }
 
   // 4. Announcement Bar Dismissal
   const announcementBar = document.querySelector('.announcement-bar');

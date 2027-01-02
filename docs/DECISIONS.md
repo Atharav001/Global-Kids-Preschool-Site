@@ -107,3 +107,7 @@ The two supplied viewport examples exposed excess space around the illustration.
 Parents can compare timings without leaving the finder. Move the full illustrated directory to Programmes and keep the existing full comparison below it. Programme choice also sets the fee request. The preview uses existing illustrations and the theme uses programme thumbnails. No new font files, packages or artwork.
 
 The static preview currently uses sample settings. Mark sample pages noindex as required by the staging policy. Keep private and confirmation routes out of the index independently. See PARENT_AUDIT.md for release blockers.
+
+## Programme-specific fee enquiries
+
+Remove the general fee selector, navigation links and fee column. Parents open a programme and expand Fee structure to request its breakdown. Existing fee page bookmarks lead to programme choices.

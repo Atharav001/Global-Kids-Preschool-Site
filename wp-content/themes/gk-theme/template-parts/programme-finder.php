@@ -20,7 +20,6 @@ foreach ($programmes as $programme) {
     }
     $options[$id] = [
         'title' => $title,
-        'fees' => gk_setting('fee_mode') === 'show' ? get_post_meta($id, '_gk_fee_text', true) : '',
         'age' => $age,
         'hours' => $hours,
         'ratio' => get_post_meta($id, '_gk_ratio', true),
@@ -64,26 +63,4 @@ foreach ($programmes as $programme) {
     <p class="finder-note">
         <a href="<?php echo esc_url(get_post_type_archive_link('gk_programme')); ?>"><?php esc_html_e('Compare all programmes →', 'gk-theme'); ?></a>
     </p>
-</section>
-
-<section class="fee-panel" id="fees" aria-labelledby="fee-title">
-    <div class="container">
-        <div>
-            <h2 id="fee-title"><?php esc_html_e('Fee structure', 'gk-theme'); ?></h2>
-            <p><?php esc_html_e('Choose a programme to request a breakdown of tuition, registration and any additional charges.', 'gk-theme'); ?></p>
-        </div>
-        <div class="fee-enquiry">
-            <label for="fee-programme"><?php esc_html_e('Programme', 'gk-theme'); ?></label>
-            <select id="fee-programme" class="form-control">
-                <?php foreach ($options as $id => $item) :
-                    $message = sprintf(__('Please share the fee structure for %s.', 'gk-theme'), $item['title']);
-                    $url = gk_setting('whatsapp_e164') ? gk_whatsapp_link($message) : home_url('/contact/');
-                    ?>
-                    <option <?php selected($initial, $id); ?> data-fee="<?php echo esc_attr($item['fees']); ?>" value="<?php echo esc_url($url); ?>"><?php echo esc_html($item['title']); ?></option>
-                <?php endforeach; ?>
-            </select>
-            <p class="fee-value" aria-live="polite"></p>
-            <a class="btn btn-primary" href="<?php echo esc_url(home_url('/contact/')); ?>"><?php esc_html_e('Request fee details', 'gk-theme'); ?></a>
-        </div>
-    </div>
 </section>

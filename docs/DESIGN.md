@@ -143,13 +143,13 @@ Primary navigation groups school information under About, Programmes, Admissions
 
 ### Home
 1. The masthead and full-width classroom scene fill one small viewport. Overlay the school introduction and visit action. Reserve the bottom strip for the enabled admissions notice and admissions link. Link the address to directions at the lower right. Allow extra height for zoom or long content.
-2. Start Choose your programme immediately below the scene. Include a collapsible comparison and a Compare all programmes link to the directory. Keep the fee selector in sync with the chosen age.
-3. The fee section offers a programme-specific enquiry. Show approved prices only in public fee mode. Classroom, reading and outdoor activities follow without a carousel.
+2. Start Choose your programme immediately below the scene. Include a collapsible comparison and a Compare all programmes link to the directory. Keep fees out of the finder and comparison.
+3. Classroom, reading and outdoor activities follow without a carousel.
 4. The school introduction links to the principal’s message. Notices, events and school figures depend on available content. The static preview also shows the school’s approach and parent feedback from the sample material.
 5. The visit invitation, privacy choices and footer finish the page.
 
 ### Programmes index / detail
-The index opens with We are pioneers in. Each coloured panel combines age and ratio on a white ribbon, an activity description, a detail link and an optional image. Follow with a fee link and the comparison table. On narrow screens, each row stacks into labelled values. Without JavaScript, tables scroll horizontally. Detail: hero (title, age chip, photo), at-a-glance row (age · timing · ratio · fee), "What your child will do" (3–5 cards), sample schedule, gallery, related FAQs, CTA band.
+The index opens with We are pioneers in. Each coloured panel combines age and ratio on a white ribbon, an activity description, a detail link and an optional image. Follow with the comparison table. Place the fee breakdown and enquiry inside a collapsed Fee structure disclosure on each programme detail page. On narrow screens, each row stacks into labelled values. Without JavaScript, tables scroll horizontally. Detail: hero (title, age chip, photo), at-a-glance row (age · timing · ratio), "What your child will do" (3–5 cards), sample schedule, gallery, related FAQs, CTA band.
 
 ### About
 Story (editorial two-column, blob photo), founder note, values (3 cards), team grid, CTA.

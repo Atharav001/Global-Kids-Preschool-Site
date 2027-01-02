@@ -26,6 +26,17 @@ get_template_part('template-parts/page-banner');
                     <?php the_content(); ?>
                 </div>
 
+                <?php $fee = gk_setting('fee_mode') === 'show' ? get_post_meta(get_the_ID(), '_gk_fee_text', true) : ''; ?>
+                <details class="programme-fees">
+                    <summary><?php esc_html_e('Fee structure', 'gk-theme'); ?></summary>
+                    <p><?php echo esc_html($fee ?: __('Fees are available on request.', 'gk-theme')); ?></p>
+                    <?php if (gk_setting('whatsapp_e164')) : ?>
+                        <a href="<?php echo esc_url(gk_whatsapp_link(sprintf(__('Please share the fee breakdown for %s.', 'gk-theme'), get_the_title()))); ?>"><?php esc_html_e('Request breakdown on WhatsApp →', 'gk-theme'); ?></a>
+                    <?php else : ?>
+                        <a href="<?php echo esc_url(home_url('/contact/')); ?>"><?php esc_html_e('Contact the school →', 'gk-theme'); ?></a>
+                    <?php endif; ?>
+                </details>
+
                 <div class="cta-band" style="margin-top: 3rem;">
                     <h2><?php printf(esc_html__('Schedule a Campus Visit for %s', 'gk-theme'), esc_html(get_the_title())); ?></h2>
                     <p><?php esc_html_e('Meet the educators, observe learning spaces, and review the developmental prospectus.', 'gk-theme'); ?></p>

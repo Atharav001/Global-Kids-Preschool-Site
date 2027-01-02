@@ -16,7 +16,6 @@ $school_name = gk_setting('school_name', 'Global Kids Preschool');
 
         <div class="school-links">
             <span><?php echo esc_html(implode(', ', array_filter([gk_setting('area'), gk_setting('city')]))); ?></span>
-            <?php if (wp_count_posts('gk_programme')->publish) : ?><a href="<?php echo esc_url(home_url('/#fees')); ?>">Fee structure</a><?php endif; ?>
             <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>">Book a visit →</a>
         </div>
         <nav class="nav-menu-desktop" role="navigation" aria-label="<?php esc_attr_e('Primary Navigation', 'gk-theme'); ?>">
