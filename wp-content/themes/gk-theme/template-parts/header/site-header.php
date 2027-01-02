@@ -10,10 +10,15 @@ $school_name = gk_setting('school_name', 'Global Kids Preschool');
         <a href="<?php echo esc_url(home_url('/')); ?>" class="brand-logo" aria-label="<?php echo esc_attr($school_name); ?>">
             <?php get_template_part('template-parts/icons/school-emblem'); ?>
             <div class="brand-text">
-                <span class="brand-title"><?php echo esc_html($school_name); ?></span>
+                <span class="brand-title"><?php echo preg_replace('/ Preschool$/i', ' <span>Preschool</span>', esc_html($school_name)); ?></span>
             </div>
         </a>
 
+        <div class="school-links">
+            <span><?php echo esc_html(implode(', ', array_filter([gk_setting('area'), gk_setting('city')]))); ?></span>
+            <?php if (wp_count_posts('gk_programme')->publish) : ?><a href="<?php echo esc_url(home_url('/#fees')); ?>">Fee structure</a><?php endif; ?>
+            <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>">Book a visit →</a>
+        </div>
         <nav class="nav-menu-desktop" role="navigation" aria-label="<?php esc_attr_e('Primary Navigation', 'gk-theme'); ?>">
             <a href="<?php echo esc_url(home_url('/')); ?>" class="nav-link" <?php if (is_front_page()) echo 'aria-current="page"'; ?>><?php esc_html_e('Home', 'gk-theme'); ?></a>
             <a href="<?php echo esc_url(home_url('/about/')); ?>" class="nav-link"><?php esc_html_e('About', 'gk-theme'); ?></a>

@@ -99,3 +99,11 @@ The age and care selector sits between the existing static welcome and school da
 ## First screen and programme comparison
 
 The masthead and classroom scene share a small viewport so the next scroll reaches programme selection. Keep content legible when zoom or longer school copy requires more height. Use the existing Poppins font and shared type scale for the masthead and information sections. The programme list and fee enquiry reuse the finder records. Fees remain on request unless the school enables public pricing. No new assets, dependencies or data collection.
+
+## Parent navigation and programme comparison
+
+The two supplied viewport examples exposed excess space around the illustration. Share the first screen between the masthead, introduction, campus directions and an optional admissions strip. At 64em show the full menu under school links. The serif wordmark uses system fonts. Preserve the music control and mobile drawer.
+
+Parents can compare timings without leaving the finder. Move the full illustrated directory to Programmes and keep the existing full comparison below it. Programme choice also sets the fee request. The preview uses existing illustrations and the theme uses programme thumbnails. No new font files, packages or artwork.
+
+The static preview currently uses sample settings. Mark sample pages noindex as required by the staging policy. Keep private and confirmation routes out of the index independently. See PARENT_AUDIT.md for release blockers.

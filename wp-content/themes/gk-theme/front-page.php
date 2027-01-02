@@ -54,8 +54,8 @@ $scenes = [
 <section class="home-hero" aria-labelledby="welcome">
     <div class="welcome-board">
       <div class="welcome-copy">
-        <h1 id="welcome">Little hands.<br><span>Big ideas!</span></h1>
-        <p class="welcome-note"><?php echo esc_html(gk_setting('announce_enabled') && gk_setting('announce_text') ? gk_setting('announce_text') : gk_setting('tagline')); ?></p>
+        <h1 id="welcome">Preschool &amp;<br><span>Daycare</span></h1>
+        <p class="welcome-note">At <?php echo esc_html($school_name . ($area ? ' in ' . $area : '')); ?>, children learn through stories, building with blocks and outdoor play.</p>
         <div class="welcome-actions">
           <a href="<?php echo esc_url(home_url('/admissions/#visit')); ?>" class="btn btn-gold">Book a visit <span aria-hidden="true">→</span></a>
           <?php if ($programmes) : ?><a href="#choose-programme"><?php esc_html_e('Choose a programme ↓', 'gk-theme'); ?></a><?php endif; ?>
@@ -69,6 +69,12 @@ $scenes = [
         </a>
       <?php endif; ?>
     </div>
+    <?php if (gk_setting('announce_enabled') && gk_setting('announce_text')) : ?>
+        <div class="admissions-strip">
+            <strong><?php echo esc_html(gk_setting('announce_text')); ?></strong>
+            <a href="<?php echo esc_url(home_url('/admissions/')); ?>">Admission details →</a>
+        </div>
+    <?php endif; ?>
   </section>
   <?php get_template_part('template-parts/programme-finder', null, ['programmes' => $programmes]); ?>
   <section class="container school-day" aria-labelledby="school-day">

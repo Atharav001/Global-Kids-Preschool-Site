@@ -99,7 +99,7 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 | Component | Spec |
 |---|---|
 | **Button** | Pill, min-height 48px, padding 0 1.5rem, Fredoka 600. *Primary:* `--sun` bg, `--on-sun` text, hover `--sun-hover` + lift 2px. *Secondary:* 2px `--ink` outline, transparent, hover fills `--ink` w/ white text. *Text:* underline offset 4px, `--blue`. Press: scale .98. |
-| **Header** | Blue masthead with white uppercase navigation, a yellow active link and a music toggle. |
+| **Header** | White crest panel, navy utility row and white navigation with a gold active underline. |
 | **Mobile menu** | Below 72em a single menu button opens the navigation drawer with a visit link. Escape closes it and returns focus. |
 | **Contact actions** | Visit action in the hero. Call, WhatsApp and visit links near the footer. No fixed contact controls. |
 | **Announcement bar** | Admissions only, dismissible and controlled in Settings. |
@@ -142,14 +142,14 @@ Fixed slugs (do not rename): `/` · `/about/` · `/programmes/` (+ `/programmes/
 Primary navigation groups school information under About, Programmes, Admissions, Facilities and Parents, with direct Home and Contact links. Programme choices, safety details and admissions steps have dedicated pages.
 
 ### Home
-1. The masthead and full-width classroom scene fill one small viewport. Overlay the welcome, announcement and visit action. Link the address to directions at the lower right. Allow extra height for zoom or long content.
-2. Start Choose your programme immediately below the scene. Follow it with We are pioneers in, a list of published programmes with age range, ratio, hours and details.
+1. The masthead and full-width classroom scene fill one small viewport. Overlay the school introduction and visit action. Reserve the bottom strip for the enabled admissions notice and admissions link. Link the address to directions at the lower right. Allow extra height for zoom or long content.
+2. Start Choose your programme immediately below the scene. Include a collapsible comparison and a Compare all programmes link to the directory. Keep the fee selector in sync with the chosen age.
 3. The fee section offers a programme-specific enquiry. Show approved prices only in public fee mode. Classroom, reading and outdoor activities follow without a carousel.
 4. The school introduction links to the principal’s message. Notices, events and school figures depend on available content. The static preview also shows the school’s approach and parent feedback from the sample material.
 5. The visit invitation, privacy choices and footer finish the page.
 
 ### Programmes index / detail
-The preview index has an introduction, group cards and a comparison table. On narrow screens, each row stacks into labelled values. Without JavaScript, tables scroll horizontally. Detail: hero (title, age chip, photo), at-a-glance row (age · timing · ratio · fee), "What your child will do" (3–5 cards), sample schedule, gallery, related FAQs, CTA band.
+The index opens with We are pioneers in. Each coloured panel combines age and ratio on a white ribbon, an activity description, a detail link and an optional image. Follow with a fee link and the comparison table. On narrow screens, each row stacks into labelled values. Without JavaScript, tables scroll horizontally. Detail: hero (title, age chip, photo), at-a-glance row (age · timing · ratio · fee), "What your child will do" (3–5 cards), sample schedule, gallery, related FAQs, CTA band.
 
 ### About
 Story (editorial two-column, blob photo), founder note, values (3 cards), team grid, CTA.
@@ -201,7 +201,7 @@ Voice: warm, plain, specific, reassuring — like a trusted teacher talking to a
 
 ## 11. Homepage and navigation
 
-The header uses school blue (#0061A6), white and sunshine yellow (#FFDA38). At 72em the desktop menu replaces the mobile drawer. Keep the crest and school name together. Poppins is the primary reading and navigation family. Use semibold Poppins for the school name and homepage section headings. Reserve Fredoka for the welcome headline on Home. Homepage text steps are at least 15% apart, starting at 12, 14, 16.5, 20 and 24 CSS pixels.
+The header uses navy, white and gold. At 64em the desktop menu replaces the mobile drawer. Keep the crest and school name together. Poppins is the primary reading and navigation family. Use the local Georgia serif stack for the school name with a spaced uppercase Preschool line. Use semibold Poppins for homepage section headings. Reserve Fredoka for the welcome headline on Home. Homepage text steps are at least 15% apart, starting at 12, 14, 16.5, 20 and 24 CSS pixels.
 
 Set the green classroom board (#164A41) against warm paper (#FBF8EF). Place the teacher and children beside the invitation on wide displays and beneath it on phones. Keep the programme finder next in document order.
 

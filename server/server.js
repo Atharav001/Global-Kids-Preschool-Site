@@ -207,10 +207,15 @@ function renderHeader(activeSlug) {
       <a href="/" class="brand-logo" aria-label="${esc(settings.school_name)} — home">
         ${renderEmblem()}
         <span class="brand-text">
-          <span class="brand-title">${esc(settings.school_name)}</span>
+          <span class="brand-title">${esc(settings.school_name).replace(/ Preschool$/i, ' <span>Preschool</span>')}</span>
         </span>
       </a>
 
+      <div class="school-links">
+        <span>${esc([settings.area, settings.city].filter(Boolean).join(', '))}</span>
+        <a href="/#fees">Fee structure</a>
+        <a href="/admissions/#visit">Book a visit ${icons.arrowRight}</a>
+      </div>
       <nav class="primary-nav" aria-label="Primary">
         <div class="nav-menu-desktop">${items}</div>
       </nav>
@@ -456,6 +461,7 @@ function renderPage({ title, active, contentHtml, description = '', breadcrumbTr
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${pageTitle}</title>
+  ${settings._gk_sample || ['parent-corner','thank-you','404'].includes(active) ? '<meta name="robots" content="noindex">' : ''}
   <meta name="description" content="${esc(metaDesc)}">
   <link rel="preload" href="/assets/src/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/src/css/main.css">
@@ -531,24 +537,25 @@ const classroomScenes = [
   },
 ];
 
-function programmeFinder() {
-  const groups = content.programmes;
-  if (!groups.length) return '';
-  const initial = groups.find(p => p.slug === 'playgroup') || groups[0];
-  const activities = {
+const programmeActivities = {
     toddler: ['outdoor-play', 'Children explore textures, move to songs and practise playing alongside one another.'],
     playgroup: ['hero-classroom', 'Children sort shapes, tell stories and take turns with finger paints and clay.'],
     nursery: ['library-story', 'Children listen for letter sounds, spot patterns and act out stories together.'],
     kindergarten: ['hero-classroom', 'Children put sentences together, measure objects and share discoveries from nature walks.'],
     daycare: ['library-story', 'Children have time for rest, snacks, stories and help with homework.'],
   };
+
+function programmeFinder() {
+  const groups = content.programmes;
+  if (!groups.length) return '';
+  const initial = groups.find(p => p.slug === 'playgroup') || groups[0];
   const choices = groups.map(p => {
     const label = p.slug === 'daycare' ? 'Daycare & after school' :
       p.age_band.replace(/\.0\b/g, '').replace(/\s*–\s*/g, '–').toLowerCase();
     return `<button type="button" aria-pressed="${p === initial}" aria-controls="finder-${esc(p.slug)}">${esc(label)}</button>`;
   }).join('');
   const panels = groups.map(p => {
-    const [image, description] = activities[p.slug] || ['hero-classroom', p.summary];
+    const [image, description] = programmeActivities[p.slug] || ['hero-classroom', p.summary];
     return `<div id="finder-${esc(p.slug)}" class="finder-result"${p === initial ? '' : ' hidden'}>
       <img src="/assets/images/${image}-small.webp" width="640" height="360" loading="lazy" alt="">
       <div>
@@ -567,33 +574,44 @@ function programmeFinder() {
     <p>Choose your child’s age when they start, or select daycare.</p>
     <div class="finder-choices" role="group" aria-label="Age at joining or care option" hidden>${choices}</div>
     <div aria-live="polite" aria-atomic="true">${panels}</div>
-    <p class="finder-note">The school can confirm eligibility for your start date. <a href="/programmes/">Compare all programmes →</a></p>
+    <details class="finder-compare">
+      <summary>Compare ages, timings and ratios</summary>
+      ${programmeComparison()}
+    </details>
+    <p class="finder-note"><a href="/programmes/">Compare all programmes →</a></p>
   </section>`;
 }
 
 function programmeDirectory() {
   if (!content.programmes.length) return '';
-  const rows = content.programmes.map(p => `
-    <li>
+  const rows = content.programmes.map(p => {
+    const [image, description] = programmeActivities[p.slug] || ['hero-classroom', p.summary];
+    return `<li>
       <h3>${esc(p.title)}</h3>
-      <span><small>Age group</small>${esc(p.age_band)}</span>
-      <span><small>Teacher–child ratio</small>${esc(p.ratio)}</span>
-      <span><small>Timings</small>${esc(p.timings)}</span>
-      <a href="${programmeHref(p.slug)}#group-${esc(p.slug)}" aria-label="Details for ${esc(p.title)}">Details →</a>
-    </li>`).join('');
+      <div class="programme-facts">
+        <span>${icons.calendar} ${esc(p.age_band)}</span>
+        <span>${icons.users} Ratio ${esc(p.ratio)}</span>
+      </div>
+      <p>${esc(description)}</p>
+      <a href="${programmeHref(p.slug)}#group-${esc(p.slug)}" aria-label="Details for ${esc(p.title)}">View details →</a>
+      <img src="/assets/images/${image}-small.webp" alt="" loading="lazy" width="640" height="360">
+    </li>`;
+  }).join('');
+  return `<section class="programme-directory container" aria-labelledby="pioneers">
+    <h2 id="pioneers">We are pioneers in</h2>
+    <ul class="programme-list">${rows}</ul>
+    <a href="/#fees" class="btn btn-primary">View fee structure →</a>
+  </section>`;
+}
+
+function programmeFees() {
+  if (!content.programmes.length) return '';
   const fees = content.programmes.map(p => {
     const fee = settings.fee_mode === 'show' ? p.fee_text : '';
     const message = `Hello! Please share the fee structure for ${p.title}, including registration, tuition and any additional charges.`;
-    return `<option data-fee="${esc(fee)}" value="${esc(wa(message))}">${esc(p.title)}</option>`;
+    return `<option${p.slug === 'playgroup' ? ' selected' : ''} data-fee="${esc(fee)}" value="${esc(wa(message))}">${esc(p.title)}</option>`;
   }).join('');
-  return `<section class="programme-directory" aria-labelledby="pioneers">
-    <div class="container">
-      <h2 id="pioneers">We are pioneers in</h2>
-      <ul class="programme-list">${rows}</ul>
-      <a href="#fees" class="directory-link">View fee structure ↓</a>
-    </div>
-  </section>
-  <section class="fee-panel" id="fees" aria-labelledby="fee-title">
+  return `<section class="fee-panel" id="fees" aria-labelledby="fee-title">
     <div class="container">
       <div><h2 id="fee-title">Fee structure</h2>
         <p>Choose a programme to request a breakdown of tuition, registration and any additional charges.</p>
@@ -648,8 +666,8 @@ function getHomeHtml() {
   <section class="home-hero" aria-labelledby="welcome">
     <div class="welcome-board">
       <div class="welcome-copy">
-        <h1 id="welcome">Little hands.<br><span>Big ideas!</span></h1>
-        <p class="welcome-note">${esc(settings.announce_enabled && settings.announce_text ? settings.announce_text : settings.tagline)}</p>
+        <h1 id="welcome">Preschool &amp;<br><span>Daycare</span></h1>
+        <p class="welcome-note">At ${esc(settings.school_name)}${settings.area ? ' in ' + esc(settings.area) : ''}, children learn through stories, building with blocks and outdoor play.</p>
         <div class="welcome-actions">
           <a href="/admissions/#visit" class="btn btn-gold">Book a visit ${icons.arrowRight}</a>
           <a href="#choose-programme">Choose a programme ↓</a>
@@ -658,9 +676,13 @@ function getHomeHtml() {
       <img class="welcome-photo" src="/assets/images/build-together.webp" alt="Two children building a block castle with a cartoon red panda teacher" width="1024" height="768" fetchpriority="high">
       ${campusAddress ? `<a class="welcome-address" href="${esc(settings.maps_url || '/contact/')}">${icons.mapPin}<span>${esc(campusAddress)}</span></a>` : ''}
     </div>
+    ${settings.announce_enabled && settings.announce_text ? `<div class="admissions-strip">
+      <strong>${icons.calendar} ${esc(settings.announce_text)}</strong>
+      <a href="/admissions/">Admission details ${icons.arrowRight}</a>
+    </div>` : ''}
   </section>
   ${programmeFinder()}
-  ${programmeDirectory()}
+  ${programmeFees()}
   <section class="container school-day" aria-labelledby="school-day">
     <h2 id="school-day">A day at ${esc(settings.school_name)}</h2>
     <div class="activity-row">${activities}</div>
@@ -890,41 +912,33 @@ function getAwardsHtml() {
  * Programmes
  * ------------------------------------------------------------------ */
 
-function getProgrammesHtml() {
-  const stages = content.programmes.map((p) => `<a class="stage-card reveal-item" href="${programmeHref(p.slug)}">
-      <span class="stage-age">${esc(p.age_band)}</span>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
-      <span class="stage-foot"><span>Ratio ${esc(p.ratio)}</span><span>${esc(p.timings)}</span></span>
-    </a>`).join('');
-
+function programmeComparison() {
   const rows = content.programmes.map((p) => `<tr>
       <td>${esc(p.title)}</td>
       <td>${esc(p.age_band)}</td>
       <td>${esc(p.timings)}</td>
       <td>${esc(p.ratio)}</td>
-      <td>On request</td>
+      <td>${settings.fee_mode === 'show' && p.fee_text ? esc(p.fee_text) : 'On request'}</td>
     </tr>`).join('');
 
+  return `<div class="table-scroll">
+        <table class="data-table" aria-label="Compare programmes">
+          <thead><tr><th>Programme</th><th>Age Band</th><th>Timings</th><th>Educator Ratio</th><th>Fees</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+}
+
+function getProgrammesHtml() {
   return `
   ${pageBanner('Programmes', 'Explore each group’s daily activities, timings and age range.', [['Home', '/'], ['Programmes', '/programmes/']])}
-  <section class="section">
-    <div class="container">
-      ${sectionHeader('', 'Find your child’s group', '', true)}
-      <div class="stage-grid">${stages}</div>
-    </div>
-  </section>
+  ${programmeDirectory()}
 
   <section class="section tint-sky">
     <div class="container">
       ${sectionHeader('', 'Compare programmes')}
-      <div class="table-scroll reveal-item">
-        <table class="data-table">
-          <thead><tr><th>Programme</th><th>Age Band</th><th>Timings</th><th>Educator Ratio</th><th>Fees</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-      <p style="font-size:var(--fs-xs); color:var(--ink-soft); margin-top:1rem;">Detailed, itemised fee prospectus is shared during your campus visit. Fees are term-wise and include curriculum materials, activity kits and insurance.</p>
+      ${programmeComparison()}
+      <p style="font-size:var(--fs-xs); color:var(--ink-soft); margin-top:1rem;"><a href="/#fees">Request a fee breakdown for your chosen programme →</a></p>
     </div>
   </section>
   ${ctaBand()}`;

@@ -65,7 +65,7 @@
     if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMenu);
     menuOverlay.addEventListener('click', closeMenu);
 
-    const desktop = window.matchMedia('(min-width: 72em)');
+    const desktop = window.matchMedia('(min-width: 64em)');
     desktop.addEventListener('change', () => {
       if (desktop.matches && menuDrawer.classList.contains('open')) closeMenu();
     });
@@ -153,13 +153,19 @@
     }
   }
 
+  const feeSelect = document.getElementById('fee-programme');
+
   // Show one programme at a time, only on an explicit selection.
   document.querySelectorAll('.programme-finder').forEach((finder) => {
     const choices = finder.querySelector('.finder-choices');
     const buttons = choices.querySelectorAll('button');
     if (buttons.length < 2) return;
-    buttons.forEach((button) => {
+    buttons.forEach((button, index) => {
       button.addEventListener('click', () => {
+        if (feeSelect && feeSelect.options[index]) {
+          feeSelect.selectedIndex = index;
+          feeSelect.dispatchEvent(new Event('change'));
+        }
         buttons.forEach((option) => {
           const selected = option === button;
           option.setAttribute('aria-pressed', String(selected));
@@ -170,7 +176,6 @@
     choices.hidden = false;
   });
 
-  const feeSelect = document.getElementById('fee-programme');
   if (feeSelect) {
     const panel = feeSelect.closest('.fee-enquiry');
     const request = panel.querySelector('.btn');

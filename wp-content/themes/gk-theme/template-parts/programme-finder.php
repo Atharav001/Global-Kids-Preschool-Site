@@ -20,6 +20,7 @@ foreach ($programmes as $programme) {
     }
     $options[$id] = [
         'title' => $title,
+        'fees' => gk_setting('fee_mode') === 'show' ? get_post_meta($id, '_gk_fee_text', true) : '',
         'age' => $age,
         'hours' => $hours,
         'ratio' => get_post_meta($id, '_gk_ratio', true),
@@ -56,30 +57,15 @@ foreach ($programmes as $programme) {
             </div>
         <?php endforeach; ?>
     </div>
-    <p class="finder-note"><?php esc_html_e('The school can confirm eligibility for your start date.', 'gk-theme'); ?>
+    <details class="finder-compare">
+        <summary><?php esc_html_e('Compare ages, timings and ratios', 'gk-theme'); ?></summary>
+        <?php get_template_part('template-parts/programme-comparison', null, ['rows' => $options]); ?>
+    </details>
+    <p class="finder-note">
         <a href="<?php echo esc_url(get_post_type_archive_link('gk_programme')); ?>"><?php esc_html_e('Compare all programmes →', 'gk-theme'); ?></a>
     </p>
 </section>
 
-<section class="programme-directory" aria-labelledby="pioneers">
-    <div class="container">
-        <h2 id="pioneers"><?php esc_html_e('We are pioneers in', 'gk-theme'); ?></h2>
-        <ul class="programme-list">
-            <?php foreach ($options as $id => $item) : ?>
-                <li>
-                    <h3><?php echo esc_html($item['title']); ?></h3>
-                    <?php foreach (['age' => __('Age group', 'gk-theme'), 'ratio' => __('Teacher–child ratio', 'gk-theme'), 'hours' => __('Timings', 'gk-theme')] as $key => $label) : ?>
-                        <?php if ($item[$key]) : ?>
-                            <span><small><?php echo esc_html($label); ?></small><?php echo esc_html($item[$key]); ?></span>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                    <a href="<?php echo esc_url(get_permalink($id)); ?>" aria-label="<?php echo esc_attr(sprintf(__('Details for %s', 'gk-theme'), $item['title'])); ?>"><?php esc_html_e('Details →', 'gk-theme'); ?></a>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-        <a class="directory-link" href="#fees"><?php esc_html_e('View fee structure ↓', 'gk-theme'); ?></a>
-    </div>
-</section>
 <section class="fee-panel" id="fees" aria-labelledby="fee-title">
     <div class="container">
         <div>
@@ -90,11 +76,10 @@ foreach ($programmes as $programme) {
             <label for="fee-programme"><?php esc_html_e('Programme', 'gk-theme'); ?></label>
             <select id="fee-programme" class="form-control">
                 <?php foreach ($options as $id => $item) :
-                    $fee = gk_setting('fee_mode') === 'show' ? get_post_meta($id, '_gk_fee_text', true) : '';
                     $message = sprintf(__('Please share the fee structure for %s.', 'gk-theme'), $item['title']);
                     $url = gk_setting('whatsapp_e164') ? gk_whatsapp_link($message) : home_url('/contact/');
                     ?>
-                    <option data-fee="<?php echo esc_attr($fee); ?>" value="<?php echo esc_url($url); ?>"><?php echo esc_html($item['title']); ?></option>
+                    <option <?php selected($initial, $id); ?> data-fee="<?php echo esc_attr($item['fees']); ?>" value="<?php echo esc_url($url); ?>"><?php echo esc_html($item['title']); ?></option>
                 <?php endforeach; ?>
             </select>
             <p class="fee-value" aria-live="polite"></p>
