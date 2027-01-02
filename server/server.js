@@ -532,6 +532,46 @@ const classroomScenes = [
   },
 ];
 
+function programmeFinder() {
+  const groups = content.programmes;
+  if (!groups.length) return '';
+  const initial = groups.find(p => p.slug === 'playgroup') || groups[0];
+  const activities = {
+    toddler: ['outdoor-play', 'Children explore textures, move to songs and practise playing alongside one another.'],
+    playgroup: ['hero-classroom', 'Children sort shapes, tell stories and take turns with finger paints and clay.'],
+    nursery: ['library-story', 'Children listen for letter sounds, spot patterns and act out stories together.'],
+    kindergarten: ['hero-classroom', 'Children put sentences together, measure objects and share discoveries from nature walks.'],
+    daycare: ['library-story', 'Children have time for rest, snacks, stories and help with homework.'],
+  };
+  const choices = groups.map(p => {
+    const label = p.slug === 'daycare' ? 'Daycare & after school' :
+      p.age_band.replace(/\.0\b/g, '').replace(/\s*–\s*/g, '–').toLowerCase();
+    return `<button type="button" aria-pressed="${p === initial}" aria-controls="finder-${esc(p.slug)}">${esc(label)}</button>`;
+  }).join('');
+  const panels = groups.map(p => {
+    const [image, description] = activities[p.slug] || ['hero-classroom', p.summary];
+    return `<div id="finder-${esc(p.slug)}" class="finder-result"${p === initial ? '' : ' hidden'}>
+      <img src="/assets/images/${image}-small.webp" width="640" height="360" loading="lazy" alt="">
+      <div>
+        <h3>${esc(p.title)}</h3>
+        <p class="finder-hours">${esc(p.age_band)} · ${esc(p.timings)}</p>
+        <p>${esc(description)}</p>
+        <div class="finder-actions">
+          <a class="btn btn-primary" href="${programmeHref(p.slug)}#group-${esc(p.slug)}">Explore programme ${icons.arrowRight}</a>
+          <a href="${esc(wa('Hello! Could I arrange a visit for ' + p.title + '?'))}">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<section class="container programme-finder" aria-labelledby="choose-programme">
+    <h2 id="choose-programme">Choose your programme</h2>
+    <p>Choose your child’s age when they start, or select daycare.</p>
+    <div class="finder-choices" role="group" aria-label="Age at joining or care option" hidden>${choices}</div>
+    <div aria-live="polite" aria-atomic="true">${panels}</div>
+    <p class="finder-note">The school can confirm eligibility for your start date. <a href="/programmes/">Compare all programmes →</a></p>
+  </section>`;
+}
+
 function getHomeHtml() {
   const activities = classroomScenes.map(({ photo, title, alt, story }) => `
     <figure>
@@ -579,6 +619,7 @@ function getHomeHtml() {
       <img class="welcome-photo" src="/assets/images/build-together.webp" alt="A teacher and two children building a colourful wooden castle" width="1024" height="768" fetchpriority="high">
     </div>
   </section>
+  ${programmeFinder()}
   <section class="container school-day" aria-labelledby="school-day">
     <h2 id="school-day">A day at ${esc(settings.school_name)}</h2>
     <div class="activity-row">${activities}</div>
@@ -877,7 +918,7 @@ function getProgrammeSingleHtml(key) {
   const primary = programmes[0];
 
   const blocks = programmes.map((p) => `
-    <div style="margin-bottom:2.5rem;" class="reveal-item">
+    <div id="group-${esc(p.slug)}" style="margin-bottom:2.5rem;" class="reveal-item">
       <span class="eyebrow">${esc(p.age_band)} · Ratio ${esc(p.ratio)}</span>
       <h2 style="margin-bottom:0.75rem;">${esc(p.title)}</h2>
       <p style="margin-bottom:1rem;">${esc(p.summary)}</p>

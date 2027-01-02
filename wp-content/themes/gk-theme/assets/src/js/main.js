@@ -153,6 +153,23 @@
     }
   }
 
+  // Show one programme at a time, only on an explicit selection.
+  document.querySelectorAll('.programme-finder').forEach((finder) => {
+    const choices = finder.querySelector('.finder-choices');
+    const buttons = choices.querySelectorAll('button');
+    if (buttons.length < 2) return;
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((option) => {
+          const selected = option === button;
+          option.setAttribute('aria-pressed', String(selected));
+          document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+        });
+      });
+    });
+    choices.hidden = false;
+  });
+
   // 4. Announcement Bar Dismissal
   const announcementBar = document.querySelector('.announcement-bar');
   const announcementDismiss = document.querySelector('.announcement-dismiss');

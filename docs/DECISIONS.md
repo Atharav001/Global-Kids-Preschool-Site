@@ -91,3 +91,7 @@ The original 40-second Sound instrumental uses a mono MP3 at 56 kbps. It loops q
 ## Cursor behaviour
 
 Removed the decorative bee and its pointer listeners at the owner’s request. All pages use the browser’s standard cursor behaviour.
+
+## Homepage programme finder
+
+The age and care selector sits between the existing static welcome and school day sections. Playgroup appears first when available. Each choice shows one programme with a link to its details and a programme-specific WhatsApp message. Use the existing preview data and published WordPress programme records. No carousel, new assets, dependencies or child data collection are needed.

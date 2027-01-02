@@ -46,6 +46,7 @@ $scenes = [
       <img class="welcome-photo" src="<?php echo esc_url($assets_uri); ?>/images/build-together.webp" alt="A teacher and two children building a colourful wooden castle" width="1024" height="768" fetchpriority="high">
     </div>
   </section>
+  <?php get_template_part('template-parts/programme-finder'); ?>
   <section class="container school-day" aria-labelledby="school-day">
     <h2 id="school-day">A day at <?php echo esc_html($school_name); ?></h2>
     <div class="activity-row">
