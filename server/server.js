@@ -1330,7 +1330,7 @@ function getDownloadsHtml() {
     ['Parent Handbook', 'Policies, routines and school guidelines'],
     ['Snack & Nutrition Menu', 'Monthly fruit and snack planner'],
     ['School Calendar 2026–27', 'Terms, holidays and key events'],
-  ].map(([title, meta]) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.25rem; border:1px solid var(--line); background:var(--surface);">
+  ].map(([title, meta]) => `<div class="download-row" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.25rem; border:1px solid var(--line); background:var(--surface);">
       <div style="display:flex; gap:0.85rem; align-items:center;"><span class="ql-icon" style="width:42px;height:42px;background:var(--tint-sky);color:var(--navy);display:flex;align-items:center;justify-content:center;">${icons.file}</span><div><strong>${title}</strong><br><small style="color:var(--ink-soft);">${meta}</small></div></div>
       <a href="${wa('Hello! I would like to receive the ' + title + '.')}" class="btn btn-secondary btn-sm">Request</a>
     </div>`).join('');

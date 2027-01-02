@@ -111,3 +111,7 @@ The static preview currently uses sample settings. Mark sample pages noindex as 
 ## Programme-specific fee enquiries
 
 Remove the general fee selector, navigation links and fee column. Parents open a programme and expand Fee structure to request its breakdown. Existing fee page bookmarks lead to programme choices.
+
+## Scroll motion
+
+Use one IntersectionObserver for below-fold content. Play a short entrance only after a group enters the screen, with all content visible by default. Group panel contents and keep the first screen steady. Only numeric statistics count up, with the exact value still exposed to assistive technology. Skip effects for reduced motion and when the observer is unavailable. No new dependencies or scroll listeners.

@@ -129,6 +129,8 @@ Photography: warm natural light, candid, real. Ratios: hero 4:3 (mobile) / 5:4 (
 ## 5. Motion
 - Reveal-on-scroll: fade + translateY(12px → 0), 420ms `--ease`, once, via IntersectionObserver, **disabled under `prefers-reduced-motion`**.
 - Hover: cards lift 4px; buttons lift 2px; links underline grow.
+- Group text and actions within each panel. On wide grids offset neighbouring entries by 45–90ms. Photos settle from 98% scale. Keep the initial viewport, navigation and focused controls steady.
+- Count numeric school statistics once over 800ms. Preserve final values for screen readers and reserve their layout space. Ratios, schedules, ages, dates, contact information and other operational numbers stay static.
 - A short, user-triggered photo transition follows each scene selection. Respect reduced motion.
 - Page transitions: none. No parallax. No autoplay video. No scroll-jacking.
 - Never animate layout properties; use `transform/opacity` only.

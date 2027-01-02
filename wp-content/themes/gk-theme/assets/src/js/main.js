@@ -258,22 +258,88 @@
     });
   }
 
-  // Only reveal below-the-fold sections. Keep content visible without JavaScript.
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  // 6. Scroll motion is decorative. Never hide content while waiting for entry.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function countStat(value) {
+    const original = value.textContent.trim();
+    // Only plain statistics. Ratios, dates and other labels must stay exact.
+    const parts = original.match(/^(\d+)(?:\.(\d+))?([+%]|\s*★)?$/);
+    if (!parts || value.children.length) return;
+    const digits = (parts[2] || '').length;
+    const end = Number(parts[1] + (parts[2] || ''));
+    if (!Number.isSafeInteger(end) || !end) return;
+
+    // Keep the original figure in the layout and accessibility tree throughout.
+    const final = document.createElement('span');
+    final.className = 'stat-final';
+    final.textContent = original;
+    const current = document.createElement('span');
+    current.className = 'stat-current';
+    current.setAttribute('aria-hidden', 'true');
+    value.replaceChildren(final, current);
+    const start = performance.now();
+    const duration = 800;
+    function tick(now) {
+      const progress = Math.max(0, now - start) / duration;
+      if (progress >= 1 || reducedMotion.matches || !value.isConnected) {
+        value.replaceChildren(original);
+        return;
+      }
+      const number = Math.floor(end * (1 - (1 - progress) ** 3));
+      current.textContent = (number / 10 ** digits).toFixed(digits) + (parts[3] || '');
+      requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    // Observe each card as a unit, including its text, image and actions.
+    const groups = [
+      '.section-header', '.section-cta .container', '.cta-band', '.stat',
+      '.programme-list > li', '.finder-choices', '.finder-result', '.finder-compare',
+      '.accreditation-card', '.campus-gallery-card', '.feature-card', '.faculty-card', '.testimonial-card', '.side-card',
+      '.gk-form-card', '.school-action-banner', '.programme-card', '.gallery-shot', '.split-media',
+      '.process-step', '.quicklink-card', '.contact-detail', '.safety-item',
+      '.faq-item', '.notice-col-header', '.notice-item', '.table-scroll',
+      '.value-list > li', '.footer-col', '.footer-bottom',
+      'figure', 'img', 'h2', 'h3', 'h4', 'p', '.eyebrow', '.btn', '.form-group',
+      '.prose > ul', '.prose > ol', '.reveal-item > a', '.principals-signature-block',
+      '.programme-fees', '.download-row'
+    ].join(',');
+    // Remove the class after entry so focus changes or reopening a panel cannot replay it.
+    function clearEntry(event) {
+      if (event.animationName === 'scroll-enter') event.target.classList.remove('scroll-enter');
+    }
+    document.addEventListener('animationend', clearEntry);
+    document.addEventListener('animationcancel', clearEntry);
+
+    const wasOutside = new WeakSet();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        target.classList.replace('pending-reveal', 'revealed');
+        if (!isIntersecting) {
+          wasOutside.add(target);
+          return;
+        }
         observer.unobserve(target);
+        if (reducedMotion.matches || target.matches(':focus-within, :target')) return;
+        // Skip the initial viewport so the page opens immediately.
+        if (wasOutside.has(target)) target.classList.add('scroll-enter');
+        if (target.matches('.stat')) {
+          const value = target.querySelector('strong');
+          if (value) countStat(value);
+        }
       });
     });
 
-    document.querySelectorAll('.section-header.reveal-item').forEach((heading) => {
-      if (heading.getBoundingClientRect().top >= window.innerHeight) {
-        heading.classList.add('pending-reveal');
-        observer.observe(heading);
-      }
+    document.querySelectorAll('main, .site-footer').forEach((root) => {
+      root.querySelectorAll(groups).forEach((item) => {
+        if (item.closest('.home-hero, .page-banner, dialog') || item.parentElement.closest(groups)) return;
+        observer.observe(item);
+      });
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) observer.disconnect();
     });
   }
 

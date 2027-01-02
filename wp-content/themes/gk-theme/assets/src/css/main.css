@@ -140,6 +140,7 @@
   --t-fast: 140ms;
   --t-base: 240ms;
   --t-slow: 420ms;
+  --t-stagger: 45ms;
 }
 
 /* CSS Reset & Semantic Defaults */
@@ -1785,15 +1786,34 @@ textarea.form-control {
   font-weight: 600;
 }
 
-/* Reveal on Scroll (IntersectionObserver) */
-.reveal-item.pending-reveal {
-  opacity: 0;
-  transform: translateY(var(--s-2));
-  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
+/* Motion only starts on entry. Individual properties preserve hover transforms. */
+@keyframes scroll-enter {
+  from { opacity: .35; translate: 0 var(--s-3); }
+  to { opacity: 1; translate: 0 0; }
 }
 
-.reveal-item.revealed {
-  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
+@keyframes photo-enter {
+  from { scale: .98; }
+  to { scale: 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scroll-enter:not(:focus-within, :target) {
+    animation: scroll-enter var(--t-slow) var(--ease) backwards;
+  }
+  .scroll-enter img {
+    animation: photo-enter var(--t-slow) var(--ease) backwards;
+    animation-delay: inherit;
+  }
+}
+
+@media screen and (min-width: 48em) and (prefers-reduced-motion: no-preference) {
+  :is(.activity-row, .programme-list, .gallery-grid, .cards-grid, .campus-gallery-grid, .faculty-grid, .testimonials-grid, .quicklinks-grid) > .scroll-enter:nth-child(even) {
+    animation-delay: var(--t-stagger);
+  }
+  :is(.activity-row, .gallery-grid, .cards-grid, .campus-gallery-grid, .faculty-grid, .testimonials-grid, .quicklinks-grid) > .scroll-enter:nth-child(3) {
+    animation-delay: calc(2 * var(--t-stagger));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1802,10 +1822,6 @@ textarea.form-control {
     animation-iteration-count: 1 !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-  .reveal-item {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 
@@ -3146,6 +3162,7 @@ body:has(.home-hero) :is(h2, h3, h4, .btn) { font-family: var(--font-body); }
 }
 
 .stat-strip .stat strong {
+  position: relative;
   font-variant-numeric: tabular-nums;
   display: block;
   font-family: var(--font-head);
@@ -3160,7 +3177,10 @@ body:has(.home-hero) :is(h2, h3, h4, .btn) { font-family: var(--font-body); }
   line-height: var(--lh-head);
 }
 
-.stat-strip .stat span {
+.stat-final { opacity: 0; }
+.stat-current { position: absolute; inset: 0; }
+
+.stat-strip .stat > span {
   font-size: var(--fs-sm);
   color: var(--ink-soft);
   margin-top: 0.5rem;
